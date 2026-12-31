@@ -1345,3 +1345,211 @@ body {
 .lesson-player { margin-top: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #05060a; border-radius: 7px; }
 .lesson-player[hidden] { display: none; }
 .lesson-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+
+/* ============================================================================
+   ACETERNITY UI & MAGIC UI ENHANCEMENT LAYER
+   ========================================================================== */
+
+/* Track-specific visual atmospheres */
+body[data-track="dsa"] {
+  --track-glow: rgba(140, 124, 255, 0.22);
+  background:
+    radial-gradient(1000px 600px at 15% -5%, rgba(124, 108, 246, 0.24), transparent 60%),
+    radial-gradient(850px 520px at 90% 10%, rgba(99, 102, 241, 0.14), transparent 62%),
+    #070913;
+}
+
+body[data-track="flutter"] {
+  --track-glow: rgba(56, 189, 248, 0.22);
+  background:
+    radial-gradient(1000px 600px at 15% -5%, rgba(56, 189, 248, 0.20), transparent 60%),
+    radial-gradient(850px 520px at 90% 10%, rgba(151, 133, 255, 0.18), transparent 62%),
+    #060b14;
+}
+
+/* Cursor-Following Spotlight */
+.ac-spotlight, .goal-card, .challenge-track-card, .dash-card, .project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ac-spotlight::before, .goal-card::before, .challenge-track-card::before, .project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(180, 168, 255, 0.15),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.ac-spotlight:hover::before, .goal-card:hover::before, .challenge-track-card:hover::before, .project-card:hover::before {
+  opacity: 1;
+}
+
+body[data-track="flutter"] .project-card::before,
+.challenge-track-card--flutter::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.18),
+    transparent 65%
+  );
+}
+
+/* Moving Border Effect (Aceternity) */
+@property --ac-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ac-moving-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.ac-moving-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--ac-angle, 0deg),
+    transparent 65%,
+    rgba(180, 168, 255, 0.85) 82%,
+    rgba(56, 189, 248, 0.85) 94%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: acSpinBorder 4.5s linear infinite;
+  z-index: 1;
+}
+
+@keyframes acSpinBorder {
+  to { --ac-angle: 360deg; }
+}
+
+/* Background Beams */
+.ac-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ac-beams::before, .ac-beams::after {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 1px;
+  left: -20%;
+  background: linear-gradient(90deg, transparent, rgba(180, 168, 255, 0.35), rgba(56, 189, 248, 0.35), transparent);
+  transform: rotate(-14deg);
+  animation: acBeamSlide 9s ease-in-out infinite;
+}
+
+.ac-beams::before { top: 28%; }
+.ac-beams::after { top: 68%; animation-delay: -4.5s; }
+
+@keyframes acBeamSlide {
+  0%, 100% { opacity: 0.2; transform: rotate(-14deg) translateX(-6%); }
+  50% { opacity: 0.65; transform: rotate(-14deg) translateX(6%); }
+}
+
+/* Text Generate Reveal */
+.ac-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(6px);
+  animation: acWordIn 0.45s var(--ease) forwards;
+}
+
+@keyframes acWordIn {
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* Drag-and-drop Photo Upload Ring */
+.photo-drop {
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.photo-drop.is-dragover {
+  border-color: var(--violet);
+  background: rgba(151, 133, 255, 0.12);
+  transform: scale(1.01);
+}
+
+.photo-ring-wrap {
+  position: relative;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--violet-strong), #38bdf8, var(--gold), var(--violet-strong));
+  animation: acSpinRing 6s linear infinite;
+}
+
+.photo-ring-wrap > * {
+  border-radius: 50%;
+  background: var(--bg-card);
+}
+
+@keyframes acSpinRing {
+  to { transform: rotate(360deg); }
+}
+
+.photo-ring-wrap img,
+.photo-ring-wrap .avatar--placeholder {
+  animation: acSpinRingCounter 6s linear infinite;
+}
+
+@keyframes acSpinRingCounter {
+  to { transform: rotate(-360deg); }
+}
+
+/* Tracing Beam on Completed Roadmap Phases */
+.phase.is-complete {
+  border-left: 2px solid var(--mint);
+  box-shadow: -6px 0 18px -10px rgba(127, 227, 192, 0.55);
+}
+
+/* Sparkle Burst Particles */
+.ac-sparkle-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 500;
+  animation: acSparkleFly 0.72s var(--ease) forwards;
+}
+
+@keyframes acSparkleFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-moving-border::after,
+  .ac-beams::before,
+  .ac-beams::after,
+  .photo-ring-wrap,
+  .photo-ring-wrap img,
+  .photo-ring-wrap .avatar--placeholder,
+  .ac-word {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

@@ -282,19 +282,20 @@
 
     function paint() {
       box.innerHTML =
+        '<div class="ac-beams" aria-hidden="true"></div>' +
         '<div class="reg__head">' +
         '<span class="eyebrow">AIMERS — THE BOARD OF DETERMINED MINDS</span>' +
-        '<h2 class="reg__title">' + (step === 1 ? 'Who is climbing?' : 'Add your photo') + '</h2>' +
+        '<h2 class="reg__title">' + (step === 1 ? 'Welcome, Aimer!' : 'Add your photo') + '</h2>' +
         '<div class="reg__steps" aria-hidden="true">' +
         '<span class="' + (step >= 1 ? 'is-on' : '') + '">1</span><i></i>' +
         '<span class="' + (step >= 2 ? 'is-on' : '') + '">2</span>' +
         '</div>' +
-        '<p class="muted">Every journey begins with a decision. Step ' + step + ' of 2 · all fields are required.</p>' +
+        '<p class="muted">Every great journey begins with a single step. Step ' + step + ' of 2 · all fields are required.</p>' +
         '</div>' +
         '<div class="reg__body"></div>' +
         '<div class="reg__foot">' +
         (step === 2 ? '<button class="btn btn--ghost" data-back>Back</button>' : '') +
-        '<button class="btn btn--primary" data-next>' + (step === 1 ? 'Continue' : 'Finish registration') + '</button>' +
+        '<button class="btn btn--primary ac-moving-border" data-next>' + (step === 1 ? 'Continue →' : 'Begin My Journey →') + '</button>' +
         '</div>' +
         '<p class="reg__error" role="alert"></p>';
 
@@ -322,16 +323,20 @@
           '</div></fieldset>';
       } else {
         body.innerHTML =
-          '<div class="photo-drop">' +
+          '<div class="photo-drop" id="photo-drop-zone">' +
+          '<div class="photo-ring-wrap">' +
           (draft.photoDataUrl
             ? '<img class="avatar avatar--xl" id="reg-preview" src="' + esc(draft.photoDataUrl) + '" alt="Preview of your chosen photo">'
             : '<div class="avatar avatar--xl avatar--placeholder" id="reg-preview" aria-hidden="true">📷</div>') +
+          '</div>' +
           '<div class="photo-drop__copy">' +
-          '<p class="field__label">Profile photo *</p>' +
-          '<p class="muted">JPG, PNG or WebP · up to 5 MB. It is resized to 320px and stored on this device.</p>' +
+          '<p class="field__label">Profile photo * (Drag &amp; drop or choose)</p>' +
+          '<p class="muted">JPG, PNG or WebP · up to 5 MB. Used as the identity reference for your AI robot avatar.</p>' +
           '<input type="file" id="reg-photo" accept="image/jpeg,image/png,image/webp" hidden>' +
-          '<button class="btn btn--ghost" data-pick>Choose photo</button>' +
-          '<button class="btn btn--mini" data-remove hidden>Remove</button>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn--ghost" data-pick>' + (draft.photoDataUrl ? 'Replace photo' : 'Choose photo') + '</button>' +
+          (draft.photoDataUrl ? '<button type="button" class="btn btn--mini" data-remove>Remove</button>' : '') +
+          '</div>' +
           '</div></div>' +
 
           '<label class="consent">' +
@@ -343,6 +348,24 @@
       }
 
       const err = q('.reg__error', box);
+
+      const dropZone = $('photo-drop-zone', box);
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation(); dropZone.classList.add('is-dragover');
+        }));
+        ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('is-dragover');
+        }));
+        dropZone.addEventListener('drop', e => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!f) return;
+          processPhoto(f, res => {
+            if (res.error) { err.textContent = res.error; return; }
+            draft.photoDataUrl = res.dataUrl; err.textContent = ''; paint();
+          });
+        });
+      }
 
       const pick = q('[data-pick]', box);
       if (pick) pick.addEventListener('click', () => $('reg-photo', box).click());
@@ -410,6 +433,7 @@
         });
         store().recordActivity('registration', existed ? 'Profile updated' : 'Joined the AIMERS board', existed ? 0 : 25);
         closeModal();
+        if (window.FocuslyEffects) FocuslyEffects.burst();
         FV_toast(existed ? 'Profile updated' : 'Welcome to the board, ' + draft.name.split(' ')[0] + '!', 'ok');
         if (onDone) onDone();
       });
@@ -453,15 +477,15 @@
     const g = window.FOCUSLY_GAMIFICATION;
     const goals = (s.user && s.user.goals) || [];
     const labels = { dsa: 'DSA with Java', flutter: 'Flutter App Development' };
-    const box = h('<div class="challenge challenge--tracks"><span class="eyebrow">YOUR JOURNEY STARTS HERE</span>' +
-      '<h2>Choose your challenge</h2><p class="muted">Which mountain are you ready to conquer?</p>' +
+    const box = h('<div class="challenge challenge--tracks"><div class="ac-beams" aria-hidden="true"></div><span class="eyebrow">YOUR JOURNEY STARTS HERE</span>' +
+      '<h2>Choose Your Challenge</h2><p class="muted">Your journey. Your goals. Your progress.</p>' +
       '<div class="challenge-track-grid">' + goals.map(track => {
         const stats = g.roadmapStats(s, track);
-        return '<article class="challenge-track-card challenge-track-card--' + esc(track) + '">' +
+        return '<article class="challenge-track-card ac-spotlight ac-tilt ac-moving-border challenge-track-card--' + esc(track) + '">' +
           '<span class="challenge-track-card__icon" aria-hidden="true">' + (track === 'dsa' ? '⌘' : '▣') + '</span>' +
           '<h3>' + labels[track] + '</h3><p>' + stats.done + ' of ' + stats.topics + ' topics complete</p>' +
           '<div class="progress"><span style="width:' + stats.pct + '%"></span></div>' +
-          '<button class="btn btn--primary" data-go="' + esc(track) + '">Continue</button></article>';
+          '<button class="btn btn--primary" data-go="' + esc(track) + '">Continue →</button></article>';
       }).join('') + '</div></div>');
     openModal(box, { label: 'Choose your challenge', wide: true, dismissable: true });
     box.addEventListener('click', e => {
@@ -635,6 +659,12 @@
     const main = $('main-content');
     const s = st();
 
+    if (route.name === 'dsa' || route.name === 'flutter') {
+      D.body.setAttribute('data-track', route.name);
+    } else {
+      D.body.removeAttribute('data-track');
+    }
+
     if (route.name === 'home') {
       mountMountain();
     } else {
@@ -671,6 +701,10 @@
         tab: route.params.tab || null,
         detail: route.name === 'home' ? 'View: the 3D mountain' : 'View: ' + route.name
       });
+    }
+
+    if (window.FocuslyEffects && FocuslyEffects.textGenerate) {
+      FocuslyEffects.textGenerate(main);
     }
 
     syncTopbar();
