@@ -178,7 +178,7 @@
     if (!overlay) return;
 
     const state = st();
-    if (state.ui.introSeen && !introReplayRequested) {
+    if (state.user && state.ui.introSeen && !introReplayRequested) {
       overlay.hidden = true;
       overlay.setAttribute('aria-hidden', 'true');
       return;
