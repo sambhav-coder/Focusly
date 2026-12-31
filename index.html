@@ -3,55 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Focusly — Zero-Distraction DSA &amp; Flutter OS</title>
+  <title>Focusly — Sambhav's 3D Summit to Paid Flutter Internship</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
+  <!-- Cinematic Typing Intro Overlay (2.5-3s with changing motivational background) -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-avatar-ring">
+      <img src="assets/sambhav-avatar.jpg" alt="Sambhav AI Avatar" />
+    </div>
+    <div class="intro-typing-wrap">
+      <span id="intro-typed"></span><span class="typing-cursor"></span>
+    </div>
+    <p id="intro-quote" class="intro-quote">"Discipline beats talent when talent scrolls Reels."</p>
+    <div class="intro-sub">INITIALIZING 3D SUMMIT &bull; 180 DAYS TO INTERNSHIP</div>
+  </div>
+
   <div id="app" class="app-shell">
     <!-- Top Navigation Bar -->
     <header class="topbar" id="topbar">
       <div class="topbar-left">
-        <button class="brand-btn" id="nav-home" title="Go to Courses Home">
-          <span class="brand-logo">F</span>
+        <button class="brand-btn" id="nav-home" title="Return to 3D Mountain Summit">
+          <img src="assets/sambhav-avatar.jpg" alt="Sambhav" class="brand-avatar" />
           <span class="brand-name">Focusly</span>
-          <span class="brand-tag">RESTRICTED MODE</span>
+          <span class="brand-tag">3D SUMMIT</span>
         </button>
         <nav class="course-pills" aria-label="Course navigation">
-          <button class="pill-btn active" data-view="home">Courses</button>
-          <button class="pill-btn" data-view="dsa">DSA Mastery</button>
-          <button class="pill-btn" data-view="flutter">Flutter Dev</button>
+          <button class="pill-btn active" data-view="home">3D Summit</button>
+          <button class="pill-btn" data-view="dsa">DSA Challenge</button>
+          <button class="pill-btn" data-view="flutter">Flutter Challenge</button>
         </nav>
       </div>
 
       <div class="topbar-right">
-        <!-- Deep Focus Pomodoro Timer -->
         <div class="timer-widget" title="Deep Focus Timer">
           <span class="timer-dot" id="timer-dot"></span>
           <span class="timer-display" id="timer-display">25:00</span>
-          <button class="icon-btn" id="timer-toggle" title="Start / Pause Focus Timer">▶</button>
+          <button class="icon-btn" id="timer-toggle" title="Start / Pause">▶</button>
           <button class="icon-btn" id="timer-mode" title="Switch 25m / 50m">25m</button>
-          <button class="icon-btn" id="timer-reset" title="Reset Timer">↺</button>
+          <button class="icon-btn" id="timer-reset" title="Reset">↺</button>
         </div>
 
         <button class="zen-btn" id="zen-toggle" title="Toggle Distraction-Free Zen Mode">
-          <span>Zen Mode</span>
+          Zen Mode
         </button>
       </div>
     </header>
 
     <!-- Main Content Area -->
-    <main id="main-content" class="main-content">
-      <!-- Views are rendered dynamically by app.js -->
-    </main>
+    <main id="main-content" class="main-content"></main>
 
     <!-- Toast Notification -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
   <script src="data.js"></script>
+  <script src="scene3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
