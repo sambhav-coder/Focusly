@@ -476,8 +476,12 @@
 
   /* ============================================================= MOUNTAIN */
   function mountMountain() {
+    if (window.FocuslyBackgrounds && FocuslyBackgrounds.unmount) {
+      FocuslyBackgrounds.unmount();
+    }
     const main = $('main-content');
     const s = st();
+    const goals = (s.user && s.user.goals) || ['dsa'];
 
     main.innerHTML =
       '<section class="mountain" aria-label="Focusly mountain">' +
@@ -490,8 +494,8 @@
       'The sky reflects your real local time and tonight\'s real moon phase.</p>' +
       '<div class="mountain__actions">' +
       '<button class="btn btn--primary" data-go="dashboard">Open dashboard</button>' +
-      '<button class="btn btn--ghost" data-go="dsa">Start DSA</button>' +
-      '<button class="btn btn--ghost" data-go="flutter">Start Flutter</button>' +
+      (goals.indexOf('dsa') >= 0 ? '<button class="btn btn--ghost" data-go="dsa">Start DSA</button>' : '') +
+      (goals.indexOf('flutter') >= 0 ? '<button class="btn btn--ghost" data-go="flutter">Start Flutter</button>' : '') +
       '</div></div>' +
       '<div class="mountain__meta">' +
       '<span class="pill" id="scene-env">…</span>' +
