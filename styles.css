@@ -2081,3 +2081,55 @@ body[data-track="flutter"] .project-card::before,
     rgba(0, 0, 0, 0.18) 100%
   ) !important;
 }
+
+/* ============================================================================
+   WELCOME AUTH SCREEN & WALLPAPER NO-CLIP FIX
+   ========================================================================== */
+.reg-bg-stage .intro-slide {
+  transform: none !important;
+  transition: opacity 1.1s ease !important;
+}
+.reg-bg-stage .intro-slide.is-active {
+  transform: none !important;
+}
+
+.auth-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.auth-choice-card {
+  text-align: left;
+  min-height: 112px !important;
+  padding: 14px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.auth-choice-card b {
+  font-size: 0.95rem !important;
+  letter-spacing: 0.04em;
+  color: var(--fx-white);
+}
+
+.auth-choice-card span:not([class]) {
+  font-size: 0.76rem !important;
+  color: rgba(248, 250, 252, 0.74);
+  line-height: 1.4;
+}
+
+#otp-code {
+  font-family: var(--font-mono);
+  font-size: 1.15rem !important;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .auth-choice-grid {
+    grid-template-columns: 1fr;
+  }
+}

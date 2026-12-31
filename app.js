@@ -178,13 +178,6 @@
     const overlay = $('intro-overlay');
     if (!overlay) return;
 
-    const state = st();
-    if (state.user && state.ui.introSeen && !introReplayRequested) {
-      overlay.hidden = true;
-      overlay.setAttribute('aria-hidden', 'true');
-      return;
-    }
-
     // Wait for Yellowtail script font to be 100% loaded before showing intro (prevents any font swap)
     if (D.fonts) {
       await Promise.race([
@@ -195,6 +188,7 @@
 
     ensureSharedBg();
 
+    introAborted = false;
     overlay.hidden = false;
     overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.remove('is-done');
@@ -233,7 +227,6 @@
         overlay.hidden = true;
         overlay.setAttribute('aria-hidden', 'true');
       }, REDUCED ? 0 : 750);
-      if (st().user) stopSharedBg();
       store().update(s => { s.ui.introSeen = true; });
       resolveFn();
     };
@@ -244,7 +237,8 @@
 
   let introReplayRequested = false;
 
-  /* ======================================================= REGISTRATION */
+  /* =============================================== WELCOME / AUTH FLOW */
+  const PENDING_AUTH_KEY = 'focusly_pending_auth';
   const GOAL_OPTIONS = [
     {
       id: 'dsa', emoji: '⛰️', title: 'DSA with Java',
@@ -256,222 +250,369 @@
     }
   ];
 
-  function processPhoto(file, cb) {
-    if (!file) return cb({ error: 'Please choose a photo.' });
-    if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
-      return cb({ error: 'Only JPG, PNG or WebP images are accepted.' });
-    }
-    if (file.size > 5 * 1024 * 1024) return cb({ error: 'That image is over 5 MB — please pick a smaller one.' });
-
-    const fr = new FileReader();
-    fr.onerror = () => cb({ error: 'The file could not be read.' });
-    fr.onload = () => {
-      const img = new Image();
-      img.onerror = () => cb({ error: 'That file could not be decoded as an image.' });
-      img.onload = () => {
-        try {
-          const max = 320;
-          let w = img.naturalWidth, hh = img.naturalHeight;
-          if (!w || !hh) return cb({ error: 'That image has no dimensions.' });
-          if (w > max || hh > max) {
-            if (w > hh) { hh = Math.round(hh * max / w); w = max; }
-            else { w = Math.round(w * max / hh); hh = max; }
-          }
-          const c = D.createElement('canvas');
-          c.width = w; c.height = hh;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, hh);
-          let dataUrl = c.toDataURL('image/jpeg', 0.85);
-          if (dataUrl.length > 300 * 1024) dataUrl = c.toDataURL('image/jpeg', 0.6);
-          cb({ dataUrl: dataUrl });
-        } catch (err) {
-          cb({ error: 'That image could not be processed.' });
-        }
-      };
-      img.src = String(fr.result);
-    };
-    fr.readAsDataURL(file);
+  function savePendingAuth(data) {
+    try { sessionStorage.setItem(PENDING_AUTH_KEY, JSON.stringify(data)); } catch (_) {}
   }
 
-  function showRegistration(startStep, onDone) {
-    const existing = st().user;
-    let step = startStep || 1;
-    let draft = {
-      name: (existing && existing.name) || '',
-      email: (existing && existing.email) || '',
-      goals: (existing && existing.goals && existing.goals.length) ? existing.goals.slice() : [],
-      photoDataUrl: (existing && existing.photoDataUrl) || '',
-      consent: false
-    };
+  function loadPendingAuth() {
+    try {
+      const raw = sessionStorage.getItem(PENDING_AUTH_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
 
-    const box = h('<div class="reg"></div>');
-    openModal(box, { label: 'Register with the AIMERS board', wide: true });
+  function clearPendingAuth() {
+    try { sessionStorage.removeItem(PENDING_AUTH_KEY); } catch (_) {}
+  }
 
-    // Keep the exact same motivational quote wallpaper slideshow running seamlessly behind registration
-    ensureSharedBg();
-    const cleanupRegStage = () => { stopSharedBg(); };
+  async function completeAuthSession(session, pendingOverride) {
+    if (!session || !session.user) return;
+    const authUser = session.user;
+    const email = authUser.email || (pendingOverride && pendingOverride.email) || '';
+    const pending = pendingOverride || loadPendingAuth();
 
-    function paint() {
-      box.innerHTML =
-        '<div class="ac-beams" aria-hidden="true"></div>' +
-        '<div class="reg__head">' +
-        '<span class="eyebrow">AIMERS — THE BOARD OF DETERMINED MINDS</span>' +
-        '<h2 class="reg__title">' + (step === 1 ? 'Welcome, Aimer!' : 'Add your photo') + '</h2>' +
-        '<div class="reg__steps" aria-hidden="true">' +
-        '<span class="' + (step >= 1 ? 'is-on' : '') + '">1</span><i></i>' +
-        '<span class="' + (step >= 2 ? 'is-on' : '') + '">2</span>' +
-        '</div>' +
-        '<p class="muted">Every great journey begins with a single step. Step ' + step + ' of 2 · all fields are required.</p>' +
-        '</div>' +
-        '<div class="reg__body"></div>' +
-        '<div class="reg__foot">' +
-        (step === 2 ? '<button class="btn btn--ghost" data-back>Back</button>' : '') +
-        '<button class="btn btn--primary ac-moving-border" data-next>' + (step === 1 ? 'Continue →' : 'Begin My Journey →') + '</button>' +
-        '</div>' +
-        '<p class="reg__error" role="alert"></p>';
-
-      const body = q('.reg__body', box);
-
-      if (step === 1) {
-        body.innerHTML =
-          '<label class="field"><span class="field__label">Full name *</span>' +
-          '<input type="text" id="reg-name" autocomplete="name" maxlength="60" required value="' + esc(draft.name) + '" ' +
-          'placeholder="Your full name"></label>' +
-
-          '<label class="field"><span class="field__label">E-mail address *</span>' +
-          '<input type="email" id="reg-email" autocomplete="email" required value="' + esc(draft.email) + '" ' +
-          'placeholder="you@example.com"></label>' +
-
-          '<fieldset class="field"><legend class="field__label">Your goal(s) *</legend>' +
-          '<div class="goal-cards">' +
-          GOAL_OPTIONS.map(g =>
-            '<label class="goal-card' + (draft.goals.indexOf(g.id) >= 0 ? ' is-on' : '') + '">' +
-            '<input type="checkbox" value="' + g.id + '"' + (draft.goals.indexOf(g.id) >= 0 ? ' checked' : '') + '>' +
-            '<span class="goal-card__emoji" aria-hidden="true">' + g.emoji + '</span>' +
-            '<b>' + g.title + '</b><span>' + g.desc + '</span>' +
-            '<span class="goal-card__tick" aria-hidden="true">✓</span>' +
-            '</label>').join('') +
-          '</div></fieldset>';
-      } else {
-        body.innerHTML =
-          '<div class="photo-drop" id="photo-drop-zone">' +
-          '<div class="photo-ring-wrap">' +
-          (draft.photoDataUrl
-            ? '<img class="avatar avatar--xl" id="reg-preview" src="' + esc(draft.photoDataUrl) + '" alt="Preview of your chosen photo">'
-            : '<div class="avatar avatar--xl avatar--placeholder" id="reg-preview" aria-hidden="true">📷</div>') +
-          '</div>' +
-          '<div class="photo-drop__copy">' +
-          '<p class="field__label">Profile photo * (Drag &amp; drop or choose)</p>' +
-          '<p class="muted">JPG, PNG or WebP · up to 5 MB. Used as the identity reference for your AI robot avatar.</p>' +
-          '<input type="file" id="reg-photo" accept="image/jpeg,image/png,image/webp" hidden>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn btn--ghost" data-pick>' + (draft.photoDataUrl ? 'Replace photo' : 'Choose photo') + '</button>' +
-          (draft.photoDataUrl ? '<button type="button" class="btn btn--mini" data-remove>Remove</button>' : '') +
-          '</div>' +
-          '</div></div>' +
-
-          '<label class="consent">' +
-          '<input type="checkbox" id="reg-consent"' + (draft.consent ? ' checked' : '') + '>' +
-          '<span aria-hidden="true"></span>' +
-          '<span>I agree to store my name, e-mail, goals and photo on this device. If I later connect Supabase ' +
-          'from Profile, this information, my progress and lesson notes will sync to my verified account.</span>' +
-          '</label>';
-      }
-
-      const err = q('.reg__error', box);
-
-      const dropZone = $('photo-drop-zone', box);
-      if (dropZone) {
-        ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
-          e.preventDefault(); e.stopPropagation(); dropZone.classList.add('is-dragover');
-        }));
-        ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
-          e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('is-dragover');
-        }));
-        dropZone.addEventListener('drop', e => {
-          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (!f) return;
-          processPhoto(f, res => {
-            if (res.error) { err.textContent = res.error; return; }
-            draft.photoDataUrl = res.dataUrl; err.textContent = ''; paint();
-          });
-        });
-      }
-
-      const pick = q('[data-pick]', box);
-      if (pick) pick.addEventListener('click', () => $('reg-photo', box).click());
-      const fileInput = $('reg-photo', box);
-      if (fileInput) fileInput.addEventListener('change', () => {
-        const f = fileInput.files && fileInput.files[0];
-        if (!f) return;
-        processPhoto(f, res => {
-          if (res.error) { err.textContent = res.error; return; }
-          draft.photoDataUrl = res.dataUrl;
-          err.textContent = '';
-          paint();
-        });
-      });
-      const rm = q('[data-remove]', box);
-      if (rm) rm.addEventListener('click', () => { draft.photoDataUrl = ''; paint(); });
-
-      $$('.goal-card input', box).forEach(cb => {
-        cb.addEventListener('change', () => {
-          const v = cb.value;
-          const at = draft.goals.indexOf(v);
-          if (cb.checked && at < 0) draft.goals.push(v);
-          if (!cb.checked && at >= 0) draft.goals.splice(at, 1);
-          cb.closest('.goal-card').classList.toggle('is-on', cb.checked);
-          err.textContent = '';
-        });
-      });
-
-      const back = q('[data-back]', box);
-      if (back) back.addEventListener('click', () => { step = 1; paint(); });
-
-      q('[data-next]', box).addEventListener('click', () => {
-        err.textContent = '';
-
-        if (step === 1) {
-          const name = ($('reg-name', box).value || '').trim();
-          const email = ($('reg-email', box).value || '').trim();
-          if (name.length < 2) { err.textContent = 'Please enter your full name (at least 2 characters).'; $('reg-name', box).focus(); return; }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid e-mail address.'; $('reg-email', box).focus(); return; }
-          if (!draft.goals.length) { err.textContent = 'Please choose at least one goal.'; return; }
-          draft.name = name;
-          draft.email = email;
-          step = 2;
-          paint();
-          return;
-        }
-
-        const consent = $('reg-consent', box);
-        if (!draft.photoDataUrl) { err.textContent = 'A profile photo is required.'; return; }
-        if (!consent || !consent.checked) { err.textContent = 'Please confirm the storage consent before continuing.'; return; }
-        draft.consent = true;
-
-        const s = st();
-        const existed = !!s.user;
-        store().update(s0 => {
-          s0.user = {
-            id: s0.user && s0.user.id ? s0.user.id : store().makeUserId(draft.email, draft.name),
-            name: draft.name,
-            email: draft.email,
-            goals: draft.goals.slice(),
-            photoDataUrl: draft.photoDataUrl,
-            createdAt: (s0.user && s0.user.createdAt) || new Date().toISOString()
-          };
-          s0.ui.challengeChosen = existed ? s0.ui.challengeChosen : false;
-        });
-        store().recordActivity('registration', existed ? 'Profile updated' : 'Joined the AIMERS board', existed ? 0 : 25);
-        cleanupRegStage();
-        closeModal();
-        if (window.FocuslyEffects) FocuslyEffects.burst();
-        FV_toast(existed ? 'Profile updated' : 'Welcome to the board, ' + draft.name.split(' ')[0] + '!', 'ok');
-        if (onDone) onDone();
-      });
+    let cloudProfile = null;
+    if (window.FocuslyCloud && window.FocuslyCloud.fetchProfile) {
+      cloudProfile = await window.FocuslyCloud.fetchProfile(email);
     }
 
-    paint();
+    if (cloudProfile && cloudProfile.email) {
+      // Restore existing user profile & progress without creating duplicates
+      store().update(s0 => {
+        s0.user = {
+          id: authUser.id,
+          name: cloudProfile.name || (pending && pending.name) || email.split('@')[0],
+          email: cloudProfile.email,
+          goals: Array.isArray(cloudProfile.goals) && cloudProfile.goals.length ? cloudProfile.goals : ['dsa'],
+          photoDataUrl: cloudProfile.photoDataUrl || '',
+          createdAt: cloudProfile.createdAt || authUser.created_at || new Date().toISOString()
+        };
+        if (cloudProfile.progress) s0.progress = { ...s0.progress, ...cloudProfile.progress };
+        if (cloudProfile.gamification) s0.gamification = { ...s0.gamification, ...cloudProfile.gamification };
+        if (cloudProfile.certificates) s0.certificates = cloudProfile.certificates;
+        s0.persistence = 'cloud';
+      });
+    } else {
+      // New Sign Up (or first-time cloud profile creation)
+      const name = (pending && pending.name) || (st().user && st().user.name) || email.split('@')[0];
+      const goals = (pending && Array.isArray(pending.goals) && pending.goals.length)
+        ? pending.goals.slice()
+        : ((st().user && st().user.goals && st().user.goals.length) ? st().user.goals.slice() : ['dsa']);
+
+      store().update(s0 => {
+        s0.user = {
+          id: authUser.id,
+          name: name,
+          email: email,
+          goals: goals,
+          photoDataUrl: '',
+          createdAt: authUser.created_at || new Date().toISOString()
+        };
+        s0.persistence = 'cloud';
+        s0.ui.challengeChosen = false;
+      });
+      store().recordActivity('registration', 'Joined Focusly', 25);
+      await store().syncProfile();
+    }
+
+    clearPendingAuth();
+    stopSharedBg();
+    closeModal();
+    if (window.FocuslyEffects) FocuslyEffects.burst();
+    FV_toast('Welcome, ' + (st().user.name || 'Aimer').split(' ')[0] + '!', 'ok');
+    onRegistered();
+  }
+
+  function showWelcomeAuth() {
+    ensureSharedBg();
+    const box = h('<div class="reg auth-welcome"></div>');
+    openModal(box, { label: 'Welcome to Focusly', wide: false, dismissable: false });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">FOCUSLY · ACCOUNT</span>' +
+      '<h2 class="reg__title"><span id="welcome-typed"></span><span class="typing-cursor" aria-hidden="true"></span></h2>' +
+      '<p class="muted">Choose how you want to continue your journey.</p>' +
+      '</div>' +
+      '<div class="auth-choice-grid">' +
+      '<button type="button" class="goal-card auth-choice-card" data-auth="login">' +
+      '<span class="goal-card__emoji" aria-hidden="true">🔑</span>' +
+      '<b>LOGIN</b>' +
+      '<span>For existing users who already have a Focusly account.</span>' +
+      '</button>' +
+      '<button type="button" class="goal-card auth-choice-card" data-auth="signup">' +
+      '<span class="goal-card__emoji" aria-hidden="true">🚀</span>' +
+      '<b>SIGN UP</b>' +
+      '<span>For new users who want to create a Focusly account.</span>' +
+      '</button>' +
+      '</div>';
+
+    const typedEl = $('welcome-typed', box);
+    const word = 'Welcome';
+    if (typedEl) {
+      if (REDUCED) {
+        typedEl.textContent = word;
+      } else {
+        let i = 0;
+        const wt = setInterval(() => {
+          if (!D.body.contains(box)) { clearInterval(wt); return; }
+          i++;
+          typedEl.textContent = word.slice(0, i);
+          if (i >= word.length) clearInterval(wt);
+        }, 110);
+      }
+    }
+
+    q('[data-auth="login"]', box).addEventListener('click', () => showLogin());
+    q('[data-auth="signup"]', box).addEventListener('click', () => showSignUp());
+  }
+
+  function showSignUp() {
+    ensureSharedBg();
+    const draft = { name: '', email: '', goals: [] };
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Sign Up for Focusly', wide: false, dismissable: false });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">SIGN UP · NEW AIMER</span>' +
+      '<h2 class="reg__title">Create your account</h2>' +
+      '<p class="muted">Enter your name, email, and learning goal. We will verify your email.</p>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<label class="field"><span class="field__label">Full Name *</span>' +
+      '<input type="text" id="su-name" autocomplete="name" maxlength="60" required placeholder="Your full name"></label>' +
+      '<label class="field"><span class="field__label">Email Address *</span>' +
+      '<input type="email" id="su-email" autocomplete="email" required placeholder="you@example.com"></label>' +
+      '<fieldset class="field"><legend class="field__label">Learning Goal *</legend>' +
+      '<div class="goal-cards">' +
+      GOAL_OPTIONS.map(g =>
+        '<label class="goal-card">' +
+        '<input type="checkbox" value="' + g.id + '">' +
+        '<span class="goal-card__emoji" aria-hidden="true">' + g.emoji + '</span>' +
+        '<b>' + g.title + '</b><span>' + g.desc + '</span>' +
+        '<span class="goal-card__tick" aria-hidden="true">✓</span>' +
+        '</label>').join('') +
+      '</div></fieldset>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--ghost" data-back>Back</button>' +
+      '<button type="button" class="btn btn--primary" data-submit>Send Verification Code →</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    const err = q('.reg__error', box);
+    $$('.goal-card input', box).forEach(cb => {
+      cb.addEventListener('change', () => {
+        const at = draft.goals.indexOf(cb.value);
+        if (cb.checked && at < 0) draft.goals.push(cb.value);
+        if (!cb.checked && at >= 0) draft.goals.splice(at, 1);
+        cb.closest('.goal-card').classList.toggle('is-on', cb.checked);
+        err.textContent = '';
+      });
+    });
+
+    q('[data-back]', box).addEventListener('click', () => showWelcomeAuth());
+
+    const submitBtn = q('[data-submit]', box);
+    submitBtn.addEventListener('click', async () => {
+      err.textContent = '';
+      const name = ($('su-name', box).value || '').trim();
+      const email = ($('su-email', box).value || '').trim();
+      if (name.length < 2) { err.textContent = 'Please enter your full name (at least 2 characters).'; $('su-name', box).focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; $('su-email', box).focus(); return; }
+      if (!draft.goals.length) { err.textContent = 'Please select at least one learning goal.'; return; }
+
+      const pending = { mode: 'signup', name, email, goals: draft.goals.slice() };
+      savePendingAuth(pending);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending code…';
+      const res = await window.FocuslyCloud.sendOtp(email, { shouldCreateUser: true });
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Verification Code →';
+
+      if (!res.ok) {
+        err.textContent = 'Could not send verification email: ' + (res.reason || 'unknown error');
+        return;
+      }
+      showVerifyOtp(pending);
+    });
+  }
+
+  function showLogin() {
+    ensureSharedBg();
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Login to Focusly', wide: false, dismissable: false });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">LOGIN · RETURNING AIMER</span>' +
+      '<h2 class="reg__title">Welcome back</h2>' +
+      '<p class="muted">Enter your registered email address. We will send a one-time verification code.</p>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<label class="field"><span class="field__label">Email Address *</span>' +
+      '<input type="email" id="li-email" autocomplete="email" required placeholder="you@example.com"></label>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--ghost" data-back>Back</button>' +
+      '<button type="button" class="btn btn--primary" data-submit>Send Login Code →</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    const err = q('.reg__error', box);
+    q('[data-back]', box).addEventListener('click', () => showWelcomeAuth());
+
+    const submitBtn = q('[data-submit]', box);
+    submitBtn.addEventListener('click', async () => {
+      err.textContent = '';
+      const email = ($('li-email', box).value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.textContent = 'Please enter a valid email address.';
+        $('li-email', box).focus();
+        return;
+      }
+
+      const pending = { mode: 'login', email };
+      savePendingAuth(pending);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending code…';
+      const res = await window.FocuslyCloud.sendOtp(email, { shouldCreateUser: false });
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Login Code →';
+
+      if (!res.ok) {
+        err.textContent = res.reason === 'no-account'
+          ? 'No Focusly account found for this email. Please Sign Up first.'
+          : 'Could not send login code: ' + (res.reason || 'unknown error');
+        return;
+      }
+      showVerifyOtp(pending);
+    });
+  }
+
+  function showVerifyOtp(pending) {
+    ensureSharedBg();
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Verify your email', wide: false, dismissable: false });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">EMAIL VERIFICATION</span>' +
+      '<h2 class="reg__title">Check your inbox</h2>' +
+      '<p class="muted">Enter the 6-digit code sent to <strong>' + esc(pending.email) + '</strong>, or click the magic link in your email.</p>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<label class="field"><span class="field__label">6-Digit Verification Code *</span>' +
+      '<input type="text" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"></label>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--ghost" data-back>Back</button>' +
+      '<button type="button" class="btn btn--ghost" data-resend>Resend</button>' +
+      '<button type="button" class="btn btn--primary" data-verify>Verify &amp; Continue →</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    const err = q('.reg__error', box);
+    q('[data-back]', box).addEventListener('click', () => {
+      if (pending.mode === 'login') showLogin();
+      else showSignUp();
+    });
+
+    q('[data-resend]', box).addEventListener('click', async () => {
+      err.textContent = '';
+      const r = await window.FocuslyCloud.sendOtp(pending.email, { shouldCreateUser: pending.mode === 'signup' });
+      FV_toast(r.ok ? 'Verification code resent!' : ('Failed: ' + r.reason), r.ok ? 'ok' : 'warn');
+    });
+
+    const verifyBtn = q('[data-verify]', box);
+    verifyBtn.addEventListener('click', async () => {
+      err.textContent = '';
+      const code = ($('otp-code', box).value || '').trim();
+      if (code.length < 6) {
+        err.textContent = 'Please enter the 6-digit verification code from your email.';
+        $('otp-code', box).focus();
+        return;
+      }
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'Verifying…';
+      const res = await window.FocuslyCloud.verifyOtp(pending.email, code);
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = 'Verify & Continue →';
+
+      if (!res.ok) {
+        err.textContent = 'Invalid or expired code: ' + (res.reason || 'try again');
+        return;
+      }
+      await completeAuthSession(res.session, pending);
+    });
+  }
+
+  function showGoalUpdateModal(onDone) {
+    const existing = st().user;
+    if (!existing) { showWelcomeAuth(); return; }
+    let goals = (existing.goals || []).slice();
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Update Learning Goal', wide: false, dismissable: true });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">LEARNING GOALS</span>' +
+      '<h2 class="reg__title">Update your goal(s)</h2>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<div class="goal-cards">' +
+      GOAL_OPTIONS.map(g =>
+        '<label class="goal-card' + (goals.indexOf(g.id) >= 0 ? ' is-on' : '') + '">' +
+        '<input type="checkbox" value="' + g.id + '"' + (goals.indexOf(g.id) >= 0 ? ' checked' : '') + '>' +
+        '<span class="goal-card__emoji" aria-hidden="true">' + g.emoji + '</span>' +
+        '<b>' + g.title + '</b><span>' + g.desc + '</span>' +
+        '<span class="goal-card__tick" aria-hidden="true">✓</span>' +
+        '</label>').join('') +
+      '</div>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--primary" data-save>Save Goals</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    const err = q('.reg__error', box);
+    $$('.goal-card input', box).forEach(cb => {
+      cb.addEventListener('change', () => {
+        const at = goals.indexOf(cb.value);
+        if (cb.checked && at < 0) goals.push(cb.value);
+        if (!cb.checked && at >= 0) goals.splice(at, 1);
+        cb.closest('.goal-card').classList.toggle('is-on', cb.checked);
+      });
+    });
+
+    q('[data-save]', box).addEventListener('click', () => {
+      if (!goals.length) { err.textContent = 'Select at least one goal.'; return; }
+      store().update(s0 => { if (s0.user) s0.user.goals = goals.slice(); });
+      store().syncProfile();
+      closeModal();
+      FV_toast('Learning goals updated', 'ok');
+      if (onDone) onDone();
+    });
+  }
+
+  async function logout() {
+    if (window.FocuslyCloud && window.FocuslyCloud.signOut) {
+      await window.FocuslyCloud.signOut();
+    }
+    clearPendingAuth();
+    store().update(s0 => {
+      s0.user = null;
+      s0.persistence = 'local';
+    });
+    const top = $('topbar');
+    if (top) top.hidden = true;
+    destroyMountain();
+    if (window.FocuslyBackgrounds && FocuslyBackgrounds.unmount) FocuslyBackgrounds.unmount();
+    FV_toast('Logged out securely', 'ok');
+    showWelcomeAuth();
   }
 
   function FV_toast(msg, type) {
@@ -780,6 +921,7 @@
     const chip = $('nav-profile');
     const img = $('topbar-avatar');
     const nm = $('topbar-name');
+    const logoutBtn = $('nav-logout');
     if (s.user) {
       if (img) {
         if (s.user.photoDataUrl) { img.src = s.user.photoDataUrl; img.hidden = false; }
@@ -787,9 +929,11 @@
       }
       if (nm) nm.textContent = s.user.name || '';
       if (chip) chip.title = 'Profile & settings — ' + (s.user.name || '');
+      if (logoutBtn) logoutBtn.hidden = false;
     } else {
       if (img) img.hidden = true;
-      if (nm) nm.textContent = 'Register';
+      if (nm) nm.textContent = 'Login / Sign Up';
+      if (logoutBtn) logoutBtn.hidden = true;
     }
   }
 
@@ -884,8 +1028,8 @@
       FocuslyViews.on('refresh', () => {
         if (route.name !== 'home') paint();
       });
-      FocuslyViews.on('edit-registration', opts => {
-        showRegistration((opts && opts.step) || 1, () => paint());
+      FocuslyViews.on('edit-registration', () => {
+        showGoalUpdateModal(() => paint());
       });
     }
 
@@ -898,6 +1042,7 @@
         return;
       }
       if (e.target.closest('#nav-home')) { go('home', {}); return; }
+      if (e.target.closest('#nav-logout')) { logout(); return; }
       if (e.target.closest('#nav-profile')) { go('profile', {}); }
     });
 
@@ -924,30 +1069,39 @@
     initTimer();
     initAI();
 
-    const s = st();
+    const sessionPromise = window.FocuslyCloud && window.FocuslyCloud.getSession
+      ? window.FocuslyCloud.getSession().catch(() => null)
+      : Promise.resolve(null);
 
     await playIntro();
 
+    const session = await sessionPromise;
+    if (session && session.user) {
+      await completeAuthSession(session, loadPendingAuth());
+      return;
+    }
+
+    const s = st();
     if (!s.user) {
-      // Keep the mountain out of the first-run flow until registration succeeds.
-      setTimeout(() => showRegistration(1, onRegistered), 80);
-    } else if (!s.ui.firstClimbDone) {
+      showWelcomeAuth();
+    } else {
+      // Returning local-only user without active Supabase session -> ask to Login via Welcome
+      showWelcomeAuth();
+    }
+  }
+
+  function onRegistered() {
+    stopSharedBg();
+    const s = st();
+    if (!s.ui.firstClimbDone) {
       go('home', {});
+      setTimeout(startFirstClimb, 700);
     } else if (!s.ui.challengeChosen) {
       go('home', {});
       setTimeout(showChallenge, 500);
     } else {
       const remembered = s.ui.currentTrack;
-      go(remembered && s.user.goals.indexOf(remembered) >= 0 ? remembered : 'dashboard', {});
-    }
-  }
-
-  function onRegistered() {
-    if (!st().ui.firstClimbDone) {
-      go('home', {});
-      setTimeout(startFirstClimb, 700);
-    } else {
-      go('dashboard', {});
+      go(remembered && s.user && s.user.goals.indexOf(remembered) >= 0 ? remembered : 'dashboard', {});
     }
   }
 
@@ -955,5 +1109,13 @@
   else boot();
 
   /* small public surface for debugging / console */
-  window.FocuslyApp = { go: go, replayIntro: () => { introReplayRequested = true; introAborted = false; playIntro(); }, route: () => route };
+  window.FocuslyApp = {
+    go: go,
+    logout: logout,
+    onAuthSignedIn: (session) => {
+      if (modalCloser) completeAuthSession(session, loadPendingAuth());
+    },
+    replayIntro: () => { introReplayRequested = true; introAborted = false; playIntro(); },
+    route: () => route
+  };
 })();

@@ -1298,6 +1298,7 @@
       '<div class="prof-card__actions">' +
       '<button class="btn btn--ghost" data-act="goals">Change goals</button>' +
       '<button class="btn btn--ghost" data-act="sync">' + (s.persistence === 'cloud' ? 'Sync now' : 'Try cloud sync') + '</button>' +
+      '<button class="btn btn--ghost" data-act="logout">Logout</button>' +
       '</div>' +
       '</article>' +
 
@@ -1353,6 +1354,8 @@
         $('#import-file', root).click();
       } else if (act === 'replay') {
         if (window.FocuslyApp) FocuslyApp.replayIntro();
+      } else if (act === 'logout') {
+        if (window.FocuslyApp && FocuslyApp.logout) FocuslyApp.logout();
       } else if (act === 'reset') {
         if (D.confirm('Reset all Focusly progress on this device? This cannot be undone.')) {
           store().reset();
