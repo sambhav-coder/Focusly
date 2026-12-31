@@ -1,3 +1,9 @@
 {
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|data/|design/|docs/|.*\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

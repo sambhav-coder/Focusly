@@ -149,19 +149,8 @@
   // ---- optional cloud sync (never blocks the UI) -------------------------
   function syncProfile() {
     if (!state.user) return Promise.resolve({ ok: false, reason: 'no-user' });
-    const payload = {
-      id: state.user.id,
-      name: state.user.name,
-      email: state.user.email,
-      goals: state.user.goals,
-      photoDataUrl: state.user.photoDataUrl || '',
-      createdAt: state.user.createdAt,
-      progress: state.progress,
-      gamification: state.gamification,
-      certificates: state.certificates
-    };
     if (!window.FocuslyCloud) return Promise.resolve({ ok: false, reason: 'cloud-client-missing' });
-    return window.FocuslyCloud.syncProfile(payload).then((result) => {
+    return window.FocuslyCloud.syncProfile(state).then((result) => {
       state.persistence = result.ok ? 'cloud' : 'local';
       saveNow();
       return result;

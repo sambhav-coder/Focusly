@@ -1,15 +1,18 @@
-/* Authenticated Supabase sync & Email OTP / Magic Link authentication.
-   The browser receives only the public publishable/anon key; every profile
-   read/write is guarded by the user's Supabase Auth session and RLS policies
-   in docs/supabase.sql. */
+/* Authenticated Supabase client for Focusly (isolated `focusly` schema).
+   Shares the Supabase project with Oil without touching any `public` tables.
+   Only the public publishable key is used in browser code; RLS protects all rows. */
 (function () {
   'use strict';
   const Cloud = {};
   let client = null;
   let configError = '';
 
-  const FALLBACK_URL = 'https://zqumzjoajaeohdfmomjr.supabase.co';
-  const FALLBACK_KEY = 'sb_publishable_moMhEqyTVIfhBnUxxn3b9A_KZzB3_xT';
+  const FALLBACK_URL = 'https://nbpgtppheqnlrwltqrlu.supabase.co';
+  const FALLBACK_KEY = 'sb_publishable_3Yr1Tnrx-Z1_NgWJTLnhtg_HjfwCxoI';
+
+  function db() {
+    return client ? client.schema('focusly') : null;
+  }
 
   Cloud.ready = fetch('/api/config', { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : {}))
@@ -23,11 +26,6 @@
       }
       client = window.supabase.createClient(url, key, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-      });
-      client.auth.onAuthStateChange((event, session) => {
-        if (event === 'SIGNED_IN' && session && window.FocuslyApp && window.FocuslyApp.onAuthSignedIn) {
-          window.FocuslyApp.onAuthSignedIn(session);
-        }
       });
       return client;
     })
@@ -43,44 +41,58 @@
     return session || null;
   };
 
-  Cloud.sendOtp = async function (email, opts) {
+  Cloud.signUp = async function ({ fullName, email, password, goals }) {
     await Cloud.ready;
     if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
-    opts = opts || {};
-    const { error } = await client.auth.signInWithOtp({
-      email: String(email || '').trim(),
+
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanName = String(fullName || '').trim();
+    const cleanGoals = Array.isArray(goals) && goals.length ? goals : ['dsa'];
+
+    const { data, error } = await client.auth.signUp({
+      email: cleanEmail,
+      password: String(password || ''),
       options: {
-        shouldCreateUser: opts.shouldCreateUser !== false,
-        emailRedirectTo: window.location.origin + window.location.pathname
+        data: { full_name: cleanName, goals: cleanGoals },
+        emailRedirectTo: window.location.origin + '/login'
       }
     });
+
     if (error) {
       const msg = String(error.message || '');
-      if (/signups not allowed/i.test(msg) || /user not found/i.test(msg)) {
-        return { ok: false, reason: 'no-account' };
+      if (/already registered|already exists/i.test(msg)) {
+        return { ok: false, reason: 'An account with this email already exists. Please Log In.' };
       }
       return { ok: false, reason: msg };
     }
-    return { ok: true };
+
+    // Supabase returns empty identities when email already exists and confirmation is enabled
+    if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      return { ok: false, reason: 'An account with this email already exists. Please Log In.' };
+    }
+
+    if (data && data.session) {
+      await Cloud.ensureInitialRecords(data.session, { fullName: cleanName, goals: cleanGoals });
+      return { ok: true, session: data.session, needsConfirmation: false };
+    }
+
+    return { ok: true, user: data && data.user, needsConfirmation: true };
   };
 
-  Cloud.verifyOtp = async function (email, token) {
+  Cloud.signInWithPassword = async function ({ email, password }) {
     await Cloud.ready;
     if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
-    const cleanEmail = String(email || '').trim();
-    const cleanToken = String(token || '').trim();
-    const { data, error } = await client.auth.verifyOtp({
-      email: cleanEmail,
-      token: cleanToken,
-      type: 'email'
-    });
-    if (error) return { ok: false, reason: error.message };
-    return { ok: true, session: data && data.session };
-  };
 
-  // Legacy alias used by Profile sync button
-  Cloud.connect = async function (email) {
-    return Cloud.sendOtp(email, { shouldCreateUser: true });
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const { data, error } = await client.auth.signInWithPassword({
+      email: cleanEmail,
+      password: String(password || '')
+    });
+
+    if (error) {
+      return { ok: false, reason: error.message || 'Invalid login credentials.' };
+    }
+    return { ok: true, session: data && data.session };
   };
 
   Cloud.signOut = async function () {
@@ -90,30 +102,213 @@
     return error ? { ok: false, reason: error.message } : { ok: true };
   };
 
-  Cloud.syncProfile = async function (profile) {
-    await Cloud.ready;
-    if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
-    const { data: { session } } = await client.auth.getSession();
-    if (!session) return { ok: false, reason: 'auth-required' };
-    if (profile && profile.email && String(session.user.email || '').toLowerCase() !== String(profile.email || '').toLowerCase()) {
-      return { ok: false, reason: 'email-mismatch' };
-    }
-    const { error } = await client.from('focusly_profiles').upsert({
-      user_id: session.user.id,
-      profile: profile,
-      updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id' });
-    return error ? { ok: false, reason: error.message } : { ok: true };
+  Cloud.ensureInitialRecords = async function (session, fallback) {
+    if (!session || !session.user || !db()) return;
+    const uid = session.user.id;
+    const meta = session.user.user_metadata || {};
+    const fullName = (fallback && fallback.fullName) || meta.full_name || String(session.user.email || 'Aimer').split('@')[0];
+    const goals = (fallback && fallback.goals) || (Array.isArray(meta.goals) && meta.goals.length ? meta.goals : ['dsa']);
+
+    const schema = db();
+    const now = new Date().toISOString();
+
+    await schema.from('profiles').upsert({
+      user_id: uid,
+      full_name: fullName,
+      email: session.user.email,
+      updated_at: now
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
+
+    await schema.from('learning_goals').upsert({
+      user_id: uid,
+      dsa_enabled: goals.indexOf('dsa') >= 0,
+      flutter_enabled: goals.indexOf('flutter') >= 0,
+      active_track: goals[0] || 'dsa',
+      updated_at: now
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
+
+    await schema.from('user_settings').upsert({
+      user_id: uid,
+      updated_at: now
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
+
+    await schema.from('dsa_progress').upsert({
+      user_id: uid,
+      updated_at: now
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
+
+    await schema.from('flutter_progress').upsert({
+      user_id: uid,
+      updated_at: now
+    }, { onConflict: 'user_id', ignoreDuplicates: true });
   };
 
-  Cloud.fetchProfile = async function (email) {
+  Cloud.syncProfile = async function (appState) {
     await Cloud.ready;
-    if (!client) return null;
+    if (!client || !db()) return { ok: false, reason: configError || 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const uid = session.user.id;
+    const schema = db();
+    const now = new Date().toISOString();
+    const user = appState.user || {};
+    const prog = appState.progress || {};
+    const gam = appState.gamification || {};
+    const goals = Array.isArray(user.goals) && user.goals.length ? user.goals : ['dsa'];
+    const certs = appState.certificates || {};
+
+    const results = await Promise.all([
+      schema.from('profiles').upsert({
+        user_id: uid,
+        full_name: user.name || session.user.email,
+        email: session.user.email,
+        xp: gam.xp || 0,
+        streak_current: (gam.streak && gam.streak.current) || 0,
+        streak_best: (gam.streak && gam.streak.best) || 0,
+        streak_last_day: (gam.streak && gam.streak.lastDay) || null,
+        gamification: gam,
+        updated_at: now
+      }, { onConflict: 'user_id' }),
+
+      schema.from('learning_goals').upsert({
+        user_id: uid,
+        dsa_enabled: goals.indexOf('dsa') >= 0,
+        flutter_enabled: goals.indexOf('flutter') >= 0,
+        active_track: (appState.ui && appState.ui.currentTrack) || goals[0] || 'dsa',
+        updated_at: now
+      }, { onConflict: 'user_id' }),
+
+      schema.from('user_settings').upsert({
+        user_id: uid,
+        ui_state: appState.ui || {},
+        updated_at: now
+      }, { onConflict: 'user_id' }),
+
+      schema.from('dsa_progress').upsert({
+        user_id: uid,
+        topics: prog.topics || {},
+        questions: prog.questions || {},
+        concepts: prog.concepts || {},
+        quizzes: prog.quizzes || {},
+        certificates: certs.dsa ? { dsa: certs.dsa } : {},
+        updated_at: now
+      }, { onConflict: 'user_id' }),
+
+      schema.from('flutter_progress').upsert({
+        user_id: uid,
+        topics: prog.topics || {},
+        projects: prog.projects || {},
+        quizzes: prog.quizzes || {},
+        certificates: certs.flutter ? { flutter: certs.flutter } : {},
+        updated_at: now
+      }, { onConflict: 'user_id' })
+    ]);
+
+    const firstErr = results.find(r => r && r.error);
+    if (firstErr) return { ok: false, reason: firstErr.error.message };
+
+    // Sync completed lessons & lesson notes into focusly.lessons
+    const lessonIds = new Set([
+      ...Object.keys(prog.lessons || {}),
+      ...Object.keys(prog.lessonNotes || {})
+    ]);
+    if (lessonIds.size > 0) {
+      const rows = [];
+      lessonIds.forEach(lid => {
+        const track = lid.indexOf('fl') === 0 || lid.indexOf('flutter') >= 0 ? 'flutter' : 'dsa';
+        rows.push({
+          user_id: uid,
+          track: track,
+          lesson_id: lid,
+          status: (prog.lessons && prog.lessons[lid]) ? 'completed' : 'in_progress',
+          notes: (prog.lessonNotes && prog.lessonNotes[lid]) || '',
+          completed_at: (prog.lessons && prog.lessons[lid]) ? now : null,
+          updated_at: now
+        });
+      });
+      const { error: lErr } = await schema.from('lessons').upsert(rows, { onConflict: 'user_id,lesson_id' });
+      if (lErr) return { ok: false, reason: lErr.message };
+    }
+
+    return { ok: true };
+  };
+
+  Cloud.fetchProfile = async function () {
+    await Cloud.ready;
+    if (!client || !db()) return null;
     const { data: { session } } = await client.auth.getSession();
     if (!session) return null;
-    if (email && String(session.user.email || '').toLowerCase() !== String(email || '').toLowerCase()) return null;
-    const { data, error } = await client.from('focusly_profiles').select('profile').eq('user_id', session.user.id).maybeSingle();
-    return error || !data ? null : data.profile;
+
+    const uid = session.user.id;
+    const schema = db();
+
+    const [pRes, gRes, sRes, dRes, fRes, lRes] = await Promise.all([
+      schema.from('profiles').select('*').eq('user_id', uid).maybeSingle(),
+      schema.from('learning_goals').select('*').eq('user_id', uid).maybeSingle(),
+      schema.from('user_settings').select('*').eq('user_id', uid).maybeSingle(),
+      schema.from('dsa_progress').select('*').eq('user_id', uid).maybeSingle(),
+      schema.from('flutter_progress').select('*').eq('user_id', uid).maybeSingle(),
+      schema.from('lessons').select('*').eq('user_id', uid)
+    ]);
+
+    if (pRes.error) {
+      console.warn('[Focusly] fetchProfile error:', pRes.error.message);
+      return null;
+    }
+
+    if (!pRes.data) {
+      // First login after email confirmation: initialize rows from auth metadata
+      await Cloud.ensureInitialRecords(session);
+      const retry = await schema.from('profiles').select('*').eq('user_id', uid).maybeSingle();
+      if (!retry.data) return null;
+      return Cloud.fetchProfile();
+    }
+
+    const p = pRes.data;
+    const g = gRes.data || {};
+    const goals = [];
+    if (g.dsa_enabled) goals.push('dsa');
+    if (g.flutter_enabled) goals.push('flutter');
+    if (!goals.length) goals.push('dsa');
+
+    const d = dRes.data || {};
+    const f = fRes.data || {};
+    const lessonsMap = {};
+    const lessonNotesMap = {};
+    (lRes.data || []).forEach(row => {
+      if (row.status === 'completed') lessonsMap[row.lesson_id] = 'completed';
+      if (row.notes) lessonNotesMap[row.lesson_id] = row.notes;
+    });
+
+    const mergedCerts = { ...(d.certificates || {}), ...(f.certificates || {}) };
+
+    return {
+      id: uid,
+      name: p.full_name,
+      email: p.email,
+      goals: goals,
+      photoDataUrl: '',
+      createdAt: p.created_at,
+      ui: (sRes.data && sRes.data.ui_state) || { currentTrack: g.active_track || goals[0] },
+      progress: {
+        topics: { ...(d.topics || {}), ...(f.topics || {}) },
+        questions: d.questions || {},
+        concepts: d.concepts || {},
+        quizzes: { ...(d.quizzes || {}), ...(f.quizzes || {}) },
+        projects: f.projects || {},
+        lessons: lessonsMap,
+        lessonNotes: lessonNotesMap
+      },
+      gamification: p.gamification && typeof p.gamification === 'object' ? p.gamification : {
+        xp: p.xp || 0,
+        streak: { current: p.streak_current || 0, best: p.streak_best || 0, lastDay: p.streak_last_day || null },
+        badges: {},
+        milestones: {},
+        history: []
+      },
+      certificates: mergedCerts
+    };
   };
 
   Cloud.status = async function () {

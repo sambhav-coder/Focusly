@@ -2133,3 +2133,29 @@ body[data-track="flutter"] .project-card::before,
     grid-template-columns: 1fr;
   }
 }
+
+.auth-pw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal:has(.reg) .field input[type="password"] {
+  background: rgba(11, 15, 20, 0.82) !important;
+  border-color: rgba(248, 250, 252, 0.2) !important;
+  color: var(--fx-white) !important;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  font-size: 0.88rem !important;
+}
+
+.modal:has(.reg) .field input[type="password"]:focus {
+  border-color: var(--fx-blue) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28) !important;
+}
+
+@media (max-width: 480px) {
+  .auth-pw-grid {
+    grid-template-columns: 1fr;
+  }
+}
