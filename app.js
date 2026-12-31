@@ -15,23 +15,14 @@
     D.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const INTRO_SLIDES = [
-    { file: 'assets/intro/study.jpg' },
-    { file: 'assets/intro/code.jpg' },
-    { file: 'assets/bg/dsa/night-code.jpg' },
-    { file: 'assets/bg/dsa/library-study.jpg' },
-    { file: 'assets/bg/flutter/devices.jpg' },
-    { file: 'assets/bg/dsa/keyboard.jpg' }
-  ];
-  const REG_QUOTES = [
-    'Life rewards those who refuse to quit when it gets hard.',
-    'In the middle of every difficulty lies opportunity.',
-    'Your life changes the moment you choose discipline over comfort.',
-    'Live with purpose, build with patience, and trust your journey.',
-    'Every day is a second chance to rewrite your story.',
-    'Do not wait for an easier life; become stronger through the climb.'
+    { file: 'assets/quotes/quote-1.jpg' },
+    { file: 'assets/quotes/quote-2.jpg' },
+    { file: 'assets/quotes/quote-3.jpg' },
+    { file: 'assets/quotes/quote-4.jpg' },
+    { file: 'assets/quotes/quote-5.jpg' }
   ];
 
-  // Preload intro & registration photos to avoid crossfade flicker
+  // Preload quote wallpapers to avoid crossfade flicker
   INTRO_SLIDES.forEach(s => { const im = new Image(); im.src = s.file; });
 
   let route = { name: 'home', params: {} };
@@ -157,19 +148,24 @@
       idx++;
     }
     paintSlide();
-    const id = setInterval(() => { if (!D.hidden) paintSlide(); }, REDUCED ? 999999 : 2500);
+    const id = setInterval(() => { if (!D.hidden) paintSlide(); }, REDUCED ? 999999 : 1600);
     return { stop: () => clearInterval(id), index: () => idx };
   }
 
-  function playIntro() {
+  async function playIntro() {
     const overlay = $('intro-overlay');
-    if (!overlay) return Promise.resolve();
+    if (!overlay) return;
 
     const state = st();
     if (state.ui.introSeen && !introReplayRequested) {
       overlay.hidden = true;
       overlay.setAttribute('aria-hidden', 'true');
-      return Promise.resolve();
+      return;
+    }
+
+    // Wait briefly for Yellowtail script font so typography never swaps mid-intro
+    if (D.fonts && D.fonts.load) {
+      await Promise.race([D.fonts.load('400 72px "Yellowtail"'), sleep(750)]);
     }
 
     overlay.hidden = false;
@@ -186,19 +182,21 @@
     if (regBg && !st().user) {
       regBg.hidden = false;
       const firstSlide = regBg.querySelector('.intro-slide');
-      if (firstSlide) firstSlide.style.backgroundImage = 'url("' + INTRO_SLIDES[1].file + '")';
+      if (firstSlide) firstSlide.style.backgroundImage = 'url("' + INTRO_SLIDES[bgCycle.index() % INTRO_SLIDES.length].file + '")';
     }
 
     const finish = () => {
       if (introAborted) return;
       introAborted = true;
+      const nextIdx = bgCycle.index();
       bgCycle.stop();
+      if (regBg && !st().user) regBg.dataset.nextIdx = String(nextIdx);
       overlay.classList.add('is-done');
       D.body.classList.remove('intro-active');
       setTimeout(() => {
         overlay.hidden = true;
         overlay.setAttribute('aria-hidden', 'true');
-      }, REDUCED ? 0 : 900);
+      }, REDUCED ? 0 : 750);
       store().update(s => { s.ui.introSeen = true; });
       resolveFn();
     };
@@ -272,19 +270,17 @@
     const box = h('<div class="reg"></div>');
     openModal(box, { label: 'Register with the AIMERS board', wide: true });
 
-    // Continue motivational photographic background behind registration
+    // Continue motivational quote wallpaper slideshow behind registration
     const regBg = $('reg-bg-stage');
     let regBgCycle = null;
     if (regBg) {
       regBg.hidden = false;
-      regBgCycle = startSlideCycle(regBg, 1);
+      const startAt = Number(regBg.dataset.nextIdx || 1);
+      regBgCycle = startSlideCycle(regBg, startAt);
     }
 
-    let quoteIdx = 0;
-    let quoteTimer = null;
     const cleanupRegStage = () => {
       if (regBgCycle) { regBgCycle.stop(); regBgCycle = null; }
-      if (quoteTimer) { clearInterval(quoteTimer); quoteTimer = null; }
       if (regBg) regBg.hidden = true;
     };
 
@@ -294,7 +290,6 @@
         '<div class="reg__head">' +
         '<span class="eyebrow">AIMERS — THE BOARD OF DETERMINED MINDS</span>' +
         '<h2 class="reg__title">' + (step === 1 ? 'Welcome, Aimer!' : 'Add your photo') + '</h2>' +
-        '<p class="reg-quote" id="reg-quote">' + esc(REG_QUOTES[quoteIdx]) + '</p>' +
         '<div class="reg__steps" aria-hidden="true">' +
         '<span class="' + (step >= 1 ? 'is-on' : '') + '">1</span><i></i>' +
         '<span class="' + (step >= 2 ? 'is-on' : '') + '">2</span>' +
@@ -450,32 +445,6 @@
     }
 
     paint();
-
-    const bgQuoteEl = $('reg-bg-quote', regBg);
-    if (bgQuoteEl) bgQuoteEl.textContent = REG_QUOTES[quoteIdx];
-
-    if (!REDUCED) {
-      quoteTimer = setInterval(() => {
-        if (D.hidden) return;
-        const qEl = $('reg-quote', box);
-        const bgQ = $('reg-bg-quote', regBg);
-        if (qEl) qEl.classList.add('is-fading');
-        if (bgQ) bgQ.classList.add('is-fading');
-        setTimeout(() => {
-          quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
-          const qEl2 = $('reg-quote', box);
-          const bgQ2 = $('reg-bg-quote', regBg);
-          if (qEl2) {
-            qEl2.textContent = REG_QUOTES[quoteIdx];
-            qEl2.classList.remove('is-fading');
-          }
-          if (bgQ2) {
-            bgQ2.textContent = REG_QUOTES[quoteIdx];
-            bgQ2.classList.remove('is-fading');
-          }
-        }, 240);
-      }, 1150);
-    }
   }
 
   function FV_toast(msg, type) {
@@ -689,32 +658,6 @@
     route = { name: name, params: params };
 
     paint();
-
-    const bgQuoteEl = $('reg-bg-quote', regBg);
-    if (bgQuoteEl) bgQuoteEl.textContent = REG_QUOTES[quoteIdx];
-
-    if (!REDUCED) {
-      quoteTimer = setInterval(() => {
-        if (D.hidden) return;
-        const qEl = $('reg-quote', box);
-        const bgQ = $('reg-bg-quote', regBg);
-        if (qEl) qEl.classList.add('is-fading');
-        if (bgQ) bgQ.classList.add('is-fading');
-        setTimeout(() => {
-          quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
-          const qEl2 = $('reg-quote', box);
-          const bgQ2 = $('reg-bg-quote', regBg);
-          if (qEl2) {
-            qEl2.textContent = REG_QUOTES[quoteIdx];
-            qEl2.classList.remove('is-fading');
-          }
-          if (bgQ2) {
-            bgQ2.textContent = REG_QUOTES[quoteIdx];
-            bgQ2.classList.remove('is-fading');
-          }
-        }, 240);
-      }, 1150);
-    }
   }
 
   function paint() {
