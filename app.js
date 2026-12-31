@@ -191,10 +191,10 @@
       if (dayObj.videoType === 'playlist') {
         return `https://www.youtube-nocookie.com/embed/videoseries?list=${dayObj.playlistId}&index=${dayObj.playlistIndex}&rel=0&modestbranding=1`;
       }
-      return `https://www.youtube-nocookie.com/embed/${dayObj.videoId}?rel=0&modestbranding=1`;
+      return `https://www.youtube.com/embed/${dayObj.videoId}?rel=0&modestbranding=1`;
     } else {
       const start = currentVideoSeek !== null ? currentVideoSeek : (dayObj.startSec || 0);
-      return `https://www.youtube-nocookie.com/embed/${dayObj.videoId}?start=${start}&rel=0&modestbranding=1`;
+      return `https://www.youtube.com/embed/${dayObj.videoId}?start=${start}&rel=0&modestbranding=1`;
     }
   }
 

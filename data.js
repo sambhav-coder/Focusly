@@ -14,7 +14,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Intro to Programming, Flow of Program & First Java Program',
         duration: '~1 hr 30 min',
         videoType: 'youtube',
-        videoId: 'lmixq_bvHs0',
+        videoId: 'TAtrPoaJ7gc',
         timeline: [
           { time: '00:00', label: 'How Java works (JDK, JRE, JVM) & File Structure' },
           { time: '18:30', label: 'Input/Output with Scanner & Primitive Datatypes' },
@@ -52,9 +52,8 @@ const FOCUSLY_DATA = {
         title: 'Conditionals, Loops & Switch Statements',
         kunalTopic: 'Conditionals and Loops + Calculator Program',
         duration: '~1 hr 15 min',
-        videoType: 'playlist',
-        playlistId: 'PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ',
-        playlistIndex: 5,
+        videoType: 'youtube',
+        videoId: 'ldYLYRNaucM',
         timeline: [
           { time: '00:00', label: 'if-else & Multiple Checks' },
           { time: '19:00', label: 'for, while, do-while Loops & Fibonacci' },
@@ -93,7 +92,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Functions / Methods in Java + Pattern Trick',
         duration: '~1 hr 40 min',
         videoType: 'youtube',
-        videoId: 'vUTqyISjriY',
+        videoId: 'vvanI8NRlSI',
         timeline: [
           { time: '00:00', label: 'Method Syntax, Return Types & Pass-by-Value' },
           { time: '32:00', label: 'Block Scope, Shadowing & Varargs' },
@@ -132,7 +131,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Math for DSA + Number Manipulation',
         duration: '~1 hr 15 min',
         videoType: 'youtube',
-        videoId: 'Nt-qa_SuBHM',
+        videoId: 'lsOOs5J8ycw',
         timeline: [
           { time: '00:00', label: 'Pattern Matrix Intuition (Rows, Cols, Formula)' },
           { time: '25:00', label: 'Digit Extraction, Modulo & Division Tricks' },
@@ -179,7 +178,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Introduction to Arrays and ArrayList in Java',
         duration: '~1 hr 35 min',
         videoType: 'youtube',
-        videoId: 'n60gn2FgxhM',
+        videoId: 'n60Dn0UsbEk',
         timeline: [
           { time: '00:00', label: 'How Arrays are Stored in Heap & Stack Memory' },
           { time: '30:00', label: '2D Arrays & Dynamic Column Sizes' },
@@ -218,7 +217,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Linear Search Algorithm - Theory + Code + Questions',
         duration: '~1 hr 15 min',
         videoType: 'youtube',
-        videoId: 'fOGvgsvcCuY',
+        videoId: '_HRA37X8N_Q',
         timeline: [
           { time: '00:00', label: 'Linear Search Time/Space Complexity' },
           { time: '22:00', label: 'Search in Strings & 2D Arrays' },
@@ -311,9 +310,8 @@ const FOCUSLY_DATA = {
         title: 'Binary Search on Rotated Arrays & 2D Matrices',
         kunalTopic: 'Binary Search in 2D Arrays + Rotated BS',
         duration: '~1 hr 15 min',
-        videoType: 'playlist',
-        playlistId: 'PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ',
-        playlistIndex: 16,
+        videoType: 'youtube',
+        videoId: 'W9QJ8HaRvJQ',
         timeline: [
           { time: '00:00', label: 'Matrix Search Basics' },
           { time: '05:06', label: 'Row-Column Sorted Matrix (Staircase Search)' },
@@ -352,7 +350,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Bubble Sort & Selection Sort Theory + Code',
         duration: '~1 hr 10 min',
         videoType: 'youtube',
-        videoId: 'FOfRnHGJpQA',
+        videoId: 'F5MZyqRp_IM',
         timeline: [
           { time: '00:00', label: 'Bubble Sort Intuition, Swapping & Early Exit Flag' },
           { time: '24:00', label: 'Stability in Sorting Algorithms' },
@@ -438,7 +436,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Strings and StringBuilder in Java',
         duration: '~1 hr 25 min',
         videoType: 'youtube',
-        videoId: 'zzjnUJXGJLQ',
+        videoId: 'zL1DPZ0Ovlo',
         timeline: [
           { time: '00:00', label: 'String Pool, Immutability & == vs .equals()' },
           { time: '32:00', label: 'Why StringBuilder is O(N) vs String Concatenation O(N^2)' },
@@ -485,7 +483,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Array Interview Patterns + HashMap/Two-Pointer Intuition',
         duration: '~1 hr 20 min',
         videoType: 'youtube',
-        videoId: 'n60gn2FgxhM',
+        videoId: 'n60Dn0UsbEk',
         timeline: [
           { time: '00:00', label: 'Review Array Traversal & Two-Pointer Patterns' },
           { time: '35:00', label: 'Prefix Sums & Subarray Thinking' },
@@ -532,7 +530,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Introduction to Recursion - Learn In The Best Way',
         duration: '~1 hr 20 min',
         videoType: 'youtube',
-        videoId: 'M2uO2nMT0Fg',
+        videoId: 'M2uO2nMT0Bk',
         timeline: [
           { time: '00:00', label: 'How Function Calls Work in Stack Memory' },
           { time: '25:00', label: 'Base Condition & Recurrence Relation' },
@@ -571,7 +569,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Recursion - Level 1 Questions',
         duration: '~1 hr 15 min',
         videoType: 'youtube',
-        videoId: 'vZlwamxXMfc',
+        videoId: 'JxILxTwHukM',
         timeline: [
           { time: '00:00', label: 'Concept of Passing Numbers (n-- vs --n)' },
           { time: '22:00', label: 'Sum & Product of Digits' },
@@ -610,7 +608,7 @@ const FOCUSLY_DATA = {
         kunalTopic: 'Recursion - Array Questions (Theory + Code)',
         duration: '~1 hr 10 min',
         videoType: 'youtube',
-        videoId: 'euBBz3bKgL4',
+        videoId: 'sTdiMLom00U',
         timeline: [
           { time: '00:00', label: 'Check if Array is Sorted Using Recursion' },
           { time: '20:00', label: 'Linear Search & Returning ArrayList in Recursion' },
@@ -788,7 +786,7 @@ const FOCUSLY_DATA = {
         title: 'Dart Basics: SDK, Variables, Operators & Control Flow',
         rivaanSection: '20-Hr Course: 00:00:00 → 01:46:06',
         duration: '1 hr 46 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 0,
         timestamps: [
           { sec: 0, time: '00:00:00', label: 'Course Overview & What is Dart' },
@@ -827,7 +825,7 @@ const FOCUSLY_DATA = {
         title: 'Dart Loops, Functions, Arrow Syntax & Records',
         rivaanSection: '20-Hr Course: 01:46:06 → 02:46:53',
         duration: '1 hr 01 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 6366,
         timestamps: [
           { sec: 6366, time: '01:46:06', label: 'for, while, do-while Loops & break/continue' },
@@ -857,7 +855,7 @@ const FOCUSLY_DATA = {
         title: 'Dart OOP: Classes, Constructors & Inheritance',
         rivaanSection: '20-Hr Course: 02:46:53 → 04:15:03',
         duration: '1 hr 28 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 10013,
         timestamps: [
           { sec: 10013, time: '02:46:53', label: 'Classes, Constructors & Getters/Setters' },
@@ -888,7 +886,7 @@ const FOCUSLY_DATA = {
         title: 'OOP Pillars, Mixins, Class Modifiers & Collections',
         rivaanSection: '20-Hr Course: 04:15:03 → 06:03:03',
         duration: '1 hr 48 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 15303,
         timestamps: [
           { sec: 15303, time: '04:15:03', label: 'Polymorphism, Abstraction, Encapsulation' },
@@ -919,7 +917,7 @@ const FOCUSLY_DATA = {
         title: 'Async Dart: Exceptions, Futures, Streams & Extensions',
         rivaanSection: '20-Hr Course: 06:03:03 → 07:42:25',
         duration: '1 hr 39 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 21783,
         timestamps: [
           { sec: 21783, time: '06:03:03', label: 'Exception Handling (try/on/catch/finally)' },
@@ -950,7 +948,7 @@ const FOCUSLY_DATA = {
         title: 'Flutter SDK Setup, Emulator & First App Architecture',
         rivaanSection: '20-Hr Course: 07:42:25 → 09:40:05',
         duration: '1 hr 57 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 27745,
         timestamps: [
           { sec: 27745, time: '07:42:25', label: 'Intro to Flutter & Installing Flutter SDK' },
@@ -981,7 +979,7 @@ const FOCUSLY_DATA = {
         title: 'Currency Converter UI: Column, TextField & Styling',
         rivaanSection: '20-Hr Course: 09:40:05 → 11:30:00 (Week 1 Target)',
         duration: '1 hr 50 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 34805,
         timestamps: [
           { sec: 34805, time: '09:40:05', label: 'Relative Importing' },
@@ -1012,7 +1010,7 @@ const FOCUSLY_DATA = {
         title: 'StatefulWidget, setState & Completing Currency Converter',
         rivaanSection: '20-Hr Course: 11:30:00 → 13:09:53',
         duration: '1 hr 40 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 41400,
         timestamps: [
           { sec: 41400, time: '11:30:00', label: 'StatelessWidget vs StatefulWidget Lifecycle' },
@@ -1042,7 +1040,7 @@ const FOCUSLY_DATA = {
         title: 'Weather App UI: Cards, BackdropFilter & Horizontal Lists',
         rivaanSection: '20-Hr Course: 13:09:53 → 15:10:00',
         duration: '2 hr 00 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 47393,
         timestamps: [
           { sec: 47393, time: '13:09:53', label: 'Weather App Demo & Project Setup' },
@@ -1072,7 +1070,7 @@ const FOCUSLY_DATA = {
         title: 'Weather App API: HTTP, JSON Parsing & FutureBuilder',
         rivaanSection: '20-Hr Course: 15:10:00 → 17:38:40',
         duration: '2 hr 28 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 54600,
         timestamps: [
           { sec: 54600, time: '15:10:00', label: 'http Package & OpenWeatherMap API' },
@@ -1102,7 +1100,7 @@ const FOCUSLY_DATA = {
         title: 'Shop App: Assets, Dummy Data & Product Grid/List',
         rivaanSection: '20-Hr Course: 17:38:40 → 18:37:33',
         duration: '59 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 63520,
         timestamps: [
           { sec: 63520, time: '17:38:40', label: 'Images, pubspec.yaml Assets & Dummy Data' },
@@ -1131,7 +1129,7 @@ const FOCUSLY_DATA = {
         title: 'Shop App: Product Details, Navigation & BottomNavBar',
         rivaanSection: '20-Hr Course: 18:37:33 → 19:11:59',
         duration: '34 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 67053,
         timestamps: [
           { sec: 67053, time: '18:37:33', label: 'Designing Product Details Page' },
@@ -1162,7 +1160,7 @@ const FOCUSLY_DATA = {
         title: 'Shop App: Cart Page & Provider State Management',
         rivaanSection: '20-Hr Course: 19:11:59 → 20:09:55',
         duration: '58 min',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 69119,
         timestamps: [
           { sec: 69119, time: '19:11:59', label: 'Designing Cart Page & Provider Setup' },
@@ -1192,7 +1190,7 @@ const FOCUSLY_DATA = {
         title: 'Week 2 Build Day: Clean Architecture & Local Storage',
         rivaanSection: 'Consolidation + SharedPreferences / SQLite',
         duration: '2 hr Build',
-        videoId: 'Zbm3hjPjQMk',
+        videoId: 'CzRQ9mnmh44',
         startSec: 69119,
         timestamps: [
           { sec: 69119, time: '19:11:59', label: 'Review State Management Patterns' }
