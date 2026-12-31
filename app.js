@@ -575,6 +575,7 @@
       if (top) top.hidden = true;
       destroyMountain();
       if (window.FocuslyDSA && FocuslyDSA.clearNotesCache) FocuslyDSA.clearNotesCache();
+      if (window.FocuslyFlutter && FocuslyFlutter.clearCache) FocuslyFlutter.clearCache();
       const main = $('main-content');
       if (main) main.innerHTML = '';
       setPath('/', true);
@@ -621,8 +622,11 @@
     }
     const clean = String(path || '/dashboard').replace(/\/+$/, '') || '/dashboard';
     const hasDsa = Array.isArray(user.goals) && user.goals.indexOf('dsa') >= 0;
+    const hasFlutter = Array.isArray(user.goals) && user.goals.indexOf('flutter') >= 0;
 
     if (clean.indexOf('/dsa') === 0 && !hasDsa) {
+      currentPath = '/dashboard';
+    } else if (clean.indexOf('/flutter') === 0 && !hasFlutter) {
       currentPath = '/dashboard';
     } else {
       currentPath = clean;
@@ -650,6 +654,42 @@
       destroyMountain();
       document.title = 'Focusly — Profile & Analytics';
       FocuslyProfile.render(main, s.user);
+      return;
+    }
+    if (currentPath.indexOf('/flutter/assessment/') === 0 && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Assessment';
+      FocuslyFlutter.renderAssessment(main, decodeURIComponent(currentPath.slice('/flutter/assessment/'.length)));
+      return;
+    }
+    if (currentPath.indexOf('/flutter/project/') === 0 && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Project';
+      FocuslyFlutter.renderProject(main, decodeURIComponent(currentPath.slice('/flutter/project/'.length)));
+      return;
+    }
+    if (currentPath.indexOf('/flutter/theory/') === 0 && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Theory';
+      FocuslyFlutter.renderTheory(main, decodeURIComponent(currentPath.slice('/flutter/theory/'.length)));
+      return;
+    }
+    if (currentPath.indexOf('/flutter/room/') === 0 && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Learning Room';
+      FocuslyFlutter.renderLearningRoom(main, decodeURIComponent(currentPath.slice('/flutter/room/'.length)));
+      return;
+    }
+    if (currentPath.indexOf('/flutter/module/') === 0 && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Module';
+      FocuslyFlutter.renderModule(main, decodeURIComponent(currentPath.slice('/flutter/module/'.length)));
+      return;
+    }
+    if (currentPath === '/flutter' && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Track';
+      FocuslyFlutter.renderDashboard(main);
       return;
     }
     if (currentPath.indexOf('/dsa/room/') === 0 && window.FocuslyDSA) {
@@ -732,7 +772,7 @@
     const session = await sessionPromise;
     if (session && session.user) {
       await completeAuthSession(session);
-      if (initialPath === '/profile' || initialPath.indexOf('/dsa') === 0) {
+      if (initialPath === '/profile' || initialPath.indexOf('/dsa') === 0 || initialPath.indexOf('/flutter') === 0) {
         goPath(initialPath, true);
       }
       return;

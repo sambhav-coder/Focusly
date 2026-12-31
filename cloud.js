@@ -456,5 +456,43 @@
     return error ? { ok: false, reason: error.message } : { ok: true };
   };
 
+  Cloud.loadFlutterState = async function () {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', projects: {}, quizzes: {} };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required', projects: {}, quizzes: {} };
+
+    const { data, error } = await db()
+      .from('flutter_progress')
+      .select('projects, quizzes')
+      .eq('user_id', session.user.id)
+      .maybeSingle();
+
+    if (error) return { ok: false, reason: error.message, projects: {}, quizzes: {} };
+    return {
+      ok: true,
+      projects: (data && data.projects) || {},
+      quizzes: (data && data.quizzes) || {}
+    };
+  };
+
+  Cloud.saveFlutterState = async function (patch) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const uid = session.user.id;
+    const payload = { user_id: uid, updated_at: new Date().toISOString() };
+    if (patch && patch.projects) payload.projects = patch.projects;
+    if (patch && patch.quizzes) payload.quizzes = patch.quizzes;
+
+    const { error } = await db()
+      .from('flutter_progress')
+      .upsert(payload, { onConflict: 'user_id' });
+
+    return error ? { ok: false, reason: error.message } : { ok: true };
+  };
+
   window.FocuslyCloud = Cloud;
 }());

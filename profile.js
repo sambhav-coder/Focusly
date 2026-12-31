@@ -54,15 +54,22 @@
       const Cloud = window.FocuslyCloud;
       if (!DSA) throw new Error('DSA module unavailable.');
 
-      const [catalog, records, actRes] = await Promise.all([
+      const goals = (user && Array.isArray(user.goals) && user.goals.length) ? user.goals : ['dsa'];
+      const hasDsa = goals.indexOf('dsa') >= 0;
+      const hasFlutter = goals.indexOf('flutter') >= 0;
+
+      const [catalog, records, actRes, flBundle] = await Promise.all([
         DSA.loadCatalog(),
         DSA.ensureRecordsLoaded(true),
-        (Cloud && Cloud.loadActivity) ? Cloud.loadActivity() : Promise.resolve({ ok: true, events: [] })
+        (Cloud && Cloud.loadActivity) ? Cloud.loadActivity() : Promise.resolve({ ok: true, events: [] }),
+        (hasFlutter && window.FocuslyFlutter)
+          ? Promise.all([FocuslyFlutter.loadCatalog(), FocuslyFlutter.ensureLoaded(true)]).then(function (arr) {
+              return FocuslyFlutter.computeAnalytics(arr[0], arr[1].records, arr[1].state);
+            }).catch(function () { return null; })
+          : Promise.resolve(null)
       ]);
-
       const stats = DSA.computeAnalytics(catalog, records);
       const events = (actRes && actRes.events) || [];
-      const goals = (user && Array.isArray(user.goals) && user.goals.length) ? user.goals : ['dsa'];
       const goalLabels = goals.map(function (g) {
         return g === 'dsa' ? 'DSA with Java' : (g === 'flutter' ? 'Flutter Development' : g);
       }).join(' · ');
@@ -193,19 +200,42 @@
           : '<p class="prof-empty-note">No learning activity recorded yet. Open a topic, write notes, or mark an item attempted/completed to see your genuine timeline here.</p>') +
         '</section>';
 
+      const flutterAnalyticsHtml = flBundle
+        ? '<section class="prof-card prof-flutter-card" style="grid-column:span 12">' +
+          '  <span class="dsa-eyebrow">FLUTTER DEVELOPMENT ANALYTICS</span>' +
+          '  <div class="fl-summary-grid" style="margin-top:10px">' +
+          '    <div class="prof-kpi"><b>' + flBundle.overallPct + '%</b><span>Topics (' + flBundle.completedTopics + '/' + flBundle.totalTopics + ')</span></div>' +
+          '    <div class="prof-kpi"><b>' + flBundle.completedModules + ' / ' + flBundle.totalModules + '</b><span>Modules Passed</span></div>' +
+          '    <div class="prof-kpi"><b>' + flBundle.projectsDone + ' / ' + flBundle.totalProjects + '</b><span>Projects Completed</span></div>' +
+          '    <div class="prof-kpi"><b>' + flBundle.modules.filter(function (m) { return m.quiz && m.quiz.attempts && m.quiz.attempts.length; }).length + '</b><span>Assessments Attempted</span></div>' +
+          '  </div>' +
+          '  <div class="prof-mod-list" style="margin-top:14px">' +
+          flBundle.modules.map(function (m) {
+            const q = m.quiz || {};
+            const qTxt = q.bestScore != null ? ('Best: ' + q.bestScore + '% · ' + (q.attempts ? q.attempts.length : 0) + ' tries') : 'Not attempted';
+            const weakTxt = (q.weakConcepts && q.weakConcepts.length) ? (' · Weak: ' + q.weakConcepts.join(', ')) : '';
+            return '<div class="prof-mod-row"><div class="prof-mod-top"><button type="button" class="prof-mod-link" data-nav-path="/flutter/module/' + esc(m.slug) + '">' +
+              String(m.order).padStart(2, '0') + '. ' + esc(m.name) + '</button><span class="prof-mod-nums">' +
+              m.completed + '/' + m.total + ' topics · ' + esc(qTxt + weakTxt) + '</span></div>' +
+              '<div class="prof-bar"><span style="width:' + m.pct + '%;background:' + esc(m.accent) + '"></span></div></div>';
+          }).join('') +
+          '  </div>' +
+          '</section>'
+        : '';
+
       container.innerHTML =
         '<section class="dsa-shell prof-page" aria-label="User Profile and Analytics">' +
         '  <div class="prof-top-nav">' +
         '    <button type="button" class="dsa-back-btn" id="prof-back-mountain">← Back to Mountain World</button>' +
-        (goals.indexOf('dsa') >= 0 ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-dsa">Open DSA Roadmap →</button>' : '') +
+        '    <div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        (hasDsa ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-dsa">Open DSA Roadmap →</button>' : '') +
+        (hasFlutter ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-fl">Open Flutter Track →</button>' : '') +
+        '    </div>' +
         '  </div>' +
         '  <div class="prof-grid">' +
         userInfoHtml +
-        overviewHtml +
-        donutHtml +
-        (hasDifficulty ? '' : '') +
-        modulesHtml +
-        topicsHtml +
+        (hasDsa ? overviewHtml + donutHtml + modulesHtml + topicsHtml : '') +
+        flutterAnalyticsHtml +
         activityHtml +
         '  </div>' +
         '</section>';
@@ -214,9 +244,9 @@
         navTo('/dashboard');
       });
       const openDsaBtn = container.querySelector('#prof-open-dsa');
-      if (openDsaBtn) {
-        openDsaBtn.addEventListener('click', function () { navTo('/dsa'); });
-      }
+      if (openDsaBtn) openDsaBtn.addEventListener('click', function () { navTo('/dsa'); });
+      const openFlBtn = container.querySelector('#prof-open-fl');
+      if (openFlBtn) openFlBtn.addEventListener('click', function () { navTo('/flutter'); });
 
       container.addEventListener('click', function (e) {
         const navBtn = e.target.closest('[data-nav-path]');

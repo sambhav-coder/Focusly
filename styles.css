@@ -3526,3 +3526,227 @@ body[data-track="flutter"] .project-card::before,
     align-items: flex-start;
   }
 }
+
+/* ============================================================================
+   FLUTTER DEVELOPMENT TRACK
+   ========================================================================== */
+.fl-summary-grid, .fl-pace-grid {
+  max-width: 1180px;
+  margin: 0 auto 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.fl-continue-bar {
+  max-width: 1180px;
+  margin: 0 auto 20px;
+}
+
+.fl-pace-card {
+  max-width: 1180px;
+  margin: 0 auto 28px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.fl-pace-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.fl-pace-head h2 { margin: 0; font-size: 1.1rem; }
+
+.fl-pace-grid {
+  margin-bottom: 0;
+}
+
+.fl-pace-grid div {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(11, 15, 20, 0.78);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+}
+
+.fl-pace-grid span {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(248, 250, 252, 0.66);
+  margin-bottom: 4px;
+}
+
+.fl-pace-grid b {
+  font-size: 1.02rem;
+  color: #F8FAFC;
+}
+
+.fl-section-heading {
+  max-width: 1180px;
+  margin: 28px auto 14px;
+  font-size: 1.25rem;
+}
+
+.fl-mod-focus {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.68);
+  line-height: 1.4;
+}
+
+.dsa-module-card.is-locked {
+  opacity: 0.66;
+}
+
+.fl-proj-grid, .fl-mod-projs {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.fl-mod-projs {
+  padding: 16px;
+}
+
+.fl-proj-card {
+  padding: 16px;
+  border-radius: 14px;
+  text-align: left;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  color: #F8FAFC;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fl-proj-card.is-done {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.fl-proj-card:hover {
+  border-color: #2563EB;
+}
+
+.fl-proj-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.fl-proj-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.fl-proj-card p, .fl-proj-card span {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.68);
+}
+
+.fl-theory-card h3 {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+  color: #93c5fd;
+}
+
+.fl-theory-card p, .fl-theory-card li {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(248, 250, 252, 0.84);
+}
+
+.fl-code-block {
+  margin: 10px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #070a0f;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.84rem;
+  color: #e2e8f0;
+}
+
+.fl-assess-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.fl-q-prompt {
+  white-space: pre-wrap;
+  font-size: 0.96rem;
+  margin: 8px 0 12px;
+}
+
+.fl-assess-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fl-assess-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(11, 15, 20, 0.72);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  cursor: pointer;
+}
+
+.fl-assess-input {
+  width: 100%;
+  max-width: 380px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+  background: rgba(11, 15, 20, 0.85);
+  color: #F8FAFC;
+}
+
+.fl-q-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+}
+
+.fl-q-feedback.is-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); }
+.fl-q-feedback.is-bad { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); }
+.fl-q-feedback p { margin: 4px 0 0; }
+
+.fl-assess-footer {
+  max-width: 1180px;
+  margin: 20px auto 0;
+}
+
+.fl-as-result {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid #2563EB;
+}
+
+@media (max-width: 900px) {
+  .fl-summary-grid, .fl-pace-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

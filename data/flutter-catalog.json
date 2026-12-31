@@ -1,0 +1,2886 @@
+{
+  "version": "1.0.0",
+  "source": "Rivaan_Ranawat_Complete_Flutter_Roadmap.xlsx",
+  "generated_at": "2027-01-01",
+  "summary": {
+    "total_modules": 8,
+    "total_videos": 33,
+    "total_projects": 17,
+    "total_video_hours": 141.58,
+    "must_watch_hours": 68.7,
+    "practice_multiplier": 1.5
+  },
+  "modules": [
+    {
+      "order": 1,
+      "slug": "dart-flutter-foundation",
+      "name": "Dart & Flutter Foundation",
+      "focus": "Dart 3, OOP, Async, Flutter Widgets & 3 Starter Apps",
+      "accent": "#2563EB",
+      "sections": [
+        {
+          "title": "Dart 3 Language & OOP",
+          "subtopics": [
+            {
+              "id": "fl-m1-s1-t1",
+              "title": "Dart 3 Fundamentals & Null Safety",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 130,
+                "endSeconds": 10025,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Dart 3 Fundamentals & Null Safety and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Dart is a sound null-safe, strongly typed language compiled ahead-of-time (AOT) for mobile/desktop and just-in-time (JIT) for fast Flutter hot reload. Sound null safety guarantees that non-nullable variables can never hold null at runtime.",
+                "terminology": [
+                  {
+                    "term": "Sound Null Safety",
+                    "def": "Compile-time and runtime guarantee preventing null dereference errors unless explicitly opted in with ?."
+                  },
+                  {
+                    "term": "final vs const",
+                    "def": "final is runtime-immutable once assigned; const is compile-time constant and canonicalized in memory."
+                  }
+                ],
+                "internals": "Dart compiles to native ARM/x64 machine code via AOT for release builds, eliminating JS-bridge overhead.",
+                "code_example": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable\n  print(\"$appName — ${nickname ?? \"Aimer\"}\");\n}",
+                "code_explanation": "Uses const for compile-time string, nullable String?, and the null-coalescing operator ?? as a safe fallback.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Dart 3 Fundamentals & Null Safety before moving to advanced modules."
+                ],
+                "doc_url": "https://dart.dev/language"
+              }
+            },
+            {
+              "id": "fl-m1-s1-t2",
+              "title": "Object-Oriented Programming & Mixins",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 10025,
+                "endSeconds": 16068,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Object-Oriented Programming & Mixins and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Dart supports single-inheritance classes, abstract classes, interfaces (via implements), and Mixins (with) to share reusable behavior across unrelated class hierarchies without deep inheritance trees.",
+                "terminology": [
+                  {
+                    "term": "Mixin",
+                    "def": "A way of reusing a class body in multiple class hierarchies using the with keyword."
+                  },
+                  {
+                    "term": "implements vs extends",
+                    "def": "extends inherits implementation; implements enforces the contract of an interface."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "mixin Logger {\n  void log(String msg) => print(\"[LOG] $msg\");\n}\nclass AuthService with Logger {\n  void login() => log(\"User signed in\");\n}",
+                "code_explanation": "Logger provides reusable logging behavior mixed into AuthService via with.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Object-Oriented Programming & Mixins before moving to advanced modules."
+                ],
+                "doc_url": "https://dart.dev/language/mixins"
+              }
+            },
+            {
+              "id": "fl-m1-s1-t3",
+              "title": "Collections: List, Set, Map & Enums",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 16068,
+                "endSeconds": 17942,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Collections: List, Set, Map & Enums and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (...) operators that are used heavily inside Flutter widget trees.",
+                "terminology": [
+                  {
+                    "term": "Collections: List, Set, Map & Enums",
+                    "def": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final items = <String>[\"Dart\", \"Flutter\"];\nfinal tags = {\"mobile\", ...items}; // Set with spread\nfinal scores = {\"module1\": 100};",
+                "code_explanation": "Demonstrates generic List, Set spread operator ..., and key-value Map.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Collections: List, Set, Map & Enums before moving to advanced modules."
+                ],
+                "doc_url": "https://dart.dev/language/collections"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Asynchronous Dart",
+          "subtopics": [
+            {
+              "id": "fl-m1-s2-t1",
+              "title": "Futures, Async / Await & Error Handling",
+              "excelStep": 2,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "9i86-zRePQs",
+                "title": "Dart Futures Explained | Async Await | Flutter Basics",
+                "url": "https://www.youtube.com/watch?v=9i86-zRePQs",
+                "startSeconds": 23,
+                "endSeconds": 1027,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Futures, Async / Await & Error Handling and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query.",
+                "terminology": [
+                  {
+                    "term": "Futures, Async / Await & Error Handling",
+                    "def": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query."
+                  }
+                ],
+                "internals": "Dart runs on a single-threaded event loop with a microtask queue and an event queue.",
+                "code_example": "Future<String> fetchGoal() async {\n  await Future.delayed(Duration(milliseconds: 300));\n  return \"Flutter Mastery\";\n}",
+                "code_explanation": "async marks the function as returning a Future; await suspends execution cleanly without blocking the UI thread.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Futures, Async / Await & Error Handling before moving to advanced modules."
+                ],
+                "doc_url": "https://dart.dev/libraries/async/async-await"
+              }
+            },
+            {
+              "id": "fl-m1-s2-t2",
+              "title": "Streams & Reactive Data Flows",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 18274,
+                "endSeconds": 18567,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Streams & Reactive Data Flows and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
+                "terminology": [
+                  {
+                    "term": "Streams & Reactive Data Flows",
+                    "def": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "Stream<int> countStream() async* {\n  for (int i = 1; i <= 3; i++) {\n    await Future.delayed(Duration(seconds: 1));\n    yield i;\n  }\n}",
+                "code_explanation": "async* creates a Stream generator that emits values over time using yield.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Streams & Reactive Data Flows before moving to advanced modules."
+                ],
+                "doc_url": "https://dart.dev/libraries/async/using-streams"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Flutter Setup & Widget Fundamentals",
+          "subtopics": [
+            {
+              "id": "fl-m1-s3-t1",
+              "title": "Flutter Installation, SDK & Project Anatomy",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 18567,
+                "endSeconds": 18884,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Flutter Installation, SDK & Project Anatomy and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "A Flutter project organizes Dart code under lib/, dependencies in pubspec.yaml, and platform runners under android/, ios/, web/, and desktop folders.",
+                "terminology": [
+                  {
+                    "term": "Flutter Installation, SDK & Project Anatomy",
+                    "def": "A Flutter project organizes Dart code under lib/, dependencies in pubspec."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "void main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Text(\"Focusly\")))));",
+                "code_explanation": "runApp inflates the root widget and attaches it to the screen.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Flutter Installation, SDK & Project Anatomy before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/get-started/install"
+              }
+            },
+            {
+              "id": "fl-m1-s3-t2",
+              "title": "Widget Tree, Material, Cupertino & Starter Apps",
+              "excelStep": 1,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CzRQ9mnmh44",
+                "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+                "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
+                "startSeconds": 18884,
+                "endSeconds": 74854,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Widget Tree, Material, Cupertino & Starter Apps and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Everything in Flutter UI is a Widget. StatelessWidget is immutable configuration; StatefulWidget holds mutable State that triggers rebuilds via setState(). Includes Currency Converter, Weather App, and Shop App.",
+                "terminology": [
+                  {
+                    "term": "Widget Tree, Material, Cupertino & Starter Apps",
+                    "def": "Everything in Flutter UI is a Widget."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "class CounterBox extends StatefulWidget {\n  const CounterBox({super.key});\n  @override\n  State<CounterBox> createState() => _CounterBoxState();\n}\nclass _CounterBoxState extends State<CounterBox> {\n  int count = 0;\n  @override\n  Widget build(BuildContext context) => ElevatedButton(\n    onPressed: () => setState(() => count++),\n    child: Text(\"Count: $count\"),\n  );\n}",
+                "code_explanation": "Calling setState marks the Element dirty so Flutter rebuilds only the affected subtree.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Widget Tree, Material, Cupertino & Starter Apps before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/widgets-intro"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "slug": "responsive-ui-animations",
+      "name": "Responsive UI & Animations",
+      "focus": "Mobile/Web/Desktop Responsive Layouts & Animations",
+      "accent": "#06B6D4",
+      "sections": [
+        {
+          "title": "Adaptive & Responsive Layouts",
+          "subtopics": [
+            {
+              "id": "fl-m2-s1-t1",
+              "title": "Responsive Login UI & Custom TextFields",
+              "excelStep": 3,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "7EEfF57E0Lc",
+                "title": "Build a Fully Responsive Modern Login UI with Flutter",
+                "url": "https://www.youtube.com/watch?v=7EEfF57E0Lc",
+                "startSeconds": 0,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Responsive Login UI & Custom TextFields and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports.",
+                "terminology": [
+                  {
+                    "term": "Responsive Login UI & Custom TextFields",
+                    "def": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "ConstrainedBox(\n  constraints: const BoxConstraints(maxWidth: 420),\n  child: TextField(decoration: InputDecoration(labelText: \"Email\")),\n)",
+                "code_explanation": "Caps form width at 420 logical pixels on wide screens while shrinking cleanly on phones.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Responsive Login UI & Custom TextFields before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive"
+              }
+            },
+            {
+              "id": "fl-m2-s1-t2",
+              "title": "MediaQuery, LayoutBuilder & Adaptive Screens",
+              "excelStep": 4,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "g1hmeP8WZHU",
+                "title": "Flutter Responsive UI: WhatsApp Clone (Mobile + Web)",
+                "url": "https://www.youtube.com/watch?v=g1hmeP8WZHU",
+                "startSeconds": 92,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand MediaQuery, LayoutBuilder & Adaptive Screens and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
+                "terminology": [
+                  {
+                    "term": "MediaQuery, LayoutBuilder & Adaptive Screens",
+                    "def": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "LayoutBuilder(builder: (context, constraints) {\n  if (constraints.maxWidth > 900) return const WebSplitLayout();\n  return const MobileListLayout();\n})",
+                "code_explanation": "Switches layout cleanly at a 900px breakpoint without hardcoding device types.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master MediaQuery, LayoutBuilder & Adaptive Screens before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive"
+              }
+            },
+            {
+              "id": "fl-m2-s1-t3",
+              "title": "REST API Integration & Pagination",
+              "excelStep": 5,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "LHmbkKJhAhU",
+                "title": "Flutter Responsive UI: Google Search Clone + Pagination",
+                "url": "https://www.youtube.com/watch?v=LHmbkKJhAhU",
+                "startSeconds": 252,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand REST API Integration & Pagination and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth.",
+                "terminology": [
+                  {
+                    "term": "REST API Integration & Pagination",
+                    "def": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final res = await http.get(Uri.parse(\"https://api.example.com/items?page=$page\"));",
+                "code_explanation": "Fetches a single page slice from a REST endpoint.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master REST API Integration & Pagination before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/fetch-data"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Flutter Animations & CustomPainter",
+          "subtopics": [
+            {
+              "id": "fl-m2-s2-t1",
+              "title": "Implicit Animations & TweenAnimationBuilder",
+              "excelStep": 6,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "pv4NhV86ZKg",
+                "title": "Flutter Animations Tutorial For Beginners",
+                "url": "https://www.youtube.com/watch?v=pv4NhV86ZKg",
+                "startSeconds": 494,
+                "endSeconds": 3453,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Implicit Animations & TweenAnimationBuilder and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController.",
+                "terminology": [
+                  {
+                    "term": "Implicit Animations & TweenAnimationBuilder",
+                    "def": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "AnimatedContainer(\n  duration: const Duration(milliseconds: 300),\n  curve: Curves.easeOut,\n  width: isExpanded ? 240 : 120,\n)",
+                "code_explanation": "Automatically animates width changes over 300ms.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Implicit Animations & TweenAnimationBuilder before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/animations/implicit-animations"
+              }
+            },
+            {
+              "id": "fl-m2-s2-t2",
+              "title": "Explicit Animations, Staggered Lists & CustomPainter",
+              "excelStep": 6,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "pv4NhV86ZKg",
+                "title": "Flutter Animations Tutorial For Beginners",
+                "url": "https://www.youtube.com/watch?v=pv4NhV86ZKg",
+                "startSeconds": 3453,
+                "endSeconds": 10086,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Explicit Animations, Staggered Lists & CustomPainter and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines. CustomPainter draws custom paths and shapes directly onto Canvas.",
+                "terminology": [
+                  {
+                    "term": "Explicit Animations, Staggered Lists & CustomPainter",
+                    "def": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "class RingPainter extends CustomPainter {\n  @override\n  void paint(Canvas canvas, Size size) {\n    canvas.drawCircle(size.center(Offset.zero), 40, Paint()..color = Colors.blue);\n  }\n  @override\n  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;\n}",
+                "code_explanation": "CustomPainter renders directly to Skia/Impeller Canvas.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Explicit Animations, Staggered Lists & CustomPainter before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/animations/tutorial"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "state-management-mastery",
+      "name": "State Management Mastery",
+      "focus": "InheritedWidget, Provider, BLoC/Cubit & Riverpod 2",
+      "accent": "#8B5CF6",
+      "sections": [
+        {
+          "title": "InheritedWidget & Provider",
+          "subtopics": [
+            {
+              "id": "fl-m3-s1-t1",
+              "title": "Widget Tree Propagation & InheritedWidget",
+              "excelStep": 7,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "nZK80hQKBhE",
+                "title": "Flutter Provider Clone | InheritedWidget Under the Hood",
+                "url": "https://www.youtube.com/watch?v=nZK80hQKBhE",
+                "startSeconds": 0,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Widget Tree Propagation & InheritedWidget and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context.dependOnInheritedWidgetOfExactType and rebuild only when notified.",
+                "terminology": [
+                  {
+                    "term": "Widget Tree Propagation & InheritedWidget",
+                    "def": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final data = context.dependOnInheritedWidgetOfExactType<MyInherited>();",
+                "code_explanation": "Registers the calling BuildContext as a dependent of MyInherited.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Widget Tree Propagation & InheritedWidget before moving to advanced modules."
+                ],
+                "doc_url": "https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html"
+              }
+            },
+            {
+              "id": "fl-m3-s1-t2",
+              "title": "Provider, ChangeNotifier & MultiProvider",
+              "excelStep": 8,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "uWlw3gEl4io",
+                "title": "Flutter Provider State Management in 7 Minutes",
+                "url": "https://www.youtube.com/watch?v=uWlw3gEl4io",
+                "startSeconds": 36,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Provider, ChangeNotifier & MultiProvider and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider.",
+                "terminology": [
+                  {
+                    "term": "Provider, ChangeNotifier & MultiProvider",
+                    "def": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "ChangeNotifierProvider(\n  create: (_) => CartModel(),\n  child: Consumer<CartModel>(builder: (_, cart, __) => Text(\"${cart.count}\")),\n)",
+                "code_explanation": "Consumer scopes rebuilds to only the widgets reading CartModel.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Provider, ChangeNotifier & MultiProvider before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/simple"
+              }
+            },
+            {
+              "id": "fl-m3-s1-t3",
+              "title": "State Management Architecture Trade-offs",
+              "excelStep": 9,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "zlIgy4es5Ts",
+                "title": "Why Not GetX: Truth About Disadvantages of GetX",
+                "url": "https://www.youtube.com/watch?v=zlIgy4es5Ts",
+                "startSeconds": 115,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand State Management Architecture Trade-offs and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow.",
+                "terminology": [
+                  {
+                    "term": "State Management Architecture Trade-offs",
+                    "def": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// Prefer explicit dependency injection & testable state classes (BLoC / Riverpod)",
+                "code_explanation": "Avoid global mutable singletons that bypass the widget tree and complicate unit testing.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master State Management Architecture Trade-offs before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+              }
+            }
+          ]
+        },
+        {
+          "title": "BLoC & Riverpod 2",
+          "subtopics": [
+            {
+              "id": "fl-m3-s2-t1",
+              "title": "Cubit & BLoC Pattern (BlocProvider, Builder, Listener)",
+              "excelStep": 10,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "SDk_GldOtK8",
+                "title": "Flutter Bloc Tutorial For Beginners | BLoC Pattern & 4 Projects",
+                "url": "https://www.youtube.com/watch?v=SDk_GldOtK8",
+                "startSeconds": 219,
+                "endSeconds": 9261,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Cubit & BLoC Pattern (BlocProvider, Builder, Listener) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver.",
+                "terminology": [
+                  {
+                    "term": "Cubit & BLoC Pattern (BlocProvider, Builder, Listener)",
+                    "def": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "class CounterCubit extends Cubit<int> {\n  CounterCubit() : super(0);\n  void increment() => emit(state + 1);\n}",
+                "code_explanation": "emit publishes a new immutable state to all BlocBuilder listeners.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Cubit & BLoC Pattern (BlocProvider, Builder, Listener) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+              }
+            },
+            {
+              "id": "fl-m3-s2-t2",
+              "title": "Riverpod 2, ProviderScope, AsyncValue & Code Gen",
+              "excelStep": 11,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "pwflXIA-6YQ",
+                "title": "Flutter Riverpod 2 Tutorial for Beginners | Riverpod Generator",
+                "url": "https://www.youtube.com/watch?v=pwflXIA-6YQ",
+                "startSeconds": 81,
+                "endSeconds": 6872,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Riverpod 2, ProviderScope, AsyncValue & Code Gen and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Riverpod is a compile-safe reactive caching framework independent of BuildContext. AsyncValue cleanly models loading, data, and error states, while @riverpod code generation reduces boilerplate.",
+                "terminology": [
+                  {
+                    "term": "Riverpod 2, ProviderScope, AsyncValue & Code Gen",
+                    "def": "Riverpod is a compile-safe reactive caching framework independent of BuildContext."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "class HomeView extends ConsumerWidget {\n  const HomeView({super.key});\n  @override\n  Widget build(BuildContext context, WidgetRef ref) {\n    final count = ref.watch(counterProvider);\n    return Text(\"$count\");\n  }\n}",
+                "code_explanation": "ConsumerWidget provides WidgetRef to watch providers reactively.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Riverpod 2, ProviderScope, AsyncValue & Code Gen before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "slug": "backend-foundations",
+      "name": "Backend Foundations (Firebase & Node)",
+      "focus": "Firebase Auth/Firestore/Storage & Custom Node.js Auth",
+      "accent": "#10B981",
+      "sections": [
+        {
+          "title": "Firebase & FlutterFire",
+          "subtopics": [
+            {
+              "id": "fl-m4-s1-t1",
+              "title": "FlutterFire CLI, Firestore CRUD & Storage",
+              "excelStep": 12,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "LFlE8yV7lJY",
+                "title": "Flutter Firebase Tutorial For Beginners | FlutterFire Course",
+                "url": "https://www.youtube.com/watch?v=LFlE8yV7lJY",
+                "startSeconds": 37,
+                "endSeconds": 5779,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand FlutterFire CLI, Firestore CRUD & Storage and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "FlutterFire CLI configures firebase_options.dart across Android, iOS, and Web. Cloud Firestore provides NoSQL document/collection storage with real-time streams and security rules.",
+                "terminology": [
+                  {
+                    "term": "FlutterFire CLI, Firestore CRUD & Storage",
+                    "def": "FlutterFire CLI configures firebase_options."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "await FirebaseFirestore.instance.collection(\"tasks\").add({\"title\": \"Learn Flutter\", \"done\": false});",
+                "code_explanation": "Adds a document to the tasks collection in Cloud Firestore.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master FlutterFire CLI, Firestore CRUD & Storage before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+              }
+            },
+            {
+              "id": "fl-m4-s1-t2",
+              "title": "Firebase Auth: Email, Phone OTP, Google & Anonymous",
+              "excelStep": 13,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "u8H652UY-L8",
+                "title": "Flutter Firebase Authentication - ALL Signup/Login Methods",
+                "url": "https://www.youtube.com/watch?v=u8H652UY-L8",
+                "startSeconds": 727,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Firebase Auth: Email, Phone OTP, Google & Anonymous and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "FirebaseAuth.instance.authStateChanges() emits a Stream<User?> whenever a user signs in or signs out across Email/Password, Phone OTP, OAuth, or Anonymous sessions.",
+                "terminology": [
+                  {
+                    "term": "Firebase Auth: Email, Phone OTP, Google & Anonymous",
+                    "def": "FirebaseAuth."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "StreamBuilder<User?>(\n  stream: FirebaseAuth.instance.authStateChanges(),\n  builder: (ctx, snap) => snap.hasData ? const Home() : const Login(),\n)",
+                "code_explanation": "Reacts automatically to Firebase authentication state changes.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Firebase Auth: Email, Phone OTP, Google & Anonymous before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Custom Node.js, Express, MongoDB & JWT",
+          "subtopics": [
+            {
+              "id": "fl-m4-s2-t1",
+              "title": "Node.js, Express, MongoDB & JWT Auth Integration",
+              "excelStep": 14,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "EuP3xycjiM4",
+                "title": "Flutter Node.js Auth Tutorial with State Management (No Firebase)",
+                "url": "https://www.youtube.com/watch?v=EuP3xycjiM4",
+                "startSeconds": 16,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Node.js, Express, MongoDB & JWT Auth Integration and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Building a custom backend with Node.js, Express, and MongoDB gives full control over REST endpoints, bcrypt password hashing, JWT token signing, and auth middleware verification.",
+                "terminology": [
+                  {
+                    "term": "Node.js, Express, MongoDB & JWT Auth Integration",
+                    "def": "Building a custom backend with Node."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final res = await http.post(\n  Uri.parse(\"$baseUrl/api/signin\"),\n  headers: {\"Content-Type\": \"application/json\"},\n  body: jsonEncode({\"email\": email, \"password\": password}),\n);",
+                "code_explanation": "Sends JSON credentials from Flutter to a custom Express REST API.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Node.js, Express, MongoDB & JWT Auth Integration before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "slug": "intermediate-real-world-apps",
+      "name": "Intermediate Real-World Apps",
+      "focus": "AI Voice App, Zoom, TicTacToe, TypeRacer, IG & TikTok",
+      "accent": "#F59E0B",
+      "sections": [
+        {
+          "title": "AI & Real-Time Communication",
+          "subtopics": [
+            {
+              "id": "fl-m5-s1-t1",
+              "title": "AI Voice Assistant (OpenAI, STT & TTS)",
+              "excelStep": 15,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "Q_pz4xFow3Q",
+                "title": "Build a Flutter Voice Assistant App with ChatGPT & Dall-E AI",
+                "url": "https://www.youtube.com/watch?v=Q_pz4xFow3Q",
+                "startSeconds": 410,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand AI Voice Assistant (OpenAI, STT & TTS) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback.",
+                "terminology": [
+                  {
+                    "term": "AI Voice Assistant (OpenAI, STT & TTS)",
+                    "def": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final speech = SpeechToText();\nawait speech.initialize();",
+                "code_explanation": "Initializes platform microphone speech recognition.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master AI Voice Assistant (OpenAI, STT & TTS) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data"
+              }
+            },
+            {
+              "id": "fl-m5-s1-t2",
+              "title": "Zoom Clone (Jitsi Meet SDK & Firestore History)",
+              "excelStep": 16,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "sMA1dKbv33Y",
+                "title": "Zoom Clone | Video Conferencing App (Flutter, Firebase & Jitsi Meet)",
+                "url": "https://www.youtube.com/watch?v=sMA1dKbv33Y",
+                "startSeconds": 1318,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Zoom Clone (Jitsi Meet SDK & Firestore History) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs.",
+                "terminology": [
+                  {
+                    "term": "Zoom Clone (Jitsi Meet SDK & Firestore History)",
+                    "def": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// Join room using authenticated user displayName & room ID",
+                "code_explanation": "Connects authenticated user identity to a video conference room.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Zoom Clone (Jitsi Meet SDK & Firestore History) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+              }
+            }
+          ]
+        },
+        {
+          "title": "WebSockets & Media Feeds",
+          "subtopics": [
+            {
+              "id": "fl-m5-s2-t1",
+              "title": "Socket.io Multiplayer Games (TicTacToe & TypeRacer)",
+              "excelStep": 17,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "Aut-wfXacXg",
+                "title": "Multiplayer TicTacToe Game (Flutter, Node, Express, Socket.io, MongoDB)",
+                "url": "https://www.youtube.com/watch?v=Aut-wfXacXg",
+                "startSeconds": 1723,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Socket.io Multiplayer Games (TicTacToe & TypeRacer) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Real-time multiplayer games rely on persistent Socket.io WebSocket rooms, server-authoritative turn/timer validation, and singleton socket clients.",
+                "terminology": [
+                  {
+                    "term": "Socket.io Multiplayer Games (TicTacToe & TypeRacer)",
+                    "def": "Real-time multiplayer games rely on persistent Socket."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "socket.emit(\"joinRoom\", {\"roomId\": roomId, \"nickname\": name});",
+                "code_explanation": "Emits a room join event over a persistent Socket.io channel.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Socket.io Multiplayer Games (TicTacToe & TypeRacer) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+              }
+            },
+            {
+              "id": "fl-m5-s2-t2",
+              "title": "Social Media & Video Feeds (Instagram & TikTok)",
+              "excelStep": 19,
+              "priority": "Optional / Bonus",
+              "video": {
+                "video_id": "BBccK1zTgxw",
+                "title": "Instagram Clone | Responsive Flutter & Firebase (Android, iOS, Web)",
+                "url": "https://www.youtube.com/watch?v=BBccK1zTgxw",
+                "startSeconds": 559,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Social Media & Video Feeds (Instagram & TikTok) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks.",
+                "terminology": [
+                  {
+                    "term": "Social Media & Video Feeds (Instagram & TikTok)",
+                    "def": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "@override\nvoid dispose() {\n  _videoController.dispose();\n  super.dispose();\n}",
+                "code_explanation": "Always dispose native video controllers when leaving the widget tree.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Social Media & Video Feeds (Instagram & TikTok) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/plugins/play-video"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "slug": "architecture-clean-code",
+      "name": "Architecture & Clean Code",
+      "focus": "SOLID, Clean Architecture (Supabase+BLoC) & MVVM (FastAPI+Riverpod)",
+      "accent": "#EC4899",
+      "sections": [
+        {
+          "title": "SOLID & Clean Architecture",
+          "subtopics": [
+            {
+              "id": "fl-m6-s1-t1",
+              "title": "SOLID Principles in Flutter",
+              "excelStep": 21,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "RhXh09PMI1I",
+                "title": "The First Step To Clean Architecture | Flutter SOLID Principles",
+                "url": "https://www.youtube.com/watch?v=RhXh09PMI1I",
+                "startSeconds": 60,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand SOLID Principles in Flutter and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor.",
+                "terminology": [
+                  {
+                    "term": "SOLID Principles in Flutter",
+                    "def": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "abstract interface class AuthRepository {\n  Future<User> signIn(String email, String password);\n}",
+                "code_explanation": "High-level use cases depend on the abstract AuthRepository interface, not concrete Supabase/Firebase SDKs.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master SOLID Principles in Flutter before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/app-architecture"
+              }
+            },
+            {
+              "id": "fl-m6-s1-t2",
+              "title": "Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive)",
+              "excelStep": 22,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "ELFORM9fmss",
+                "title": "Flutter Clean Architecture Full Course (Blog App — Bloc, Supabase, Hive, GetIt)",
+                "url": "https://www.youtube.com/watch?v=ELFORM9fmss",
+                "startSeconds": 266,
+                "endSeconds": 25498,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection.",
+                "terminology": [
+                  {
+                    "term": "Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive)",
+                    "def": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "class GetBlogs implements UseCase<List<Blog>, NoParams> {\n  final BlogRepository repo;\n  GetBlogs(this.repo);\n  @override\n  Future<Either<Failure, List<Blog>>> call(NoParams p) => repo.getAllBlogs();\n}",
+                "code_explanation": "UseCase encapsulates a single business action independent of UI or database details.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/app-architecture/guide"
+              }
+            }
+          ]
+        },
+        {
+          "title": "MVVM & Feature-First Architecture",
+          "subtopics": [
+            {
+              "id": "fl-m6-s2-t1",
+              "title": "MVVM, Feature-First Structure, FastAPI & Riverpod Generators",
+              "excelStep": 23,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "CWvlOU2Y3Ik",
+                "title": "Flutter Spotify Clone — MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
+                "url": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik",
+                "startSeconds": 215,
+                "endSeconds": 36204,
+                "verified": true
+              },
+              "theory": {
+                "objectives": [
+                  "Understand MVVM, Feature-First Structure, FastAPI & Riverpod Generators and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
+                "terminology": [
+                  {
+                    "term": "MVVM, Feature-First Structure, FastAPI & Riverpod Generators",
+                    "def": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// lib/features/player/view/player_page.dart\n// lib/features/player/viewmodel/player_viewmodel.dart\n// lib/features/player/repositories/player_remote_repo.dart",
+                "code_explanation": "Feature-first layout keeps related UI, state, and data code cohesive.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master MVVM, Feature-First Structure, FastAPI & Riverpod Generators before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/app-architecture/recommendations"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "slug": "testing-production-skills",
+      "name": "Testing & Production Skills",
+      "focus": "Unit, Widget, Integration Testing & Offline-First Sync (SQLite+Docker)",
+      "accent": "#14B8A6",
+      "sections": [
+        {
+          "title": "Automated Testing Pyramid",
+          "subtopics": [
+            {
+              "id": "fl-m7-s1-t1",
+              "title": "Unit Testing, Mocking & Stubbing HTTP Calls",
+              "excelStep": 24,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "mxTW020pyuc",
+                "title": "Flutter Unit Testing Tutorial For Beginners - Practical Guide",
+                "url": "https://www.youtube.com/watch?v=mxTW020pyuc",
+                "startSeconds": 0,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Unit Testing, Mocking & Stubbing HTTP Calls and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients.",
+                "terminology": [
+                  {
+                    "term": "Unit Testing, Mocking & Stubbing HTTP Calls",
+                    "def": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "test(\"increments counter\", () {\n  final counter = Counter();\n  counter.increment();\n  expect(counter.value, 1);\n});",
+                "code_explanation": "Verifies deterministic state transitions using package:test.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Unit Testing, Mocking & Stubbing HTTP Calls before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/testing/overview"
+              }
+            },
+            {
+              "id": "fl-m7-s1-t2",
+              "title": "Widget Testing (WidgetTester & Finders)",
+              "excelStep": 25,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "6usqzoKYXag",
+                "title": "Flutter Widget Testing Tutorial For Beginners - Practical Guide",
+                "url": "https://www.youtube.com/watch?v=6usqzoKYXag",
+                "startSeconds": 0,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Widget Testing (WidgetTester & Finders) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers.",
+                "terminology": [
+                  {
+                    "term": "Widget Testing (WidgetTester & Finders)",
+                    "def": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "testWidgets(\"shows title\", (tester) async {\n  await tester.pumpWidget(const MaterialApp(home: Text(\"Focusly\")));\n  expect(find.text(\"Focusly\"), findsOneWidget);\n});",
+                "code_explanation": "pumpWidget builds the widget tree; find.text verifies presence.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Widget Testing (WidgetTester & Finders) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/testing/widget/introduction"
+              }
+            },
+            {
+              "id": "fl-m7-s1-t3",
+              "title": "Integration Testing & Performance Profiling",
+              "excelStep": 26,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "GuGdIg4iH_k",
+                "title": "Flutter Integration Testing Tutorial For Beginners - Practical Guide",
+                "url": "https://www.youtube.com/watch?v=GuGdIg4iH_k",
+                "startSeconds": 0,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Integration Testing & Performance Profiling and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling.",
+                "terminology": [
+                  {
+                    "term": "Integration Testing & Performance Profiling",
+                    "def": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "IntegrationTestWidgetsFlutterBinding.ensureInitialized();",
+                "code_explanation": "Initializes the integration test driver binding for device execution.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Integration Testing & Performance Profiling before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/testing/integration-tests"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Offline-First Architecture & Sync",
+          "subtopics": [
+            {
+              "id": "fl-m7-s2-t1",
+              "title": "SQLite Local Persistence, Auto-Sync & Dockerized Backend",
+              "excelStep": 27,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "Ulhn_Pp5bMo",
+                "title": "Offline-First Task Manager (Flutter, Node, Bloc, TypeScript, Docker, PostgreSQL, SQLite)",
+                "url": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo",
+                "startSeconds": 1977,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand SQLite Local Persistence, Auto-Sync & Dockerized Backend and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns.",
+                "terminology": [
+                  {
+                    "term": "SQLite Local Persistence, Auto-Sync & Dockerized Backend",
+                    "def": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "await db.insert(\"tasks\", {\"id\": id, \"title\": title, \"isSynced\": 0});",
+                "code_explanation": "Persists local changes immediately with isSynced=0 for background sync.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master SQLite Local Persistence, Auto-Sync & Dockerized Backend before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/persistence/sqlite"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "slug": "mega-fullstack-system-design",
+      "name": "Mega Full-Stack & System Design Apps",
+      "focus": "Google Docs, Twitter, Reddit, WhatsApp, Amazon & YouTube (AWS)",
+      "accent": "#F97316",
+      "sections": [
+        {
+          "title": "Collaborative & Social Platforms",
+          "subtopics": [
+            {
+              "id": "fl-m8-s1-t1",
+              "title": "Google Docs (OAuth, JWT & Socket.io Collaboration)",
+              "excelStep": 28,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "W6vAQdzLcu4",
+                "title": "Google Docs Clone (Flutter, Node.js, Express, Socket.io, MongoDB, Riverpod)",
+                "url": "https://www.youtube.com/watch?v=W6vAQdzLcu4",
+                "startSeconds": 549,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Google Docs (OAuth, JWT & Socket.io Collaboration) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Demonstrates real-time collaborative document editing using Socket.io delta broadcasts, debounced auto-save to MongoDB, and JWT-protected REST APIs.",
+                "terminology": [
+                  {
+                    "term": "Google Docs (OAuth, JWT & Socket.io Collaboration)",
+                    "def": "Demonstrates real-time collaborative document editing using Socket."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "socket.emit(\"typing\", {\"delta\": delta, \"room\": docId});",
+                "code_explanation": "Broadcasts editor deltas to collaborators in the same document room.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Google Docs (OAuth, JWT & Socket.io Collaboration) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+              }
+            },
+            {
+              "id": "fl-m8-s1-t2",
+              "title": "Twitter / X (Appwrite, Docker & Realtime Feeds)",
+              "excelStep": 29,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "XnxZLhtkFeg",
+                "title": "Twitter Clone (Flutter, Appwrite, Docker & Riverpod)",
+                "url": "https://www.youtube.com/watch?v=XnxZLhtkFeg",
+                "startSeconds": 114,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Twitter / X (Appwrite, Docker & Realtime Feeds) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management.",
+                "terminology": [
+                  {
+                    "term": "Twitter / X (Appwrite, Docker & Realtime Feeds)",
+                    "def": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "final realtime = Realtime(client);\nfinal sub = realtime.subscribe([\"databases.*.collections.*.documents\"]);",
+                "code_explanation": "Subscribes to live document mutations from Appwrite.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Twitter / X (Appwrite, Docker & Realtime Feeds) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+              }
+            },
+            {
+              "id": "fl-m8-s1-t3",
+              "title": "Reddit & WhatsApp (Riverpod 2.0, Communities & Calling)",
+              "excelStep": 30,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "B8Sx7wGiY-s",
+                "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 — Responsive)",
+                "url": "https://www.youtube.com/watch?v=B8Sx7wGiY-s",
+                "startSeconds": 338,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Scales Riverpod 2.0 across complex multi-feature social and messaging apps including Routemaster deep-linking, moderation roles, media stories, and real-time calls.",
+                "terminology": [
+                  {
+                    "term": "Reddit & WhatsApp (Riverpod 2.0, Communities & Calling)",
+                    "def": "Scales Riverpod 2."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// Separate feature providers for Auth, Communities, Chat & Stories",
+                "code_explanation": "Modular provider scoping keeps large multi-screen apps maintainable.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/navigation"
+              }
+            }
+          ]
+        },
+        {
+          "title": "E-Commerce & Cloud System Design",
+          "subtopics": [
+            {
+              "id": "fl-m8-s2-t1",
+              "title": "Amazon E-Commerce & Admin Analytics Panel",
+              "excelStep": 32,
+              "priority": "Recommended",
+              "video": {
+                "video_id": "O3nmP-lZAdg",
+                "title": "Amazon Clone with Admin Panel (Flutter, Node.js, Express, MongoDB, Provider)",
+                "url": "https://www.youtube.com/watch?v=O3nmP-lZAdg",
+                "startSeconds": 2334,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand Amazon E-Commerce & Admin Analytics Panel and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Builds role-based customer & admin experiences backed by Node.js/Express/MongoDB APIs, cart & order pipelines, payment flows, and admin sales charts.",
+                "terminology": [
+                  {
+                    "term": "Amazon E-Commerce & Admin Analytics Panel",
+                    "def": "Builds role-based customer & admin experiences backed by Node."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// Role-gated routing: user.type == \"admin\" ? AdminScreen() : BottomBar()",
+                "code_explanation": "Routes authenticated users based on verified backend role.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master Amazon E-Commerce & Admin Analytics Panel before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/ui/navigation"
+              }
+            },
+            {
+              "id": "fl-m8-s2-t2",
+              "title": "YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS)",
+              "excelStep": 33,
+              "priority": "Must Watch",
+              "video": {
+                "video_id": "_88Uvrvp3UM",
+                "title": "YouTube-like Video Streaming App (AWS, FastAPI, Docker, Redis, PostgreSQL, Flutter, BLoC)",
+                "url": "https://www.youtube.com/watch?v=_88Uvrvp3UM",
+                "startSeconds": 300,
+                "endSeconds": null,
+                "verified": false
+              },
+              "theory": {
+                "objectives": [
+                  "Understand YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) and apply it cleanly in Dart/Flutter apps."
+                ],
+                "explanation": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client.",
+                "terminology": [
+                  {
+                    "term": "YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS)",
+                    "def": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client."
+                  }
+                ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "code_example": "// Client uploads directly to S3 via short-lived presigned URL -> SQS triggers transcoding",
+                "code_explanation": "Offloads heavy binary upload traffic from API servers directly to object storage.",
+                "use_cases": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "common_mistakes": [
+                  "Overcomplicating early abstractions before understanding core framework guarantees."
+                ],
+                "takeaways": [
+                  "Master YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) before moving to advanced modules."
+                ],
+                "doc_url": "https://docs.flutter.dev/app-architecture"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "step": 1,
+      "phase": 1,
+      "category": "Core Course",
+      "title": "The Complete Dart & Flutter Developer Course (Beginner to Advanced)",
+      "videoId": "CzRQ9mnmh44",
+      "durationHrs": 20.79,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "Dart 3, OOP, Futures, Streams, Widgets, Material/Cupertino, Currency Converter, Weather App, Shop App",
+      "actionPlan": "00:00:00 Dart Basics -> 02:46:53 OOP & Mixins -> 04:40:48 Collections -> 06:11:45 Futures & Streams -> 07:42:25 Flutter Setup -> 08:37:24 Widgets & 3 Starter Apps",
+      "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44"
+    },
+    {
+      "step": 2,
+      "phase": 1,
+      "category": "Concept Deep-Dive",
+      "title": "Dart Futures Explained | Async Await | Flutter Basics",
+      "videoId": "9i86-zRePQs",
+      "durationHrs": 0.45,
+      "year": 2021,
+      "priority": "Optional / Bonus",
+      "tech": "Async/Await, Future.delayed, try/catch, Custom Futures, HTTP JSON",
+      "actionPlan": "00:01:21 What are Futures -> 00:03:41 then/catchError -> 00:11:29 async/await -> 00:20:02 Creating Custom Futures",
+      "url": "https://www.youtube.com/watch?v=9i86-zRePQs"
+    },
+    {
+      "step": 3,
+      "phase": 2,
+      "category": "UI Practice",
+      "title": "Build a Fully Responsive Modern Login UI with Flutter",
+      "videoId": "7EEfF57E0Lc",
+      "durationHrs": 0.44,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Dark Theme, Responsive Layout, Custom TextFields, Cross-platform UI",
+      "actionPlan": "Quick 26-min hands-on drill to practice clean dark-mode UI across Android, iOS, Web & Desktop.",
+      "url": "https://www.youtube.com/watch?v=7EEfF57E0Lc"
+    },
+    {
+      "step": 4,
+      "phase": 2,
+      "category": "UI Project",
+      "title": "Flutter Responsive UI: WhatsApp Clone (Mobile + Web)",
+      "videoId": "g1hmeP8WZHU",
+      "durationHrs": 1.5,
+      "year": 2021,
+      "priority": "Must Watch",
+      "tech": "LayoutBuilder, MediaQuery, Adaptive Screens, Netlify Web Hosting",
+      "actionPlan": "00:01:32 Setup -> 00:09:18 Mobile UI -> 00:24:49 Web Contacts & Chat Layout -> 01:27:28 Hosting Flutter Web on Netlify",
+      "url": "https://www.youtube.com/watch?v=g1hmeP8WZHU"
+    },
+    {
+      "step": 5,
+      "phase": 2,
+      "category": "UI + API Project",
+      "title": "Flutter Responsive UI: Google Search Clone + Pagination",
+      "videoId": "LHmbkKJhAhU",
+      "durationHrs": 2.29,
+      "year": 2021,
+      "priority": "Recommended",
+      "tech": "Responsive Layout, Google Custom Search API, HTTP/Dio, Pagination",
+      "actionPlan": "00:04:12 Responsive Layout -> 00:59:50 Search Results UI -> 01:29:41 Google API Setup -> 02:00:08 Adding Pagination",
+      "url": "https://www.youtube.com/watch?v=LHmbkKJhAhU"
+    },
+    {
+      "step": 6,
+      "phase": 2,
+      "category": "Core Course",
+      "title": "Flutter Animations Tutorial For Beginners",
+      "videoId": "pv4NhV86ZKg",
+      "durationHrs": 2.8,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "Implicit Animations, TweenAnimationBuilder, Explicit Animations, Staggered Lists, Page Transitions, CustomPainter",
+      "actionPlan": "00:08:14 Implicit Animations -> 00:34:10 TweenAnimationBuilder -> 00:57:33 Explicit Animations -> 01:29:44 Staggered List -> 01:47:12 Loading & Custom Painter",
+      "url": "https://www.youtube.com/watch?v=pv4NhV86ZKg"
+    },
+    {
+      "step": 7,
+      "phase": 3,
+      "category": "Concept Deep-Dive",
+      "title": "Flutter Provider Clone | InheritedWidget Under the Hood",
+      "videoId": "nZK80hQKBhE",
+      "durationHrs": 0.05,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "InheritedWidget, Widget Tree Propagation, Zero-Dependency State",
+      "actionPlan": "3-min video explaining how Provider actually works behind the scenes using InheritedWidget.",
+      "url": "https://www.youtube.com/watch?v=nZK80hQKBhE"
+    },
+    {
+      "step": 8,
+      "phase": 3,
+      "category": "Core Course",
+      "title": "Flutter Provider State Management in 7 Minutes",
+      "videoId": "uWlw3gEl4io",
+      "durationHrs": 0.12,
+      "year": 2022,
+      "priority": "Must Watch",
+      "tech": "Provider, ChangeNotifierProvider, Consumer, StreamProvider, FutureProvider, MultiProvider",
+      "actionPlan": "00:36 Provider -> 01:29 ChangeNotifierProvider -> 03:24 Consumer -> 04:07 Stream/FutureProvider -> 05:08 MultiProvider",
+      "url": "https://www.youtube.com/watch?v=uWlw3gEl4io"
+    },
+    {
+      "step": 9,
+      "phase": 3,
+      "category": "Concept Deep-Dive",
+      "title": "Why Not GetX: Truth About Disadvantages of GetX",
+      "videoId": "zlIgy4es5Ts",
+      "durationHrs": 0.12,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Architecture Trade-offs, Anti-Patterns, Testing Limitations",
+      "actionPlan": "01:55 Anti-patterns -> 05:01 Testability issues. Watch to understand why industry prefers BLoC/Riverpod.",
+      "url": "https://www.youtube.com/watch?v=zlIgy4es5Ts"
+    },
+    {
+      "step": 10,
+      "phase": 3,
+      "category": "Core Course",
+      "title": "Flutter Bloc Tutorial For Beginners | BLoC Pattern & 4 Projects",
+      "videoId": "SDk_GldOtK8",
+      "durationHrs": 2.57,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "Cubit, Bloc, BlocProvider, BlocBuilder, BlocListener, BlocConsumer, BlocObserver, API Integration",
+      "actionPlan": "00:03:39 Counter (Cubit) -> 00:30:38 Counter (Bloc) -> 00:50:18 Todo App -> 01:11:59 Login Validation -> 02:01:09 Weather App BLoC Architecture",
+      "url": "https://www.youtube.com/watch?v=SDk_GldOtK8"
+    },
+    {
+      "step": 11,
+      "phase": 3,
+      "category": "Core Course",
+      "title": "Flutter Riverpod 2 Tutorial for Beginners | Riverpod Generator",
+      "videoId": "pwflXIA-6YQ",
+      "durationHrs": 1.91,
+      "year": 2022,
+      "priority": "Must Watch",
+      "tech": "ProviderScope, ConsumerWidget, StateNotifierProvider, FutureProvider, StreamProvider, .family, .autoDispose, Code Gen",
+      "actionPlan": "00:01:21 ProviderScope -> 00:18:20 StateProvider -> 00:25:25 StateNotifier -> 00:53:41 FutureProvider/AsyncValue -> 01:18:50 Modifiers -> 01:45:25 Riverpod Generator",
+      "url": "https://www.youtube.com/watch?v=pwflXIA-6YQ"
+    },
+    {
+      "step": 12,
+      "phase": 4,
+      "category": "Core Course",
+      "title": "Flutter Firebase Tutorial For Beginners | FlutterFire Course",
+      "videoId": "LFlE8yV7lJY",
+      "durationHrs": 1.61,
+      "year": 2024,
+      "priority": "Must Watch",
+      "tech": "FlutterFire CLI, Firebase Auth, Cloud Firestore CRUD, Firebase Storage",
+      "actionPlan": "00:00:37 Connecting Firebase -> 00:11:00 Auth (Signup/Login/Persistence) -> 00:30:35 Firestore CRUD -> 01:16:53 Firebase Storage",
+      "url": "https://www.youtube.com/watch?v=LFlE8yV7lJY"
+    },
+    {
+      "step": 13,
+      "phase": 4,
+      "category": "Backend Deep-Dive",
+      "title": "Flutter Firebase Authentication - ALL Signup/Login Methods",
+      "videoId": "u8H652UY-L8",
+      "durationHrs": 1.58,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Email/Password, Phone OTP, Google Sign-In, Facebook Sign-In, Anonymous Auth, Provider",
+      "actionPlan": "00:12:07 Email/Pass -> 00:28:12 Phone OTP -> 00:46:13 Google Sign-In -> 01:02:08 Facebook Sign-In -> 01:21:34 State Persistence",
+      "url": "https://www.youtube.com/watch?v=u8H652UY-L8"
+    },
+    {
+      "step": 14,
+      "phase": 4,
+      "category": "Backend Deep-Dive",
+      "title": "Flutter Node.js Auth Tutorial with State Management (No Firebase)",
+      "videoId": "EuP3xycjiM4",
+      "durationHrs": 1.27,
+      "year": 2022,
+      "priority": "Must Watch",
+      "tech": "Node.js, Express, MongoDB, JWT Auth, Auth Middleware, Provider",
+      "actionPlan": "00:00:16 Node & MongoDB Setup -> 00:12:22 Signup/Signin APIs -> 00:30:43 Flutter Client Integration -> 00:55:13 Persisting State & Auth Middleware",
+      "url": "https://www.youtube.com/watch?v=EuP3xycjiM4"
+    },
+    {
+      "step": 15,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "Build a Flutter Voice Assistant App with ChatGPT & Dall-E AI",
+      "videoId": "Q_pz4xFow3Q",
+      "durationHrs": 1.51,
+      "year": 2023,
+      "priority": "Recommended",
+      "tech": "REST APIs, OpenAI ChatGPT & Dall-E API, Speech-to-Text, Text-to-Speech, Animations",
+      "actionPlan": "00:06:50 UI -> 00:32:57 Speech-to-Text -> 00:52:12 ChatGPT API -> 01:06:50 Dall-E Image Gen -> 01:10:33 TTS & Animations",
+      "url": "https://www.youtube.com/watch?v=Q_pz4xFow3Q"
+    },
+    {
+      "step": 16,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "Zoom Clone | Video Conferencing App (Flutter, Firebase & Jitsi Meet)",
+      "videoId": "sMA1dKbv33Y",
+      "durationHrs": 2.28,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Firebase Google Sign-In, Firestore, Jitsi Meet SDK, Video Calls, Screen Share",
+      "actionPlan": "00:21:58 Firebase & Google Auth -> 01:10:40 Jitsi Meet Setup -> 01:21:33 Create/Join Meetings -> 01:59:15 Meeting History in Firestore",
+      "url": "https://www.youtube.com/watch?v=sMA1dKbv33Y"
+    },
+    {
+      "step": 17,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "Multiplayer TicTacToe Game (Flutter, Node, Express, Socket.io, MongoDB)",
+      "videoId": "Aut-wfXacXg",
+      "durationHrs": 3.3,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "WebSockets (Socket.io), Node.js, Express, MongoDB, Provider, Real-Time Rooms",
+      "actionPlan": "00:28:43 Node Server & MongoDB -> 00:51:33 Socket.io -> 00:57:53 Create/Join Rooms -> 02:26:16 Realtime X/O Board & Game Logic",
+      "url": "https://www.youtube.com/watch?v=Aut-wfXacXg"
+    },
+    {
+      "step": 18,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "Multiplayer TypeRacer Clone (Flutter, Node, Socket.io, MongoDB, Provider)",
+      "videoId": "DabC5B508tQ",
+      "durationHrs": 4.71,
+      "year": 2022,
+      "priority": "Optional / Bonus",
+      "tech": "Socket.io, Singleton Pattern, Node.js, MongoDB, Real-Time Leaderboard & WPM",
+      "actionPlan": "00:32:18 Node/Socket Setup -> 01:17:33 Singleton Pattern -> 01:26:31 Rooms & Timer -> 04:06:57 WPM Calculation & Deployment",
+      "url": "https://www.youtube.com/watch?v=DabC5B508tQ"
+    },
+    {
+      "step": 19,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "Instagram Clone | Responsive Flutter & Firebase (Android, iOS, Web)",
+      "videoId": "BBccK1zTgxw",
+      "durationHrs": 6.88,
+      "year": 2021,
+      "priority": "Optional / Bonus",
+      "tech": "Firebase Auth, Firestore, Storage, Provider, Feed, Likes, Comments, Follow, Search",
+      "actionPlan": "00:09:19 Responsive Layout -> 01:02:29 Auth -> 03:21:06 Upload Posts -> 04:21:52 Like Animation & Comments -> 05:28:44 Search, Profile & Follow",
+      "url": "https://www.youtube.com/watch?v=BBccK1zTgxw"
+    },
+    {
+      "step": 20,
+      "phase": 5,
+      "category": "Full App Project",
+      "title": "TikTok Clone | Full Stack Flutter, Firebase & GetX",
+      "videoId": "4E4V9F3cbp4",
+      "durationHrs": 3.81,
+      "year": 2022,
+      "priority": "Optional / Bonus",
+      "tech": "Video Player, Video Compression, Thumbnails, Firebase, GetX",
+      "actionPlan": "00:30:07 Firebase Setup -> 01:32:34 Video Compression & Upload -> 01:52:53 Vertical Video Feed -> 02:23:44 Likes, Comments & Profile",
+      "url": "https://www.youtube.com/watch?v=4E4V9F3cbp4"
+    },
+    {
+      "step": 21,
+      "phase": 6,
+      "category": "Core Course",
+      "title": "The First Step To Clean Architecture | Flutter SOLID Principles",
+      "videoId": "RhXh09PMI1I",
+      "durationHrs": 0.47,
+      "year": 2024,
+      "priority": "Must Watch",
+      "tech": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion",
+      "actionPlan": "00:01:00 S -> 00:05:34 O -> 00:13:11 L -> 00:18:07 I -> 00:22:54 D. Essential before Clean Architecture.",
+      "url": "https://www.youtube.com/watch?v=RhXh09PMI1I"
+    },
+    {
+      "step": 22,
+      "phase": 6,
+      "category": "Architecture Capstone",
+      "title": "Flutter Clean Architecture Full Course (Blog App — Bloc, Supabase, Hive, GetIt)",
+      "videoId": "ELFORM9fmss",
+      "durationHrs": 7.08,
+      "year": 2024,
+      "priority": "Must Watch",
+      "tech": "Clean Architecture (Data/Domain/Presentation), SOLID, BLoC, Supabase (PostgreSQL), Hive Offline Cache, get_it DI",
+      "actionPlan": "00:04:26 Clean Arch Layers -> 01:06:40 Domain Layer -> 01:16:04 Supabase -> 01:40:25 UseCases & Auth Bloc -> 02:09:52 get_it DI -> 03:15:22 Full Blog CRUD + Hive",
+      "url": "https://www.youtube.com/watch?v=ELFORM9fmss"
+    },
+    {
+      "step": 23,
+      "phase": 6,
+      "category": "Architecture Capstone",
+      "title": "Flutter Spotify Clone — MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
+      "videoId": "CWvlOU2Y3Ik",
+      "durationHrs": 10.06,
+      "year": 2024,
+      "priority": "Must Watch",
+      "tech": "MVVM Architecture, Feature-First Structure, FastAPI, PostgreSQL, Hive, Riverpod Generators, Audio Streaming",
+      "actionPlan": "00:03:35 MVVM & Folder Structure -> 00:09:39 Auth UI -> 00:52:43 FastAPI & PostgreSQL Setup -> Full-stack music upload, streaming, favorites & local Hive cache",
+      "url": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik"
+    },
+    {
+      "step": 24,
+      "phase": 7,
+      "category": "Core Course",
+      "title": "Flutter Unit Testing Tutorial For Beginners - Practical Guide",
+      "videoId": "mxTW020pyuc",
+      "durationHrs": 1.12,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "Unit Testing, Mocking, Stubbing, HTTP Testing, Dependency Injection",
+      "actionPlan": "Counter app unit tests -> Testing classes with external HTTP dependencies using mocks & stubs.",
+      "url": "https://www.youtube.com/watch?v=mxTW020pyuc"
+    },
+    {
+      "step": 25,
+      "phase": 7,
+      "category": "Core Course",
+      "title": "Flutter Widget Testing Tutorial For Beginners - Practical Guide",
+      "videoId": "6usqzoKYXag",
+      "durationHrs": 0.77,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "WidgetTester, Finders, Testing UI, API Widgets & Animations",
+      "actionPlan": "Practical widget tests on 3 apps: Counter App, External API Fetch App, and Animations App.",
+      "url": "https://www.youtube.com/watch?v=6usqzoKYXag"
+    },
+    {
+      "step": 26,
+      "phase": 7,
+      "category": "Core Course",
+      "title": "Flutter Integration Testing Tutorial For Beginners - Practical Guide",
+      "videoId": "GuGdIg4iH_k",
+      "durationHrs": 0.29,
+      "year": 2023,
+      "priority": "Must Watch",
+      "tech": "End-to-End Integration Testing, Real Device/Emulator Testing, Performance Profiling",
+      "actionPlan": "Complete end-to-end integration test of a Login flow on a real app environment.",
+      "url": "https://www.youtube.com/watch?v=GuGdIg4iH_k"
+    },
+    {
+      "step": 27,
+      "phase": 7,
+      "category": "Production Capstone",
+      "title": "Offline-First Task Manager (Flutter, Node, Bloc, TypeScript, Docker, PostgreSQL, SQLite)",
+      "videoId": "Ulhn_Pp5bMo",
+      "durationHrs": 6,
+      "year": 2024,
+      "priority": "Must Watch",
+      "tech": "Offline-First Sync, SQLite, BLoC/Cubit, Node + TypeScript, Drizzle ORM, Docker, PostgreSQL",
+      "actionPlan": "00:32:57 Node+TS+Docker+Postgres -> 02:22:42 Auth Cubit -> 03:07:59 Offline-First Architecture -> 03:09:51 SQLite Local DB & Auto-Sync",
+      "url": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo"
+    },
+    {
+      "step": 28,
+      "phase": 8,
+      "category": "Full-Stack Capstone",
+      "title": "Google Docs Clone (Flutter, Node.js, Express, Socket.io, MongoDB, Riverpod)",
+      "videoId": "W6vAQdzLcu4",
+      "durationHrs": 5.03,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Google OAuth (No Firebase), JWT, Rich Text Editor, Real-Time Collaborative Editing, Socket.io, Riverpod",
+      "actionPlan": "00:09:09 GCP OAuth -> 00:35:38 Node+MongoDB -> 02:03:37 JWT & Middleware -> 04:10:05 Socket.io Collaborative Editing & Auto-Save",
+      "url": "https://www.youtube.com/watch?v=W6vAQdzLcu4"
+    },
+    {
+      "step": 29,
+      "phase": 8,
+      "category": "Full-Stack Capstone",
+      "title": "Twitter Clone (Flutter, Appwrite, Docker & Riverpod)",
+      "videoId": "XnxZLhtkFeg",
+      "durationHrs": 9.05,
+      "year": 2023,
+      "priority": "Recommended",
+      "tech": "Appwrite Auth/DB/Storage/Realtime, Docker, Riverpod, Hashtags, Retweets, Notifications",
+      "actionPlan": "00:01:54 Appwrite & Docker Setup -> 00:17:46 Architecture -> 00:55:10 Auth & DI -> Full Twitter feed, hashtags, notifications & Twitter Blue",
+      "url": "https://www.youtube.com/watch?v=XnxZLhtkFeg"
+    },
+    {
+      "step": 30,
+      "phase": 8,
+      "category": "Full-Stack Capstone",
+      "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 — Responsive)",
+      "videoId": "B8Sx7wGiY-s",
+      "durationHrs": 9.58,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Firebase, Riverpod 2.0, Routemaster Routing, Dark/Light Theme, Communities, Mod Tools, Android/iOS/Web",
+      "actionPlan": "00:05:38 Folder Structure -> 00:24:32 Firebase & Google/Guest Auth -> Communities, Upvotes/Downvotes, Awards, Moderator controls & Responsive Web",
+      "url": "https://www.youtube.com/watch?v=B8Sx7wGiY-s"
+    },
+    {
+      "step": 31,
+      "phase": 8,
+      "category": "Full-Stack Capstone",
+      "title": "Full Stack WhatsApp Clone (Flutter, Firebase & Riverpod 2.0)",
+      "videoId": "yqwfP2vXWJQ",
+      "durationHrs": 10.38,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "Phone OTP Auth, 1-on-1 & Group Chat, Audio/Video/GIF/Image Sharing, 24h Status, Video Calling, Riverpod",
+      "actionPlan": "00:59:51 Phone Auth -> 01:14:05 Riverpod -> 02:42:53 Phone Contacts -> 03:47:47 Real-time Chat, Seen Status, Replies, Stories & Video Calls",
+      "url": "https://www.youtube.com/watch?v=yqwfP2vXWJQ"
+    },
+    {
+      "step": 32,
+      "phase": 8,
+      "category": "Full-Stack Capstone",
+      "title": "Amazon Clone with Admin Panel (Flutter, Node.js, Express, MongoDB, Provider)",
+      "videoId": "O3nmP-lZAdg",
+      "durationHrs": 11.44,
+      "year": 2022,
+      "priority": "Recommended",
+      "tech": "E-Commerce UI, Node/Express REST APIs, MongoDB, Provider, Cart, Ratings, GPay/Apple Pay, Admin Sales Charts",
+      "actionPlan": "00:38:54 Node/Express/MongoDB -> 01:21:30 Auth & Middleware -> 03:25:11 Shop UI, Cart, Search, Ratings, Checkout & Admin Analytics Panel",
+      "url": "https://www.youtube.com/watch?v=O3nmP-lZAdg"
+    },
+    {
+      "step": 33,
+      "phase": 8,
+      "category": "System Design Capstone",
+      "title": "YouTube-like Video Streaming App (AWS, FastAPI, Docker, Redis, PostgreSQL, Flutter, BLoC)",
+      "videoId": "_88Uvrvp3UM",
+      "durationHrs": 10.32,
+      "year": 2025,
+      "priority": "Must Watch",
+      "tech": "AWS (IAM, Cognito, S3, SQS), FastAPI, Docker, Redis, PostgreSQL, Flutter BLoC, Video Transcoding Architecture",
+      "actionPlan": "00:05:00 Docker & Postgres -> 00:58:11 AWS IAM & Cognito -> 02:41:59 Video Upload & Processing System Design -> Full Flutter BLoC Client",
+      "url": "https://www.youtube.com/watch?v=_88Uvrvp3UM"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "num": 1,
+      "name": "WhatsApp Responsive UI (Mobile + Web)",
+      "step": 4,
+      "moduleOrder": 2,
+      "difficulty": "Beginner",
+      "stateMgmt": "setState",
+      "backend": "None (UI + Netlify Hosting)",
+      "durationHrs": 1.5,
+      "videoId": "g1hmeP8WZHU",
+      "milestones": [
+        "Responsive layout scaffolding (LayoutBuilder)",
+        "Mobile chat list & conversation screen",
+        "Desktop/Web split-pane layout",
+        "Deploy Flutter Web build to Netlify"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=g1hmeP8WZHU"
+    },
+    {
+      "id": "proj-2",
+      "num": 2,
+      "name": "Google Search Clone (Responsive + API)",
+      "step": 5,
+      "moduleOrder": 2,
+      "difficulty": "Beginner",
+      "stateMgmt": "setState",
+      "backend": "Google Custom Search API",
+      "durationHrs": 2.29,
+      "videoId": "LHmbkKJhAhU",
+      "milestones": [
+        "Responsive search homepage & header",
+        "Google Custom Search JSON API service",
+        "Search results list UI",
+        "Pagination controls & state handling"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=LHmbkKJhAhU"
+    },
+    {
+      "id": "proj-3",
+      "num": 3,
+      "name": "AI Voice Assistant (ChatGPT + Dall-E)",
+      "step": 15,
+      "moduleOrder": 5,
+      "difficulty": "Beginner+",
+      "stateMgmt": "setState",
+      "backend": "OpenAI REST APIs",
+      "durationHrs": 1.51,
+      "videoId": "Q_pz4xFow3Q",
+      "milestones": [
+        "Voice assistant UI & animations",
+        "Speech-to-Text microphone capture",
+        "OpenAI ChatGPT & Dall-E REST integration",
+        "Text-to-Speech response playback"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Q_pz4xFow3Q"
+    },
+    {
+      "id": "proj-4",
+      "num": 4,
+      "name": "Zoom Video Conferencing Clone",
+      "step": 16,
+      "moduleOrder": 5,
+      "difficulty": "Intermediate",
+      "stateMgmt": "setState / Stream",
+      "backend": "Firebase Auth + Firestore + Jitsi Meet",
+      "durationHrs": 2.28,
+      "videoId": "sMA1dKbv33Y",
+      "milestones": [
+        "Firebase Google Sign-In setup",
+        "Jitsi Meet SDK integration",
+        "Create & join meeting rooms",
+        "Persist meeting history in Cloud Firestore"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=sMA1dKbv33Y"
+    },
+    {
+      "id": "proj-5",
+      "num": 5,
+      "name": "Multiplayer TicTacToe Game",
+      "step": 17,
+      "moduleOrder": 5,
+      "difficulty": "Intermediate",
+      "stateMgmt": "Provider",
+      "backend": "Node.js + Express + Socket.io + MongoDB",
+      "durationHrs": 3.3,
+      "videoId": "Aut-wfXacXg",
+      "milestones": [
+        "Node.js + Express + MongoDB server setup",
+        "Socket.io bidirectional event channels",
+        "Room creation & player matchmaking",
+        "Real-time 3x3 board & win/draw logic"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Aut-wfXacXg"
+    },
+    {
+      "id": "proj-6",
+      "num": 6,
+      "name": "Multiplayer TypeRacer Game",
+      "step": 18,
+      "moduleOrder": 5,
+      "difficulty": "Intermediate",
+      "stateMgmt": "Provider",
+      "backend": "Node.js + Express + Socket.io + MongoDB",
+      "durationHrs": 4.71,
+      "videoId": "DabC5B508tQ",
+      "milestones": [
+        "Socket.io client singleton setup",
+        "Game rooms & countdown timer",
+        "Live typing progress broadcast",
+        "WPM calculation & leaderboard"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=DabC5B508tQ"
+    },
+    {
+      "id": "proj-7",
+      "num": 7,
+      "name": "Instagram Clone (Android, iOS, Web)",
+      "step": 19,
+      "moduleOrder": 5,
+      "difficulty": "Intermediate",
+      "stateMgmt": "Provider",
+      "backend": "Firebase Auth + Firestore + Storage",
+      "durationHrs": 6.88,
+      "videoId": "BBccK1zTgxw",
+      "milestones": [
+        "Responsive Web/Mobile layout shell",
+        "Firebase Auth & user profile state",
+        "Image upload to Storage & feed posts",
+        "Likes animation, comments, search & follow"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=BBccK1zTgxw"
+    },
+    {
+      "id": "proj-8",
+      "num": 8,
+      "name": "TikTok Video App Clone",
+      "step": 20,
+      "moduleOrder": 5,
+      "difficulty": "Intermediate",
+      "stateMgmt": "GetX",
+      "backend": "Firebase Auth + Firestore + Storage",
+      "durationHrs": 3.81,
+      "videoId": "4E4V9F3cbp4",
+      "milestones": [
+        "Firebase Auth & Storage setup",
+        "Video compression & thumbnail generation",
+        "Vertical PageView video feed",
+        "Likes, comments & profile screen"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=4E4V9F3cbp4"
+    },
+    {
+      "id": "proj-9",
+      "num": 9,
+      "name": "Clean Architecture Blog App (Offline Cache)",
+      "step": 22,
+      "moduleOrder": 6,
+      "difficulty": "Advanced",
+      "stateMgmt": "BLoC / Cubit",
+      "backend": "Supabase (PostgreSQL) + Hive + get_it",
+      "durationHrs": 7.08,
+      "videoId": "ELFORM9fmss",
+      "milestones": [
+        "Data / Domain / Presentation folder structure",
+        "Domain entities, repositories & use cases",
+        "Supabase PostgreSQL auth & blog CRUD",
+        "get_it DI & Hive offline blog caching"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ELFORM9fmss"
+    },
+    {
+      "id": "proj-10",
+      "num": 10,
+      "name": "Spotify Music Streaming Clone (MVVM)",
+      "step": 23,
+      "moduleOrder": 6,
+      "difficulty": "Advanced",
+      "stateMgmt": "Riverpod (Gen)",
+      "backend": "Python FastAPI + PostgreSQL + Hive",
+      "durationHrs": 10.06,
+      "videoId": "CWvlOU2Y3Ik",
+      "milestones": [
+        "Feature-first MVVM structure & Riverpod Gen",
+        "FastAPI + PostgreSQL auth & song APIs",
+        "Audio streaming player & mini-player",
+        "Favorites & local Hive recently-played cache"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik"
+    },
+    {
+      "id": "proj-11",
+      "num": 11,
+      "name": "Offline-First Task Manager (Auto-Sync)",
+      "step": 27,
+      "moduleOrder": 7,
+      "difficulty": "Advanced",
+      "stateMgmt": "BLoC / Cubit",
+      "backend": "Node + TypeScript + Docker + PostgreSQL + SQLite",
+      "durationHrs": 6,
+      "videoId": "Ulhn_Pp5bMo",
+      "milestones": [
+        "Node + TypeScript + Docker + PostgreSQL API",
+        "Auth Cubit & token persistence",
+        "SQLite local task persistence",
+        "Connectivity-aware background auto-sync"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo"
+    },
+    {
+      "id": "proj-12",
+      "num": 12,
+      "name": "Google Docs Real-Time Collaborative Clone",
+      "step": 28,
+      "moduleOrder": 8,
+      "difficulty": "Advanced",
+      "stateMgmt": "Riverpod",
+      "backend": "Node.js + Express + Socket.io + MongoDB + JWT",
+      "durationHrs": 5.03,
+      "videoId": "W6vAQdzLcu4",
+      "milestones": [
+        "Google OAuth + JWT backend auth",
+        "Document CRUD in MongoDB",
+        "Rich text editor integration",
+        "Socket.io real-time collaborative editing & auto-save"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=W6vAQdzLcu4"
+    },
+    {
+      "id": "proj-13",
+      "num": 13,
+      "name": "Twitter / X Clone",
+      "step": 29,
+      "moduleOrder": 8,
+      "difficulty": "Advanced",
+      "stateMgmt": "Riverpod",
+      "backend": "Appwrite (Auth, DB, Storage, Realtime) + Docker",
+      "durationHrs": 9.05,
+      "videoId": "XnxZLhtkFeg",
+      "milestones": [
+        "Dockerized Appwrite setup & auth",
+        "Riverpod providers & Appwrite DB/Storage",
+        "Tweet composer, hashtags & media feed",
+        "Realtime retweets, replies & notifications"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=XnxZLhtkFeg"
+    },
+    {
+      "id": "proj-14",
+      "num": 14,
+      "name": "Reddit Responsive Social Clone",
+      "step": 30,
+      "moduleOrder": 8,
+      "difficulty": "Advanced",
+      "stateMgmt": "Riverpod 2.0",
+      "backend": "Firebase Auth + Firestore + Storage",
+      "durationHrs": 9.58,
+      "videoId": "B8Sx7wGiY-s",
+      "milestones": [
+        "Routemaster navigation & Riverpod 2.0 setup",
+        "Google & Guest Firebase Auth",
+        "Communities, posts, upvotes & awards",
+        "Moderator tools & responsive Web UI"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=B8Sx7wGiY-s"
+    },
+    {
+      "id": "proj-15",
+      "num": 15,
+      "name": "Full-Stack WhatsApp Chat & Calling App",
+      "step": 31,
+      "moduleOrder": 8,
+      "difficulty": "Advanced",
+      "stateMgmt": "Riverpod 2.0",
+      "backend": "Firebase Phone Auth + Firestore + Storage",
+      "durationHrs": 10.38,
+      "videoId": "yqwfP2vXWJQ",
+      "milestones": [
+        "Phone OTP Auth & contact sync",
+        "1-on-1 & group real-time Firestore chat",
+        "Audio, video, GIF & 24h status stories",
+        "Video calling integration"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=yqwfP2vXWJQ"
+    },
+    {
+      "id": "proj-16",
+      "num": 16,
+      "name": "Amazon E-Commerce Clone + Admin Panel",
+      "step": 32,
+      "moduleOrder": 8,
+      "difficulty": "Advanced",
+      "stateMgmt": "Provider",
+      "backend": "Node.js + Express + MongoDB + GPay/Apple Pay",
+      "durationHrs": 11.44,
+      "videoId": "O3nmP-lZAdg",
+      "milestones": [
+        "Node/Express/MongoDB auth & product APIs",
+        "Shop home, search, ratings & cart state",
+        "Checkout flow & payment integration",
+        "Admin panel with order status & sales charts"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=O3nmP-lZAdg"
+    },
+    {
+      "id": "proj-17",
+      "num": 17,
+      "name": "YouTube Video Streaming System Design App",
+      "step": 33,
+      "moduleOrder": 8,
+      "difficulty": "Expert",
+      "stateMgmt": "BLoC",
+      "backend": "AWS (Cognito, S3, SQS) + FastAPI + Docker + Redis + Postgres",
+      "durationHrs": 10.32,
+      "videoId": "_88Uvrvp3UM",
+      "milestones": [
+        "Docker, PostgreSQL & Redis infrastructure",
+        "AWS IAM, Cognito auth & S3 presigned uploads",
+        "SQS video transcoding worker pipeline",
+        "Flutter BLoC adaptive video streaming client"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=_88Uvrvp3UM"
+    }
+  ],
+  "assessments": {
+    "dart-flutter-foundation": {
+      "title": "Module 1 Assessment: Dart & Flutter Foundation",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m1-q1",
+          "type": "mcq",
+          "concept": "Null Safety",
+          "prompt": "Which type allows a Dart String variable to hold null under sound null safety?",
+          "options": [
+            "String",
+            "String?",
+            "var String",
+            "dynamic!"
+          ],
+          "answer": "String?",
+          "explanation": "In sound null safety, appending ? (String?) marks a type as nullable."
+        },
+        {
+          "id": "m1-q2",
+          "type": "true_false",
+          "concept": "const vs final",
+          "prompt": "True or False: A `const` variable in Dart can be assigned a value returned from a runtime HTTP call.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "const requires a compile-time constant; runtime values must use final."
+        },
+        {
+          "id": "m1-q3",
+          "type": "fill_blank",
+          "concept": "Mixins",
+          "prompt": "Which keyword is used to apply a mixin `Logger` to a Dart class?",
+          "answer": "with",
+          "explanation": "Dart classes include mixins using the `with` keyword (e.g., `class A with Logger`)."
+        },
+        {
+          "id": "m1-q4",
+          "type": "code_output",
+          "concept": "Async/Await",
+          "prompt": "What does this Dart snippet print?\n```dart\nFuture<void> main() async {\n  print(\"A\");\n  await Future.value(\"B\").then(print);\n  print(\"C\");\n}\n```",
+          "options": [
+            "A B C",
+            "A C B",
+            "B A C",
+            "C A B"
+          ],
+          "answer": "A B C",
+          "explanation": "await pauses execution until Future.value(\"B\").then(print) completes, printing A, then B, then C."
+        },
+        {
+          "id": "m1-q5",
+          "type": "debugging",
+          "concept": "StatefulWidget",
+          "prompt": "A counter button increments `count++` inside `onPressed`, but the Text widget never updates on screen. What is missing?",
+          "options": [
+            "Wrapping `count++` in `setState(() { count++; })`",
+            "Changing StatefulWidget to StatelessWidget",
+            "Adding `const` to Text",
+            "Calling `runApp` again"
+          ],
+          "answer": "Wrapping `count++` in `setState(() { count++; })`",
+          "explanation": "setState notifies Flutter that internal State changed so build() runs again."
+        }
+      ]
+    },
+    "responsive-ui-animations": {
+      "title": "Module 2 Assessment: Responsive UI & Animations",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m2-q1",
+          "type": "scenario",
+          "concept": "LayoutBuilder vs MediaQuery",
+          "prompt": "You are building a reusable card widget that may sit inside a narrow sidebar or a wide main pane. Which widget gives the parent’s exact available width?",
+          "options": [
+            "LayoutBuilder",
+            "MediaQuery.sizeOf(context)",
+            "Scaffold",
+            "SafeArea"
+          ],
+          "answer": "LayoutBuilder",
+          "explanation": "LayoutBuilder provides the BoxConstraints passed by the immediate parent, whereas MediaQuery gives the entire window size."
+        },
+        {
+          "id": "m2-q2",
+          "type": "mcq",
+          "concept": "Implicit Animations",
+          "prompt": "Which widget animates size/color changes automatically without creating an AnimationController?",
+          "options": [
+            "AnimatedContainer",
+            "AnimatedBuilder",
+            "RotationTransition",
+            "CustomPainter"
+          ],
+          "answer": "AnimatedContainer",
+          "explanation": "AnimatedContainer is an ImplicitlyAnimatedWidget."
+        },
+        {
+          "id": "m2-q3",
+          "type": "true_false",
+          "concept": "CustomPainter",
+          "prompt": "True or False: `shouldRepaint` in `CustomPainter` should always return `true` even when no properties changed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Returning false when nothing changed avoids unnecessary Canvas repaints."
+        },
+        {
+          "id": "m2-q4",
+          "type": "fill_blank",
+          "concept": "Explicit Animations",
+          "prompt": "What mixin is commonly added to a State class to provide a single Ticker for an AnimationController?",
+          "answer": "SingleTickerProviderStateMixin",
+          "explanation": "SingleTickerProviderStateMixin supplies the vsync Ticker to drive AnimationController frames."
+        },
+        {
+          "id": "m2-q5",
+          "type": "ui_widget",
+          "concept": "Pagination",
+          "prompt": "To load the next page of search results when a user scrolls near the bottom of a ListView, which controller do you listen to?",
+          "options": [
+            "ScrollController",
+            "TextEditingController",
+            "TabController",
+            "PageController"
+          ],
+          "answer": "ScrollController",
+          "explanation": "ScrollController exposes position.pixels and position.maxScrollExtent."
+        }
+      ]
+    },
+    "state-management-mastery": {
+      "title": "Module 3 Assessment: State Management Mastery",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m3-q1",
+          "type": "mcq",
+          "concept": "InheritedWidget",
+          "prompt": "Under the hood, which core Flutter widget powers Provider’s O(1) tree lookup?",
+          "options": [
+            "InheritedWidget",
+            "StreamBuilder",
+            "ValueListenableBuilder",
+            "GlobalKey"
+          ],
+          "answer": "InheritedWidget",
+          "explanation": "Provider is a wrapper around InheritedWidget."
+        },
+        {
+          "id": "m3-q2",
+          "type": "fill_blank",
+          "concept": "BLoC / Cubit",
+          "prompt": "In a Cubit class, which method is called to output a new state?",
+          "answer": "emit",
+          "explanation": "Cubit updates state by calling `emit(newState)`."
+        },
+        {
+          "id": "m3-q3",
+          "type": "true_false",
+          "concept": "Riverpod",
+          "prompt": "True or False: Riverpod requires `ProviderScope` at the root of the widget tree.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "ProviderScope stores the state of all providers in a Riverpod app."
+        },
+        {
+          "id": "m3-q4",
+          "type": "scenario",
+          "concept": "BlocBuilder vs BlocListener",
+          "prompt": "You need to show a SnackBar once when login fails, without rebuilding the form UI. Which BLoC widget should you use?",
+          "options": [
+            "BlocListener",
+            "BlocBuilder",
+            "RepositoryProvider",
+            "MultiBlocProvider"
+          ],
+          "answer": "BlocListener",
+          "explanation": "BlocListener runs side effects (SnackBars, navigation) once per state change without rebuilding UI."
+        },
+        {
+          "id": "m3-q5",
+          "type": "code_output",
+          "concept": "AsyncValue",
+          "prompt": "In Riverpod, `AsyncValue.when(data: ..., loading: ..., error: ...)` handles:",
+          "options": [
+            "All three async states cleanly",
+            "Only synchronous integers",
+            "Only widget animations",
+            "Only SQLite tables"
+          ],
+          "answer": "All three async states cleanly",
+          "explanation": "AsyncValue enforces handling data, loading, and error branches."
+        }
+      ]
+    },
+    "backend-foundations": {
+      "title": "Module 4 Assessment: Backend Foundations",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m4-q1",
+          "type": "mcq",
+          "concept": "FlutterFire CLI",
+          "prompt": "Which command generates `firebase_options.dart` for your Flutter platforms?",
+          "options": [
+            "flutterfire configure",
+            "flutter pub get",
+            "firebase init hosting",
+            "dart fix --apply"
+          ],
+          "answer": "flutterfire configure",
+          "explanation": "flutterfire configure links your Firebase project apps and generates firebase_options.dart."
+        },
+        {
+          "id": "m4-q2",
+          "type": "true_false",
+          "concept": "Firebase Auth",
+          "prompt": "True or False: `FirebaseAuth.instance.authStateChanges()` emits updates whenever a user logs in or logs out.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "authStateChanges() returns a Stream<User?> reflecting auth state."
+        },
+        {
+          "id": "m4-q3",
+          "type": "fill_blank",
+          "concept": "JWT Authentication",
+          "prompt": "In a custom Node.js + Express backend, what 3-letter token standard is commonly signed on login and verified in auth middleware?",
+          "answer": "JWT",
+          "explanation": "JSON Web Tokens (JWT) carry signed claims verified by Express middleware."
+        },
+        {
+          "id": "m4-q4",
+          "type": "debugging",
+          "concept": "REST APIs",
+          "prompt": "Your Express server receives an empty `req.body` from Flutter `http.post`. Which request header is most likely missing?",
+          "options": [
+            "Content-Type: application/json",
+            "Accept-Language: en",
+            "Cache-Control: no-store",
+            "User-Agent: Dart"
+          ],
+          "answer": "Content-Type: application/json",
+          "explanation": "Express json() middleware parses the body only when Content-Type is application/json."
+        },
+        {
+          "id": "m4-q5",
+          "type": "scenario",
+          "concept": "Cloud Firestore vs Storage",
+          "prompt": "Where should you store user profile photos in Firebase rather than embedding large binary blobs in Firestore documents?",
+          "options": [
+            "Firebase Storage",
+            "SharedPreferences",
+            "pubspec.yaml",
+            "MaterialApp"
+          ],
+          "answer": "Firebase Storage",
+          "explanation": "Firebase Storage stores binary files (images/videos), while Firestore stores metadata and download URLs."
+        }
+      ]
+    },
+    "intermediate-real-world-apps": {
+      "title": "Module 5 Assessment: Intermediate Real-World Apps",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m5-q1",
+          "type": "mcq",
+          "concept": "WebSockets / Socket.io",
+          "prompt": "Why do multiplayer games like TicTacToe and TypeRacer use Socket.io instead of polling REST GET endpoints every 2 seconds?",
+          "options": [
+            "Low-latency bidirectional real-time events",
+            "Socket.io compiles Dart to C++",
+            "REST cannot send JSON",
+            "Socket.io replaces MongoDB"
+          ],
+          "answer": "Low-latency bidirectional real-time events",
+          "explanation": "WebSockets push room updates immediately in both directions."
+        },
+        {
+          "id": "m5-q2",
+          "type": "true_false",
+          "concept": "Video Disposal",
+          "prompt": "True or False: Failing to call `dispose()` on `VideoPlayerController` can leak native memory in a TikTok-style feed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Native platform video decoders must be released in State.dispose()."
+        },
+        {
+          "id": "m5-q3",
+          "type": "fill_blank",
+          "concept": "Singleton Pattern",
+          "prompt": "Which creational pattern ensures only one shared Socket.io client connection exists across the TypeRacer app?",
+          "answer": "Singleton",
+          "explanation": "A Singleton class exposes a single shared instance."
+        },
+        {
+          "id": "m5-q4",
+          "type": "scenario",
+          "concept": "AI Voice Assistant",
+          "prompt": "In the AI Voice Assistant app, which sequence correctly processes a spoken user prompt?",
+          "options": [
+            "Speech-to-Text -> OpenAI API -> Text-to-Speech",
+            "Text-to-Speech -> Speech-to-Text -> Firestore",
+            "Dall-E -> SQLite -> Jitsi",
+            "JWT -> Socket.io -> CustomPainter"
+          ],
+          "answer": "Speech-to-Text -> OpenAI API -> Text-to-Speech",
+          "explanation": "Audio is transcribed (STT), sent to OpenAI, and spoken back (TTS)."
+        },
+        {
+          "id": "m5-q5",
+          "type": "mcq",
+          "concept": "Zoom Clone",
+          "prompt": "Which SDK handles the live audio/video call rooms in the Zoom Clone project?",
+          "options": [
+            "Jitsi Meet SDK",
+            "Provider",
+            "Hive",
+            "pubspec"
+          ],
+          "answer": "Jitsi Meet SDK",
+          "explanation": "Jitsi Meet SDK provides the conferencing room UI and WebRTC transport."
+        }
+      ]
+    },
+    "architecture-clean-code": {
+      "title": "Module 6 Assessment: Architecture & Clean Code",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m6-q1",
+          "type": "mcq",
+          "concept": "Dependency Inversion",
+          "prompt": "Which SOLID principle states that high-level Domain UseCases should depend on abstract Repository interfaces rather than concrete Supabase/HTTP classes?",
+          "options": [
+            "Dependency Inversion Principle (D)",
+            "Single Responsibility (S)",
+            "Liskov Substitution (L)",
+            "Open/Closed (O)"
+          ],
+          "answer": "Dependency Inversion Principle (D)",
+          "explanation": "Dependency Inversion decouples business logic from infrastructure implementations."
+        },
+        {
+          "id": "m6-q2",
+          "type": "true_false",
+          "concept": "Clean Architecture Layers",
+          "prompt": "True or False: The Domain layer in Clean Architecture should directly import Flutter UI widgets (`package:flutter/material.dart`).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The Domain layer should remain pure Dart, independent of UI frameworks and databases."
+        },
+        {
+          "id": "m6-q3",
+          "type": "fill_blank",
+          "concept": "Dependency Injection",
+          "prompt": "Which popular Dart service-locator package is used in the Clean Architecture Blog App for Dependency Injection?",
+          "answer": "get_it",
+          "explanation": "get_it registers and resolves dependencies across Data, Domain, and Presentation."
+        },
+        {
+          "id": "m6-q4",
+          "type": "scenario",
+          "concept": "Offline Cache",
+          "prompt": "In the Blog & Spotify apps, which local NoSQL key-value box storage caches data on-device for offline reads?",
+          "options": [
+            "Hive",
+            "Redis",
+            "SQS",
+            "Cognito"
+          ],
+          "answer": "Hive",
+          "explanation": "Hive is used for fast local caching in both Module 6 capstones."
+        },
+        {
+          "id": "m6-q5",
+          "type": "mcq",
+          "concept": "MVVM",
+          "prompt": "In Feature-First MVVM with FastAPI and Riverpod, what is the ViewModel’s primary role?",
+          "options": [
+            "Hold UI state and coordinate repository calls for the View",
+            "Define PostgreSQL SQL triggers",
+            "Compile Android APKs",
+            "Replace FastAPI routes"
+          ],
+          "answer": "Hold UI state and coordinate repository calls for the View",
+          "explanation": "The ViewModel exposes reactive state to the View and delegates data work to repositories."
+        }
+      ]
+    },
+    "testing-production-skills": {
+      "title": "Module 7 Assessment: Testing & Production Skills",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m7-q1",
+          "type": "mcq",
+          "concept": "Mocking",
+          "prompt": "Why do we mock an HTTP client in unit tests?",
+          "options": [
+            "To keep tests fast, deterministic, and independent of live network servers",
+            "Because Dart cannot make HTTP calls",
+            "To skip assertions",
+            "To disable null safety"
+          ],
+          "answer": "To keep tests fast, deterministic, and independent of live network servers",
+          "explanation": "Mocks simulate responses and errors deterministically without network flakiness."
+        },
+        {
+          "id": "m7-q2",
+          "type": "fill_blank",
+          "concept": "Widget Testing",
+          "prompt": "Which function in `testWidgets` builds and renders a widget inside the test environment?",
+          "answer": "pumpWidget",
+          "explanation": "`await tester.pumpWidget(...)` inflates the widget under test."
+        },
+        {
+          "id": "m7-q3",
+          "type": "true_false",
+          "concept": "Integration Testing",
+          "prompt": "True or False: Integration tests run on real devices or emulators to verify end-to-end app flows.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Integration tests exercise the complete app on a target device/emulator."
+        },
+        {
+          "id": "m7-q4",
+          "type": "scenario",
+          "concept": "Offline-First Sync",
+          "prompt": "In the Offline-First Task Manager, a user creates a task while offline. What should happen first?",
+          "options": [
+            "Write immediately to local SQLite marked unsynced, then auto-sync to PostgreSQL when online",
+            "Show a permanent crash dialog",
+            "Delete all local tasks",
+            "Wait indefinitely on an HTTP timeout"
+          ],
+          "answer": "Write immediately to local SQLite marked unsynced, then auto-sync to PostgreSQL when online",
+          "explanation": "Local-first writes guarantee instant UX and reliable eventual consistency."
+        },
+        {
+          "id": "m7-q5",
+          "type": "debugging",
+          "concept": "WidgetTester",
+          "prompt": "You tap a button in a widget test (`await tester.tap(...)`), but the updated text is not found yet. Which call triggers the rebuild frame?",
+          "options": [
+            "await tester.pump()",
+            "await tester.dispose()",
+            "print()",
+            "runApp()"
+          ],
+          "answer": "await tester.pump()",
+          "explanation": "tester.pump() advances a frame so pending setState rebuilds render."
+        }
+      ]
+    },
+    "mega-fullstack-system-design": {
+      "title": "Module 8 Assessment: Mega Full-Stack & System Design",
+      "passingScore": 70,
+      "questions": [
+        {
+          "id": "m8-q1",
+          "type": "mcq",
+          "concept": "Presigned S3 Uploads",
+          "prompt": "In the YouTube-like streaming architecture, why does Flutter upload raw video directly to AWS S3 via a presigned URL?",
+          "options": [
+            "To avoid bottlenecking FastAPI servers with large binary video streams",
+            "Because S3 runs Flutter widgets",
+            "To bypass Cognito authentication",
+            "Because PostgreSQL stores 4K video"
+          ],
+          "answer": "To avoid bottlenecking FastAPI servers with large binary video streams",
+          "explanation": "Direct-to-S3 presigned uploads scale horizontally without saturating API workers."
+        },
+        {
+          "id": "m8-q2",
+          "type": "fill_blank",
+          "concept": "Async Queues",
+          "prompt": "Which AWS message queue service triggers background video transcoding after an S3 upload in Project 17?",
+          "answer": "SQS",
+          "explanation": "Amazon SQS decouples upload completion from asynchronous transcoding workers."
+        },
+        {
+          "id": "m8-q3",
+          "type": "true_false",
+          "concept": "Collaborative Editing",
+          "prompt": "True or False: In the Google Docs clone, Socket.io broadcasts document deltas in real time to users in the same document room.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Socket.io rooms synchronize real-time text deltas between connected clients."
+        },
+        {
+          "id": "m8-q4",
+          "type": "scenario",
+          "concept": "Caching",
+          "prompt": "Which in-memory store in Project 17 speeds up hot video metadata reads and reduces PostgreSQL load?",
+          "options": [
+            "Redis",
+            "Hive",
+            "SQLite",
+            "Jitsi"
+          ],
+          "answer": "Redis",
+          "explanation": "Redis serves as a low-latency server-side cache."
+        },
+        {
+          "id": "m8-q5",
+          "type": "mcq",
+          "concept": "Role-Based Access",
+          "prompt": "In the Amazon Clone, how should Admin Panel actions (like changing order status or viewing sales charts) be secured?",
+          "options": [
+            "Verified by backend auth middleware checking the user role before executing mutations",
+            "Hidden only via client-side CSS",
+            "Stored in a public URL query param",
+            "Left open without JWT"
+          ],
+          "answer": "Verified by backend auth middleware checking the user role before executing mutations",
+          "explanation": "Client checks are UX only; backend middleware must enforce admin authorization."
+        }
+      ]
+    }
+  }
+}
