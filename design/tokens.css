@@ -1,0 +1,85 @@
+/* ============================================================================
+   FOCUSLY · design/tokens.css   —   "Aurora Ascent" foundation
+   Loaded AFTER styles.css. Overrides the legacy :root palette in place, so the
+   whole app re-skins without any markup change. Adds the new token set:
+   elevation ladder, motion scale, per-track accents (data-track on <body>).
+   Dark-only. Deep black · midnight purple · electric violet · lavender.
+   ========================================================================== */
+:root{
+  /* --- canvas / elevation ladder ---------------------------------------- */
+  --bg-root:#07080E;      /* base canvas */
+  --bg-deep:#04050A;      /* deepest (topbar scrim, scrollbar track) */
+  --bg-surface:#0B0D15;   /* raised 1 */
+  --bg-card:#0E111A;      /* raised 2 — card default */
+  --bg-elevated:#141823;  /* raised 3 — popovers, active */
+  --bg-input:#080A11;
+
+  /* --- hairlines -------------------------------------------------------- */
+  --border-subtle:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --border-accent:rgba(167,139,250,.45);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.16);
+
+  /* --- ink -------------------------------------------------------------- */
+  --text-primary:#F5F6FA;
+  --text-secondary:#B9BCCB;
+  --text-muted:#7E8397;
+  --ink-1:#F5F6FA; --ink-2:#B9BCCB; --ink-3:#7E8397;
+
+  /* --- accents (shared) ------------------------------------------------- */
+  --violet:#A78BFA;         /* lavender */
+  --violet-strong:#8B5CF6;  /* electric violet */
+  --violet-soft:rgba(167,139,250,.14);
+  --gold:#F0B860;
+  --gold-soft:rgba(240,184,96,.14);
+  --mint:#56E1D6;
+  --mint-soft:rgba(86,225,214,.14);
+  --rose:#FF8FA3;
+  --warn:#F5B544;
+  --warn-soft:rgba(245,181,68,.14);
+  --danger:#FF6B85;
+  --ok:#56E1D6;
+
+  /* --- per-track accents (default = shared violet) ---------------------- */
+  --a1:#A78BFA; --a2:#8B5CF6; --a3:#56E1D6;
+
+  /* --- radii ------------------------------------------------------------ */
+  --radius-sm:10px; --radius-md:14px; --radius-lg:18px; --radius-pill:999px;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:24px; --r-pill:999px;
+
+  /* --- type ------------------------------------------------------------- */
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display:'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-script:'Yellowtail', 'Segoe Script', cursive;
+  --font-serif:'Instrument Serif', Georgia, serif;
+  --font-mono:'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* --- elevation (soft multi-layer + Apple lit top edge) ---------------- */
+  --e1:0 1px 0 rgba(255,255,255,.05) inset, 0 8px 22px -18px rgba(0,0,0,.9);
+  --e2:0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -26px rgba(0,0,0,.92);
+  --e3:0 1px 0 rgba(255,255,255,.07) inset, 0 28px 60px -28px rgba(0,0,0,.95);
+  --e4:0 1px 0 rgba(255,255,255,.08) inset, 0 48px 90px -32px rgba(0,0,0,.98);
+  --shadow-card:var(--e2);
+  --shadow-pop:var(--e4);
+
+  /* --- motion ----------------------------------------------------------- */
+  --d-1:140ms; --d-2:220ms; --d-3:360ms; --d-4:560ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --e-out:cubic-bezier(.22,1,.36,1);
+  --e-spring:cubic-bezier(.34,1.56,.64,1);
+
+  /* --- layout ----------------------------------------------------------- */
+  --topbar-h:66px;
+  --maxw:1280px;
+}
+
+/* Track worlds — <body data-track="dsa|flutter"> is already set by app.js. */
+body[data-track="dsa"]{
+  --a1:#5B8CFF; --a2:#22D3EE; --a3:#A3E635;   /* The Engine Room — indigo/cyan/lime */
+  --border-accent:rgba(91,140,255,.45);
+}
+body[data-track="flutter"]{
+  --a1:#FF6FB5; --a2:#FFB35C; --a3:#34D6C4;   /* The Studio — magenta/amber/teal */
+  --border-accent:rgba(255,111,181,.45);
+}

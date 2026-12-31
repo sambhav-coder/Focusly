@@ -115,6 +115,26 @@
   });
 
   /* =============================================================== INTRO */
+  /* Drives the rebuilt cinematic opening: aurora + meteors → background
+     crossfade → loader count 0→100 → `.is-live` masked wordmark reveal →
+     motto rotation → out. Persists `ui.introSeen`, keeps skip + reduced motion. */
+  function spawnMeteors(host) {
+    if (!host || REDUCED) return;
+    const n = (D.defaultView && D.defaultView.innerWidth < 640) ? 7 : 14;
+    const frag = D.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const m = D.createElement('span');
+      m.className = 'intro-meteor';
+      m.style.left = (Math.random() * 100).toFixed(1) + '%';
+      m.style.top = (-12 + Math.random() * 64).toFixed(1) + '%';
+      m.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
+      m.style.animationDuration = (5 + Math.random() * 4).toFixed(2) + 's';
+      m.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      frag.appendChild(m);
+    }
+    host.appendChild(frag);
+  }
+
   function playIntro() {
     const overlay = $('intro-overlay');
     if (!overlay) return Promise.resolve();
@@ -128,14 +148,31 @@
 
     overlay.hidden = false;
     overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.remove('is-done', 'is-live');
     D.body.classList.add('intro-active');
+
+    const loader = $('intro-loader');
+    const loaderNum = $('intro-loader-num');
+    const loaderFill = $('intro-loader-fill');
+    const progress = $('intro-progress');
+    if (loader) loader.classList.remove('is-out');
 
     let resolveFn;
     const done = new Promise(r => { resolveFn = r; });
+    let rafId = 0;
+    let revealTimer = 0;
+    const intervals = [];
+
+    const clearAll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (revealTimer) clearTimeout(revealTimer);
+      intervals.forEach(clearInterval);
+    };
 
     const finish = () => {
       if (introAborted) return;
       introAborted = true;
+      clearAll();
       overlay.classList.add('is-done');
       D.body.classList.remove('intro-active');
       setTimeout(() => {
@@ -148,6 +185,10 @@
 
     const skip = $('intro-skip');
     if (skip) skip.addEventListener('click', finish);
+
+    /* ambient meteors */
+    const meteorHost = $('intro-meteors');
+    if (meteorHost) { meteorHost.innerHTML = ''; spawnMeteors(meteorHost); }
 
     /* background crossfade */
     const slides = Array.prototype.slice.call(overlay.querySelectorAll('.intro-slide'));
@@ -165,7 +206,7 @@
       idx++;
     }
     paintSlide();
-    const slideTimer = setInterval(() => { if (!introAborted) paintSlide(); }, REDUCED ? 999999 : 2600);
+    intervals.push(setInterval(() => { if (!introAborted) paintSlide(); }, REDUCED ? 999999 : 2600));
 
     /* credits */
     fetch('assets/intro/credits.json')
@@ -179,38 +220,46 @@
       })
       .catch(() => { /* no credits available */ });
 
-    /* typing wordmark */
-    const typed = $('intro-typed');
-    const word = 'Focusly';
-    if (typed) {
-      if (REDUCED) {
-        typed.textContent = word;
-      } else {
-        typed.textContent = '';
-        let i = 0;
-        const typeTimer = setInterval(() => {
-          if (introAborted) { clearInterval(typeTimer); return; }
-          typed.textContent = word.slice(0, ++i);
-          if (i >= word.length) clearInterval(typeTimer);
-        }, 130);
-      }
+    /* reveal: loader out, wordmark/tagline/motto/skip animate in, mottos rotate */
+    const reveal = () => {
+      if (introAborted) return;
+      if (loader) loader.classList.add('is-out');
+      overlay.classList.add('is-live');
+
+      let mi = 0;
+      const motto = $('intro-motto');
+      intervals.push(setInterval(() => {
+        if (introAborted) return;
+        mi = (mi + 1) % MOTTOS.length;
+        if (motto) motto.textContent = MOTTOS[mi];
+      }, 2200));
+
+      revealTimer = setTimeout(finish, REDUCED ? 400 : 3600);
+    };
+
+    /* loader count 0→100 → reveal */
+    const setBar = p => {
+      if (loaderNum) loaderNum.textContent = String(Math.round(p));
+      if (loaderFill) loaderFill.style.width = p + '%';
+      if (progress) progress.style.width = p + '%';
+    };
+
+    if (REDUCED) {
+      setBar(100);
+      reveal();
+    } else {
+      const DUR = 1900;
+      const t0 = performance.now();
+      const step = now => {
+        if (introAborted) return;
+        const p = Math.min(100, ((now - t0) / DUR) * 100);
+        setBar(p);
+        if (p < 100) rafId = requestAnimationFrame(step);
+        else rafId = 0, reveal();
+      };
+      setBar(0);
+      rafId = requestAnimationFrame(step);
     }
-
-    /* motto rotation */
-    let mi = 0;
-    const motto = $('intro-motto');
-    const mottoTimer = setInterval(() => {
-      if (introAborted) { clearInterval(mottoTimer); return; }
-      mi = (mi + 1) % MOTTOS.length;
-      if (motto) motto.textContent = MOTTOS[mi];
-    }, 2200);
-
-    const total = REDUCED ? 600 : 3000;
-    setTimeout(() => {
-      clearInterval(slideTimer);
-      clearInterval(mottoTimer);
-      finish();
-    }, total);
 
     return done;
   }
@@ -305,7 +354,7 @@
         body.innerHTML =
           '<label class="field"><span class="field__label">Full name *</span>' +
           '<input type="text" id="reg-name" autocomplete="name" maxlength="60" required value="' + esc(draft.name) + '" ' +
-          'placeholder="e.g. Sambhav"></label>' +
+          'placeholder="Your full name"></label>' +
 
           '<label class="field"><span class="field__label">E-mail address *</span>' +
           '<input type="email" id="reg-email" autocomplete="email" required value="' + esc(draft.email) + '" ' +

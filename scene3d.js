@@ -964,8 +964,11 @@ window.Focusly3D = (function () {
       const tex = new THREE.CanvasTexture(createInitialsTexture(user && user.name));
       applyBadge(tex);
     };
-    const src = (user && user.avatarDataUrl) || 'assets/sambhav-avatar.jpg';
-    new THREE.TextureLoader().load(src, applyBadge, undefined, fallback);
+    if (user && user.avatarDataUrl) {
+      new THREE.TextureLoader().load(user.avatarDataUrl, applyBadge, undefined, fallback);
+    } else {
+      fallback();
+    }
 
     // Floating name label above the badge.
     const labelTex = new THREE.CanvasTexture(createNameLabelTexture(user && user.name));

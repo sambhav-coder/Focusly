@@ -10,10 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Yellowtail&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="design/tokens.css" />
+  <link rel="stylesheet" href="design/ui.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c-3 0-5 1.7-5.6 4.1C8.4 7.7 7 9.7 7 12c0 .8.2 1.6.6 2.3C6.6 15 6 16.2 6 17.6 6 20 8 22 10.5 22c.5 1.7 2 3 4 3V27h3v-2h3v2h3v-4.4c1.9-1.1 3-3.2 3-5.6 0-1.6-.6-3-1.6-4.1.3-.7.5-1.5.5-2.3 0-2.6-1.8-4.7-4.3-5.2C20.6 4.5 18.5 3 16 3z' fill='%237c6cf6'/%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head>
@@ -21,12 +23,19 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ================= CINEMATIC OPENING ================= -->
-  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Focusly introduction">
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Focusly introduction" hidden>
+    <div class="intro-aurora" aria-hidden="true"></div>
+    <div class="intro-meteors" id="intro-meteors" aria-hidden="true"></div>
     <div class="intro-bg" id="intro-bg" aria-hidden="true">
       <div class="intro-slide is-active"></div>
       <div class="intro-slide"></div>
     </div>
     <div class="intro-scrim" aria-hidden="true"></div>
+
+    <div class="intro-loader" id="intro-loader" aria-hidden="true">
+      <span class="intro-loader__num mono" id="intro-loader-num">0</span>
+      <span class="intro-loader__bar"><i id="intro-loader-fill"></i></span>
+    </div>
 
     <div class="intro-content">
       <div class="brain-mark brain-mark--intro" aria-hidden="true">
@@ -40,7 +49,7 @@
       </div>
 
       <h1 class="intro-wordmark" aria-label="Focusly">
-        <span id="intro-typed" class="wordmark-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+        <span id="intro-typed" class="wordmark-text">Focusly</span><span class="typing-cursor" aria-hidden="true"></span>
       </h1>
       <p class="intro-tagline">Train Your Mind. Conquer Your Goals.</p>
       <p class="intro-motto" id="intro-motto">Discipline beats motivation.</p>
@@ -49,6 +58,7 @@
     </div>
 
     <p class="intro-credits" id="intro-credits"></p>
+    <div class="intro-progress" aria-hidden="true"><i id="intro-progress"></i></div>
   </div>
 
   <!-- ================= APPLICATION SHELL ================= -->
@@ -138,6 +148,7 @@
   <script src="certificate.js"></script>
   <script src="scene3d.js"></script>
   <script src="effects.js"></script>
+  <script src="design/motion.js"></script>
   <script src="ai.js"></script>
   <script src="backgrounds.js"></script>
   <script src="views.js"></script>

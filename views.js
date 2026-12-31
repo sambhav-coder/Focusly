@@ -350,9 +350,17 @@
 
     root.addEventListener('click', e => {
       const t = e.target.closest('button[data-tab]');
-      if (t) { FV.emit('route', 'course', { track: track, tab: t.getAttribute('data-tab') }); return; }
+      if (t) {
+        const next = t.getAttribute('data-tab');
+        store().update(s0 => {
+          s0.ui.trackTab = s0.ui.trackTab || { dsa: 'roadmap', flutter: 'roadmap' };
+          s0.ui.trackTab[track] = next;
+        });
+        FV.emit('route', track, { tab: next });
+        return;
+      }
       const sw = e.target.closest('button[data-switch]');
-      if (sw) FV.emit('route', 'course', { track: sw.getAttribute('data-switch'), tab: null });
+      if (sw) FV.emit('route', sw.getAttribute('data-switch'), { tab: null });
     });
 
     return root;

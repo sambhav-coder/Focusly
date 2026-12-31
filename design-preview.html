@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-track="dsa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focusly — Visual Direction Preview (Aurora Ascent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================= TOKENS */
+:root{
+  --bg-base:#06070C; --bg-1:#0B0D15; --bg-2:#10131D; --bg-3:#161A26;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+  --ink-1:#F5F6FA; --ink-2:#B9BCCB; --ink-3:#7E8397;
+  --violet:#A78BFA; --gold:#F0B860; --teal:#56E1D6; --danger:#FF6B85;
+  --dsa-1:#5B8CFF; --dsa-2:#22D3EE; --dsa-3:#A3E635;
+  --flt-1:#FF6FB5; --flt-2:#FFB35C; --flt-3:#34D6C4;
+
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-pill:999px;
+  --t-hero:clamp(2.6rem,7vw,5.2rem); --t-h1:clamp(1.9rem,3.4vw,2.9rem);
+  --t-h2:1.4rem; --t-body:1rem; --t-caption:.8rem;
+
+  --d-1:140ms; --d-2:220ms; --d-3:360ms; --d-4:560ms;
+  --e-out:cubic-bezier(.22,1,.36,1); --e-spring:cubic-bezier(.34,1.56,.64,1);
+  --maxw:1180px;
+
+  /* track-driven accents (default = DSA) */
+  --a1:var(--dsa-1); --a2:var(--dsa-2); --a3:var(--dsa-3);
+  --track-title:"The Engine Room";
+  --track-sub:"A blueprint-lit terminal lab for algorithms and Java.";
+}
+[data-track="flutter"]{
+  --a1:var(--flt-1); --a2:var(--flt-2); --a3:var(--flt-3);
+  --track-title:"The Studio";
+  --track-sub:"A warm, fluid workshop for building Flutter apps.";
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-base); color:var(--ink-1);
+  font-family:"Inter",system-ui,sans-serif; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{ /* aurora */
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 10% -6%, rgba(167,139,250,.22), transparent 60%),
+    radial-gradient(900px 560px at 92% 2%, rgba(240,184,96,.12), transparent 62%),
+    radial-gradient(1300px 900px at 50% 118%, rgba(86,225,214,.12), transparent 70%),
+    var(--bg-base);
+}
+body::after{ /* grain */
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.display{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; letter-spacing:-.02em; line-height:1.02}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:"Instrument Serif",serif; font-style:italic}
+.eyebrow{font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; color:var(--a2)}
+.muted{color:var(--ink-2)}
+
+/* ============================================================= TOP RAIL */
+.rail{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+  background:rgba(6,7,12,.6); border-bottom:1px solid var(--line)}
+.rail__in{max-width:var(--maxw); margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:16px}
+.brand{font-family:"Yellowtail",cursive; font-size:1.5rem; color:var(--ink-1)}
+.pills{display:flex; gap:6px; margin-left:auto}
+.pill{position:relative; padding:8px 16px; border-radius:var(--r-pill); font-size:.85rem; font-weight:600;
+  color:var(--ink-2); border:1px solid transparent; cursor:pointer; transition:all var(--d-2) var(--e-out)}
+.pill:hover{color:var(--ink-1); background:rgba(255,255,255,.05)}
+.pill.is-on{color:var(--ink-1); border-color:var(--line-2); background:rgba(255,255,255,.06)}
+.pill.is-on::after{content:""; position:absolute; left:50%; bottom:-9px; width:22px; height:2px;
+  transform:translateX(-50%); border-radius:2px; background:linear-gradient(90deg,var(--a1),var(--a2))}
+
+/* ============================================================= SECTIONS */
+section{padding:72px 0}
+.sec__head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px}
+.sec__head h2{font-size:var(--t-h2)}
+.sec__head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line-2),transparent)}
+
+/* ============================================================= HERO */
+.hero{position:relative; padding:96px 0 84px; text-align:center; overflow:hidden}
+.meteors{position:absolute; inset:0; pointer-events:none}
+.meteor{position:absolute; width:2px; height:2px; border-radius:50%; background:#fff;
+  box-shadow:0 0 6px 1px rgba(255,255,255,.7); animation:meteor 6s linear infinite}
+.meteor::after{content:""; position:absolute; top:50%; right:2px; width:90px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.8)); transform:translateY(-50%)}
+@keyframes meteor{0%{transform:translate(0,0) rotate(-35deg); opacity:0}
+  12%{opacity:1} 100%{transform:translate(-560px,420px) rotate(-35deg); opacity:0}}
+.hero h1{font-size:var(--t-hero)}
+.shimmer{background:linear-gradient(100deg,var(--ink-1) 20%,var(--a2) 42%,var(--a1) 58%,var(--ink-1) 80%);
+  background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:shimmer 6s var(--e-out) infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-60% 0}}
+.hero p.lead{max-width:640px; margin:20px auto 0; font-size:1.08rem; color:var(--ink-2)}
+.hero .actions{display:flex; gap:12px; justify-content:center; margin-top:34px; flex-wrap:wrap}
+
+/* ============================================================= BUTTONS */
+.btn{display:inline-flex; align-items:center; gap:9px; padding:12px 22px; border-radius:var(--r-pill);
+  font-weight:600; font-size:.92rem; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+  transition:transform var(--d-2) var(--e-out), box-shadow var(--d-2), background var(--d-2), border-color var(--d-2)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{color:#0a0a12; background:linear-gradient(135deg,var(--a2),var(--a1));
+  box-shadow:0 16px 34px -16px color-mix(in srgb,var(--a1) 90%,transparent)}
+.btn--primary:hover{box-shadow:0 20px 42px -16px var(--a1)}
+.btn--glass{color:var(--ink-1); background:rgba(255,255,255,.05); border-color:var(--line);
+  backdrop-filter:blur(10px)}
+.btn--glass:hover{background:rgba(255,255,255,.09); border-color:var(--line-2)}
+.btn--ghost{color:var(--ink-2)}
+.btn--ghost:hover{color:var(--ink-1); background:rgba(255,255,255,.05)}
+.btn--danger{color:var(--danger); border-color:rgba(255,107,133,.4); background:rgba(255,107,133,.08)}
+.btn--icon{width:42px; height:42px; padding:0; justify-content:center; border-radius:var(--r-pill);
+  background:rgba(255,255,255,.05); border-color:var(--line); color:var(--ink-1)}
+.btn--sm{padding:8px 14px; font-size:.82rem}
+.btn--lg{padding:15px 28px; font-size:1rem}
+.btn[disabled]{opacity:.4; cursor:not-allowed; transform:none}
+.btn .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff; animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================= CARDS */
+.grid{display:grid; gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{position:relative; padding:24px; border-radius:var(--r-lg); background:rgba(255,255,255,.03);
+  border:1px solid var(--line); overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 22px 44px -28px rgba(0,0,0,.9);
+  transition:transform var(--d-3) var(--e-out), border-color var(--d-3), box-shadow var(--d-3)}
+.card:hover{border-color:var(--line-2); transform:translateY(-3px)}
+.card.spot::before{content:""; position:absolute; inset:0; opacity:0; transition:opacity var(--d-3);
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%), color-mix(in srgb,var(--a1) 22%,transparent), transparent 60%)}
+.card.spot:hover::before{opacity:1}
+.card h3{font-family:"Bricolage Grotesque",sans-serif; font-size:1.18rem; margin-bottom:6px}
+.card p{font-size:.92rem; color:var(--ink-2)}
+
+.card--feature{padding:1.5px; background:linear-gradient(140deg,var(--a1),var(--a2),var(--a3)); border:none}
+.card--feature>.inner{padding:24px; border-radius:calc(var(--r-lg) - 1px); background:linear-gradient(180deg,var(--bg-2),var(--bg-1)); height:100%}
+
+.stat{display:flex; align-items:center; gap:16px}
+.stat__v{font-family:"Bricolage Grotesque",sans-serif; font-size:1.9rem; font-weight:800; line-height:1}
+.stat__l{font-size:.8rem; color:var(--ink-3)}
+
+/* tilt */
+[data-tilt]{transform-style:preserve-3d; will-change:transform}
+
+/* ============================================================= TYPE + SWATCHES */
+.scale>*{margin-bottom:14px}
+.swatches{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px}
+.sw{border-radius:var(--r-md); padding:14px; border:1px solid var(--line); min-height:88px;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:4px; font-size:.72rem}
+.sw b{font-size:.82rem}
+.smoke{background:var(--bg-3)}
+
+/* ============================================================= PROGRESS */
+.bar{height:8px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden}
+.bar>i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--a2),var(--a1))}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .lb{position:absolute; inset:0; display:grid; place-items:center; text-align:center}
+.ring .lb b{font-family:"Bricolage Grotesque",sans-serif; font-size:1.3rem}
+
+/* ============================================================= MODAL / TOAST */
+.modal{position:relative; padding:1.5px; border-radius:var(--r-xl);
+  background:linear-gradient(140deg,var(--line-2),transparent 40%,var(--line-2));}
+.modal__in{border-radius:calc(var(--r-xl) - 1px); background:linear-gradient(180deg,var(--bg-2),var(--bg-1));
+  padding:30px; box-shadow:0 40px 80px -30px rgba(0,0,0,.95)}
+.field{margin-top:16px}
+.field label{font-size:.8rem; color:var(--ink-2); display:block; margin-bottom:7px}
+.input{width:100%; padding:13px 15px; border-radius:var(--r-sm); background:rgba(0,0,0,.35);
+  border:1px solid var(--line); color:var(--ink-1); outline:none; transition:all var(--d-2)}
+.input:focus{border-color:var(--a1); box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 25%,transparent)}
+.toast{display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:var(--r-md);
+  background:var(--bg-3); border:1px solid var(--line-2); font-size:.9rem}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.toast.warn i{background:var(--gold)} .toast.err i{background:var(--danger)}
+
+/* ============================================================= BADGES */
+.chips{display:flex; gap:10px; flex-wrap:wrap}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:var(--r-pill);
+  font-size:.82rem; border:1px solid var(--line); background:rgba(255,255,255,.04)}
+.chip.accent{border-color:color-mix(in srgb,var(--a1) 50%,transparent); background:color-mix(in srgb,var(--a1) 14%,transparent); color:var(--ink-1)}
+.badges{display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:12px}
+.badge{text-align:center; padding:16px 8px; border-radius:var(--r-md); border:1px solid var(--line);
+  background:rgba(255,255,255,.03); font-size:.72rem; color:var(--ink-3)}
+.badge .ic{font-size:1.5rem; display:block; margin-bottom:6px; filter:grayscale(.3)}
+
+/* ============================================================= REVEAL */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity var(--d-4) var(--e-out), transform var(--d-4) var(--e-out)}
+.reveal.in{opacity:1; transform:none}
+.foot{text-align:center; padding:60px 0 90px; color:var(--ink-3); font-size:.85rem}
+.tag{display:inline-block; padding:4px 10px; border-radius:99px; background:rgba(255,255,255,.06);
+  font-size:.7rem; font-family:"JetBrains Mono",monospace; letter-spacing:.1em; margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="rail__in">
+    <span class="brand">Focusly</span>
+    <div class="pills">
+      <button class="pill is-on" data-track-btn="dsa">DSA with Java</button>
+      <button class="pill" data-track-btn="flutter">Flutter</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="meteors" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="tag">VISUAL DIRECTION · AURORA ASCENT</span>
+    <h1 class="display"><span class="shimmer">Climb higher.</span><br />Learn deeper.</h1>
+    <p class="lead">A cinematic aurora night, one mount, and two distinct worlds — a blueprint-lit
+      engine room for Java &amp; DSA, a warm craft studio for Flutter. Same functionality, rebuilt surface.</p>
+    <div class="actions">
+      <button class="btn btn--primary">Begin the ascent</button>
+      <button class="btn btn--glass">Explore the roadmap</button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">01</span><h2 class="display">Colour &amp; canvas</h2><span class="rule"></span></div>
+  <div class="swatches">
+    <div class="sw" style="background:var(--bg-base)"><b>--bg-base</b><span class="muted">#06070C</span></div>
+    <div class="sw" style="background:var(--bg-1)"><b>--bg-1</b><span class="muted">#0B0D15</span></div>
+    <div class="sw" style="background:var(--bg-2)"><b>--bg-2</b><span class="muted">#10131D</span></div>
+    <div class="sw" style="background:var(--bg-3)"><b>--bg-3</b><span class="muted">#161A26</span></div>
+    <div class="sw" style="background:linear-gradient(135deg,var(--violet),var(--teal))"><b>shared</b><span>violet · teal</span></div>
+    <div class="sw" style="background:linear-gradient(135deg,var(--dsa-1),var(--dsa-3))"><b>DSA</b><span>indigo · lime</span></div>
+    <div class="sw" style="background:linear-gradient(135deg,var(--flt-1),var(--flt-3))"><b>Flutter</b><span>magenta · teal</span></div>
+    <div class="sw" style="background:linear-gradient(135deg,var(--gold),#8a5a1e)"><b>--gold</b><span>#F0B860</span></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">02</span><h2 class="display">Typography</h2><span class="rule"></span></div>
+  <div class="scale">
+    <div class="display" style="font-size:var(--t-hero)">Display · Bricolage</div>
+    <div class="display" style="font-size:var(--t-h1)">Heading one — phases &amp; titles</div>
+    <div class="display" style="font-size:var(--t-h2)">Heading two — card titles</div>
+    <div class="serif" style="font-size:1.6rem; color:var(--ink-2)">“Every topic you complete moves the climber higher.”</div>
+    <p style="max-width:600px">Body copy is Inter at 16px/1.6 — quiet, legible, Apple-adjacent. Used for all
+      paragraphs, labels and controls. <span class="mono">JetBrains Mono</span> carries timestamps, XP and code.</p>
+    <p class="eyebrow">EYEBROW · MONO · TRACKED</p>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">03</span><h2 class="display">Buttons — every state</h2><span class="rule"></span></div>
+  <div class="grid g3">
+    <div class="card"><h3>Core</h3><div class="grid" style="gap:10px; margin-top:12px">
+      <button class="btn btn--primary">Primary</button>
+      <button class="btn btn--glass">Secondary glass</button>
+      <button class="btn btn--ghost">Ghost</button>
+      <button class="btn btn--danger">Danger</button>
+    </div></div>
+    <div class="card"><h3>Sizes &amp; icon</h3><div class="grid" style="gap:10px; margin-top:12px">
+      <button class="btn btn--primary btn--sm">Small</button>
+      <button class="btn btn--primary">Medium</button>
+      <button class="btn btn--primary btn--lg">Large</button>
+      <div style="display:flex; gap:10px"><button class="btn btn--icon">▶</button><button class="btn btn--icon">↺</button></div>
+    </div></div>
+    <div class="card"><h3>Disabled &amp; loading</h3><div class="grid" style="gap:10px; margin-top:12px">
+      <button class="btn btn--primary" disabled>Disabled</button>
+      <button class="btn btn--glass"><span class="spin"></span> Syncing…</button>
+      <button class="btn btn--ghost" disabled>Unavailable</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">04</span><h2 class="display">Cards — glass, feature, stat, tilt</h2><span class="rule"></span></div>
+  <div class="grid g2">
+    <article class="card spot"><h3>Glass card</h3><p>Cursor spotlight + hairline border + soft lift on hover. The default surface everywhere.</p></article>
+    <article class="card--feature"><div class="inner"><h3 class="display" style="font-size:1.25rem">Feature card</h3><p>Gradient border beam for the “hero” item in a group — the challenge cards, the next action.</p></div></article>
+    <article class="card spot" data-tilt><h3>3D tilt card</h3><p>Move your pointer across this card — subtle perspective, springs back on leave.</p></article>
+    <article class="card"><div class="stat"><div class="ring"><svg width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="8"/><circle cx="52" cy="52" r="44" fill="none" stroke="var(--a1)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="83"/></svg><div class="lb"><div><b>70%</b><div class="stat__l">ROADMAP</div></div></div></div><div><div class="stat__v">1,240</div><div class="stat__l">XP earned</div></div></div></article>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">05</span><h2 class="display">Two worlds — track identity</h2><span class="rule"></span></div>
+  <p class="muted" style="margin-bottom:22px">Toggle the pills in the top bar. The same components re-skin through one
+    <span class="mono">data-track</span> switch — accents, eyebrow, headline and surface treatment all shift.</p>
+  <div class="grid g2">
+    <article class="card--feature"><div class="inner">
+      <span class="eyebrow">YOUR TRACK</span>
+      <h3 class="display" style="font-size:1.8rem; margin:10px 0 8px" id="t-title">The Engine Room</h3>
+      <p id="t-sub" style="color:var(--ink-2)">A blueprint-lit terminal lab for algorithms and Java.</p>
+      <div class="bar" style="margin:18px 0"><i style="width:42%"></i></div>
+      <div class="chips"><span class="chip accent">42% complete</span><span class="chip">🔥 6-day streak</span><span class="chip">⚡ 1,240 XP</span></div>
+      <button class="btn btn--primary" style="margin-top:20px">Continue →</button>
+    </div></article>
+    <article class="card">
+      <div class="sec__head" style="margin-bottom:16px"><h3 class="display">Component states</h3></div>
+      <div class="chips"><span class="chip accent">Solved</span><span class="chip">In progress</span><span class="chip">Locked</span></div>
+      <div class="bar" style="margin:16px 0 10px"><i style="width:78%"></i></div>
+      <div class="bar" style="margin-bottom:18px"><i style="width:24%"></i></div>
+      <div class="grid" style="gap:10px">
+        <div class="toast"><i></i> Topic completed · +10 XP</div>
+        <div class="toast warn"><i></i> Cloud sync unavailable</div>
+        <div class="toast err"><i></i> Video could not load</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">06</span><h2 class="display">Rewards &amp; badges</h2><span class="rule"></span></div>
+  <div class="badges">
+    <div class="badge"><span class="ic">🏔️</span>First steps</div>
+    <div class="badge"><span class="ic">🔥</span>7-day streak</div>
+    <div class="badge"><span class="ic">🧠</span>100 concepts</div>
+    <div class="badge"><span class="ic">⚡</span>1k XP</div>
+    <div class="badge"><span class="ic">🎯</span>Quiz master</div>
+    <div class="badge"><span class="ic">🏆</span>Summit</div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec__head"><span class="eyebrow">07</span><h2 class="display">Modal &amp; inputs (one system)</h2><span class="rule"></span></div>
+  <div class="modal"><div class="modal__in">
+    <span class="eyebrow">STEP 1 OF 3</span>
+    <h3 class="display" style="font-size:1.5rem; margin:8px 0 4px">Tell us who's climbing</h3>
+    <p class="muted">Registration, challenge selection and welcome all share this modal chrome.</p>
+    <div class="field"><label>Full name *</label><input class="input" placeholder="Your full name" /></div>
+    <div class="field"><label>E-mail address *</label><input class="input" placeholder="you@example.com" /></div>
+    <div style="display:flex; gap:10px; margin-top:22px; justify-content:flex-end">
+      <button class="btn btn--ghost">Back</button><button class="btn btn--primary">Continue</button>
+    </div>
+  </div></div>
+</section>
+
+<div class="foot wrap">Focusly · Visual Direction Preview · “Aurora Ascent” — components shown are static samples for approval only.</div>
+
+<script>
+/* track toggle */
+const root=document.documentElement;
+document.querySelectorAll('[data-track-btn]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-track-btn]').forEach(x=>x.classList.remove('is-on'));
+  b.classList.add('is-on');
+  const t=b.dataset.trackBtn; root.setAttribute('data-track',t);
+  document.getElementById('t-title').textContent = t==='flutter' ? 'The Studio' : 'The Engine Room';
+  document.getElementById('t-sub').textContent = t==='flutter'
+    ? 'A warm, fluid workshop for building Flutter apps.'
+    : 'A blueprint-lit terminal lab for algorithms and Java.';
+}));
+/* meteors */
+const m=document.querySelector('.meteors');
+for(let i=0;i<7;i++){const s=document.createElement('span');s.className='meteor';
+  s.style.left=(10+Math.random()*85)+'%';s.style.top=(Math.random()*40)+'%';
+  s.style.animationDelay=(Math.random()*6)+'s';m.appendChild(s);}
+/* spotlight */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest('.card.spot'); if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  c.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+/* tilt */
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+  el.style.transition='transform .25s cubic-bezier(.22,1,.36,1)';
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-3px)`;});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
