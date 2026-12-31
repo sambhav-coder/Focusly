@@ -13,6 +13,72 @@
   let cachedCatalog = null;
   let notesCache = {};
   let notesLoaded = false;
+  let ytApiPromise = null;
+  let activeYtPlayer = null;
+  let segmentMonitor = null;
+
+  function cleanupPlayer() {
+    if (segmentMonitor) {
+      clearInterval(segmentMonitor);
+      segmentMonitor = null;
+    }
+    if (activeYtPlayer) {
+      try { activeYtPlayer.destroy(); } catch (_) {}
+      activeYtPlayer = null;
+    }
+  }
+
+  function ensureYouTubeAPI() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined' || !document.createElement) {
+        return reject(new Error('YouTube API unavailable outside browser'));
+      }
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prev === 'function') try { prev(); } catch (_) {}
+        resolve(window.YT);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = function () { reject(new Error('Failed to load YouTube IFrame API')); };
+      document.head.appendChild(tag);
+      setTimeout(function () {
+        if (!(window.YT && window.YT.Player)) reject(new Error('YouTube API load timeout'));
+      }, 9000);
+    });
+    return ytApiPromise;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function parseSegment(v) {
+    if (!v || !v.video_id || !/^[A-Za-z0-9_-]{11}$/.test(v.video_id)) {
+      return { validId: false, start: 0, end: null, segmented: false };
+    }
+    let start = Number(v.startSeconds);
+    if (!Number.isFinite(start) || start < 0) {
+      const tm = String(v.url || '').match(/[?&]t=(\d+)/);
+      start = tm ? Number(tm[1]) : 0;
+    }
+    let end = Number(v.endSeconds);
+    const hasEnd = Number.isFinite(end) && end > start;
+    return {
+      validId: true,
+      start: Math.max(0, Math.floor(start)),
+      end: hasEnd ? Math.floor(end) : null,
+      segmented: hasEnd
+    };
+  }
 
   const MODULE_ACCENTS = [
     '#3b82f6', '#06b6d4', '#8b5cf6', '#10b981', '#f59e0b',
@@ -120,6 +186,7 @@
      1. MAIN 2.5D DSA ROADMAP (/dsa)
      ============================================================== */
   DSA.renderRoadmap = async function (container) {
+    cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Striver A2Z DSA Roadmap…</p></section>';
     try {
       const catalog = await loadCatalog();
@@ -177,6 +244,7 @@
      2. MODULE & SUBSECTION DETAIL (/dsa/module/<slug>)
      ============================================================== */
   DSA.renderModule = async function (container, moduleSlug) {
+    cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading module…</p></section>';
     try {
       const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
@@ -270,6 +338,7 @@
      3. LEARNING ROOM (/dsa/room/<id>)
      ============================================================== */
   DSA.renderLearningRoom = async function (container, itemId) {
+    cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Opening Learning Room…</p></section>';
     try {
       const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
@@ -283,12 +352,20 @@
       let isFullscreen = false;
       let saveTimer = null;
 
-      function embedUrlFor(v) {
-        if (!v || !v.video_id) return '';
-        let start = '';
-        const tm = String(v.url || '').match(/[?&]t=(\d+)/);
-        if (tm) start = '&start=' + tm[1];
-        return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.video_id) + '?rel=0' + start;
+      function segmentMetaHtml(v) {
+        const seg = parseSegment(v);
+        if (!seg.validId) return '<span class="dsa-seg-meta">Invalid Video ID</span>';
+        if (seg.segmented) {
+          const dur = seg.end - seg.start;
+          const mins = Math.max(1, Math.round(dur / 60));
+          return '<span class="dsa-seg-meta">Segment: <b>' + formatTime(seg.start) + ' – ' + formatTime(seg.end) + '</b> (' + mins + ' min)</span>';
+        }
+        if (v.segment_status === 'pending_verification') {
+          return '<span class="dsa-seg-meta">Full lecture (segment timestamps pending verification)</span>';
+        }
+        return seg.start > 0
+          ? '<span class="dsa-seg-meta">Starts at ' + formatTime(seg.start) + '</span>'
+          : '<span class="dsa-seg-meta">Full lecture</span>';
       }
 
       const videoTabsHtml = videos.map(function (v, idx) {
@@ -305,11 +382,23 @@
           '    <div>' +
           '      <span class="dsa-inst-badge" id="dsa-active-inst">' + esc(activeVid.instructor) + '</span>' +
           '      <span class="dsa-vid-title" id="dsa-active-vtitle">' + esc(activeVid.title) + '</span>' +
+          '      <div id="dsa-seg-meta-wrap">' + segmentMetaHtml(activeVid) + '</div>' +
           '    </div>' +
           '    <button type="button" class="btn btn--mini dsa-mode-btn" id="dsa-toggle-fullscreen">Fullscreen Mode</button>' +
           '  </div>' +
-          '  <div class="dsa-iframe-wrap">' +
-          '    <iframe id="dsa-yt-iframe" src="' + esc(embedUrlFor(activeVid)) + '" title="' + esc(activeVid.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+          '  <div class="dsa-iframe-wrap" id="dsa-iframe-wrap">' +
+          '    <div id="dsa-yt-player-host"></div>' +
+          '    <div class="dsa-seg-overlay" id="dsa-seg-overlay" hidden>' +
+          '      <p class="dsa-seg-done-title">Segment Complete</p>' +
+          '      <p class="dsa-seg-done-sub" id="dsa-seg-done-sub">You reached the end of this topic segment.</p>' +
+          '      <div class="dsa-seg-done-actions">' +
+          '        <button type="button" class="btn btn--primary" id="dsa-seg-replay">Replay Segment</button>' +
+          '      </div>' +
+          '    </div>' +
+          '    <div class="dsa-seg-error" id="dsa-seg-error" hidden>' +
+          '      <p id="dsa-seg-error-msg">Video cannot be embedded here.</p>' +
+          '      <a id="dsa-seg-ext-link" class="btn btn--mini" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>' +
+          '    </div>' +
           '  </div>' +
           (videos.length > 1 ? '<div class="dsa-inst-tabs" id="dsa-inst-tabs">' + videoTabsHtml + '</div>' : '') +
           '</div>'
@@ -382,6 +471,113 @@
         navTo('/dsa');
       });
 
+      // Mount YouTube IFrame Player API with exact start/end segment control
+      async function mountSegmentPlayer(v) {
+        cleanupPlayer();
+        const wrap = container.querySelector('#dsa-iframe-wrap');
+        const overlay = container.querySelector('#dsa-seg-overlay');
+        const errBox = container.querySelector('#dsa-seg-error');
+        const errMsg = container.querySelector('#dsa-seg-error-msg');
+        const extLink = container.querySelector('#dsa-seg-ext-link');
+        const doneSub = container.querySelector('#dsa-seg-done-sub');
+        if (!wrap) return;
+        if (overlay) overlay.hidden = true;
+        if (errBox) errBox.hidden = true;
+
+        const seg = parseSegment(v);
+        if (extLink) extLink.href = (v && v.url) ? v.url : 'https://www.youtube.com';
+
+        if (!seg.validId) {
+          if (errMsg) errMsg.textContent = 'Invalid or missing YouTube video ID.';
+          if (errBox) errBox.hidden = false;
+          return;
+        }
+
+        // Recreate fresh player host div for YT.Player
+        const oldHost = container.querySelector('#dsa-yt-player-host');
+        if (oldHost) {
+          const fresh = document.createElement('div');
+          fresh.id = 'dsa-yt-player-host';
+          oldHost.replaceWith(fresh);
+        }
+
+        try {
+          const YT = await ensureYouTubeAPI();
+          let segmentCompleted = false;
+
+          activeYtPlayer = new YT.Player('dsa-yt-player-host', {
+            videoId: v.video_id,
+            host: 'https://www.youtube-nocookie.com',
+            playerVars: {
+              start: seg.start,
+              rel: 0,
+              modestbranding: 1,
+              playsinline: 1
+            },
+            events: {
+              onReady: function (ev) {
+                if (seg.start > 0) {
+                  try { ev.target.seekTo(seg.start, true); } catch (_) {}
+                }
+                if (seg.segmented) {
+                  segmentMonitor = setInterval(function () {
+                    if (!activeYtPlayer || typeof activeYtPlayer.getCurrentTime !== 'function') return;
+                    try {
+                      const state = activeYtPlayer.getPlayerState();
+                      const cur = activeYtPlayer.getCurrentTime();
+                      const dur = typeof activeYtPlayer.getDuration === 'function' ? activeYtPlayer.getDuration() : 0;
+                      const effectiveEnd = (dur > 0 && seg.end > dur) ? dur : seg.end;
+                      if (state === YT.PlayerState.PLAYING && cur >= effectiveEnd - 0.15) {
+                        activeYtPlayer.pauseVideo();
+                        if (!segmentCompleted) {
+                          segmentCompleted = true;
+                          if (doneSub) doneSub.textContent = 'Segment (' + formatTime(seg.start) + ' – ' + formatTime(effectiveEnd) + ') finished. Replay or choose your next topic manually.';
+                          if (overlay) overlay.hidden = false;
+                        }
+                      }
+                    } catch (_) {}
+                  }, 250);
+                }
+              },
+              onStateChange: function (ev) {
+                if (ev.data === YT.PlayerState.PLAYING && segmentCompleted) {
+                  segmentCompleted = false;
+                  if (overlay) overlay.hidden = true;
+                }
+              },
+              onError: function (ev) {
+                const reasons = {
+                  2: 'Invalid YouTube video ID.',
+                  5: 'HTML5 player error for this video.',
+                  100: 'This video is unavailable or private.',
+                  101: 'Video embedding is disabled by the uploader.',
+                  150: 'Video embedding is disabled by the uploader.'
+                };
+                if (errMsg) errMsg.textContent = reasons[ev.data] || 'Unable to play video inside Focusly.';
+                if (errBox) errBox.hidden = false;
+              }
+            }
+          });
+
+          const replayBtn = container.querySelector('#dsa-seg-replay');
+          if (replayBtn) {
+            replayBtn.onclick = function () {
+              segmentCompleted = false;
+              if (overlay) overlay.hidden = true;
+              if (activeYtPlayer && typeof activeYtPlayer.seekTo === 'function') {
+                activeYtPlayer.seekTo(seg.start, true);
+                activeYtPlayer.playVideo();
+              }
+            };
+          }
+        } catch (err) {
+          if (errMsg) errMsg.textContent = err && err.message ? err.message : 'YouTube player failed to load.';
+          if (errBox) errBox.hidden = false;
+        }
+      }
+
+      if (activeVid) mountSegmentPlayer(activeVid);
+
       // Instructor video switching inside embedded player
       const tabs = container.querySelector('#dsa-inst-tabs');
       if (tabs) {
@@ -391,15 +587,16 @@
           activeVideoIdx = Number(btn.getAttribute('data-vid-idx')) || 0;
           const v = videos[activeVideoIdx];
           if (!v) return;
-          const iframe = container.querySelector('#dsa-yt-iframe');
           const instEl = container.querySelector('#dsa-active-inst');
           const titleEl = container.querySelector('#dsa-active-vtitle');
-          if (iframe) iframe.src = embedUrlFor(v);
+          const metaWrap = container.querySelector('#dsa-seg-meta-wrap');
           if (instEl) instEl.textContent = v.instructor;
           if (titleEl) titleEl.textContent = v.title;
+          if (metaWrap) metaWrap.innerHTML = segmentMetaHtml(v);
           Array.prototype.forEach.call(tabs.querySelectorAll('.dsa-inst-tab'), function (el, i) {
             el.classList.toggle('is-active', i === activeVideoIdx);
           });
+          mountSegmentPlayer(v);
         });
       }
 
@@ -472,9 +669,14 @@
   };
 
   DSA.clearNotesCache = function () {
+    cleanupPlayer();
     notesCache = {};
     notesLoaded = false;
   };
+
+  DSA.cleanupPlayer = cleanupPlayer;
+  DSA._parseSegment = parseSegment;
+  DSA._formatTime = formatTime;
 
   window.FocuslyDSA = DSA;
 }());

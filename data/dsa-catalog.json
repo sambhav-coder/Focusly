@@ -226,7 +226,8 @@
             "url": "https://www.youtube.com/watch?v=TAtrPoaJ7gc",
             "video_id": "TAtrPoaJ7gc",
             "topic_association": "Beginner Problems / Programming Languages and Choosing a Path",
-            "verification_status": "verified_oembed"
+            "verification_status": "verified_oembed",
+            "segment_status": "pending_verification"
           }
         ]
       }
@@ -275,7 +276,8 @@
             "url": "https://www.youtube.com/watch?v=TAtrPoaJ7gc",
             "video_id": "TAtrPoaJ7gc",
             "topic_association": "Beginner Problems / Learn Java",
-            "verification_status": "verified_oembed"
+            "verification_status": "verified_oembed",
+            "segment_status": "pending_verification"
           }
         ]
       }
@@ -324,7 +326,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Logic Building (Patterns)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 0,
+            "endSeconds": 2362,
+            "segment_status": "verified_youtube_chapters"
           },
           {
             "instructor": "Kunal Kushwaha",
@@ -361,7 +366,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Logic Building (Patterns)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2362,
+            "endSeconds": 4926,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       }
@@ -390,7 +398,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 536,
+            "endSeconds": 857,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -422,7 +433,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 857,
+            "endSeconds": 1051,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -454,7 +468,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1051,
+            "endSeconds": 1191,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -486,7 +503,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1051,
+            "endSeconds": 1191,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -518,7 +538,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1260,
+            "endSeconds": 1473,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -550,7 +573,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1191,
+            "endSeconds": 1260,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -582,7 +608,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1473,
+            "endSeconds": 1871,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -614,7 +643,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1871,
+            "endSeconds": 2057,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -646,7 +678,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2057,
+            "endSeconds": 2112,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -678,7 +713,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2112,
+            "endSeconds": 2233,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -710,7 +748,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2233,
+            "endSeconds": 2362,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -742,7 +783,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2362,
+            "endSeconds": 2535,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -774,7 +818,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2535,
+            "endSeconds": 2696,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -806,7 +853,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2696,
+            "endSeconds": 2813,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -838,7 +888,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2813,
+            "endSeconds": 2922,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -870,7 +923,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2922,
+            "endSeconds": 3056,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -902,7 +958,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3056,
+            "endSeconds": 3206,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -934,7 +993,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3206,
+            "endSeconds": 3303,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -966,7 +1028,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3303,
+            "endSeconds": 3458,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -998,7 +1063,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3458,
+            "endSeconds": 3600,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1030,7 +1098,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3600,
+            "endSeconds": 3712,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1062,7 +1133,10 @@
             "url": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
             "video_id": "tNm_NNSB3_w",
             "topic_association": "Beginner Problems / Patterns",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 3712,
+            "endSeconds": 4926,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1303,7 +1377,8 @@
             "url": "https://www.youtube.com/watch?v=KEs5UyBJ39g",
             "video_id": "KEs5UyBJ39g",
             "topic_association": "Beginner Problems / Concept Basics",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       }
@@ -1368,7 +1443,10 @@
             "url": "https://youtu.be/1xNbjMdbjug",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 589,
+            "endSeconds": 933,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1430,7 +1508,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=930",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 933,
+            "endSeconds": 1234,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1469,7 +1550,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=1230",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1234,
+            "endSeconds": 1423,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1531,7 +1615,8 @@
             "url": "https://www.youtube.com/watch?v=69ZCDFy-OUo&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=3",
             "video_id": "69ZCDFy-OUo",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -1570,7 +1655,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=1418",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1423,
+            "endSeconds": 1584,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1639,7 +1727,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=2381",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2384,
+            "endSeconds": 2689,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1708,7 +1799,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=2684",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2689,
+            "endSeconds": 3800,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1770,7 +1864,10 @@
             "url": "https://youtu.be/1xNbjMdbjug?t=1580",
             "video_id": "1xNbjMdbjug",
             "topic_association": "Beginner Problems / Basic Maths",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1584,
+            "endSeconds": 2384,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -1878,7 +1975,8 @@
             "url": "https://www.youtube.com/watch?v=twuC1F6gLI8&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=4",
             "video_id": "twuC1F6gLI8",
             "topic_association": "Beginner Problems / Basic Arrays",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -2290,7 +2388,8 @@
             "url": "https://www.youtube.com/watch?v=69ZCDFy-OUo&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=3",
             "video_id": "69ZCDFy-OUo",
             "topic_association": "Beginner Problems / Basic Recursion",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -2412,7 +2511,8 @@
             "url": "https://www.youtube.com/watch?v=twuC1F6gLI8&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=4",
             "video_id": "twuC1F6gLI8",
             "topic_association": "Beginner Problems / Basic Recursion",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -2497,7 +2597,10 @@
             "url": "https://youtu.be/37E9ckMDdTk?t=17224",
             "video_id": "37E9ckMDdTk",
             "topic_association": "Beginner Problems / Basic Recursion",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1540,
+            "endSeconds": 1725,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -2598,7 +2701,10 @@
             "url": "https://youtu.be/HGk_ypEuS24?t=167",
             "video_id": "HGk_ypEuS24",
             "topic_association": "Sorting / Algorithms",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 166,
+            "endSeconds": 1055,
+            "segment_status": "verified_youtube_chapters"
           },
           {
             "instructor": "Kunal Kushwaha",
@@ -2653,7 +2759,10 @@
             "url": "https://youtu.be/HGk_ypEuS24?t=1061",
             "video_id": "HGk_ypEuS24",
             "topic_association": "Sorting / Algorithms",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1055,
+            "endSeconds": 1864,
+            "segment_status": "verified_youtube_chapters"
           },
           {
             "instructor": "Kunal Kushwaha",
@@ -2700,7 +2809,10 @@
             "url": "https://youtu.be/HGk_ypEuS24?t=1900",
             "video_id": "HGk_ypEuS24",
             "topic_association": "Sorting / Algorithms",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1864,
+            "endSeconds": 2542,
+            "segment_status": "verified_youtube_chapters"
           },
           {
             "instructor": "Kunal Kushwaha",
@@ -2909,7 +3021,10 @@
             "url": "https://youtu.be/wvcQg43_V8U?t=2465",
             "video_id": "wvcQg43_V8U",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1592,
+            "endSeconds": 2004,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -2948,7 +3063,10 @@
             "url": "https://youtu.be/37E9ckMDdTk?t=526",
             "video_id": "37E9ckMDdTk",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 392,
+            "endSeconds": 763,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -2987,7 +3105,10 @@
             "url": "https://youtu.be/37E9ckMDdTk?t=810",
             "video_id": "37E9ckMDdTk",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 763,
+            "endSeconds": 1540,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -3026,7 +3147,8 @@
             "url": "https://youtu.be/bYWLJb3vCWY?t=1124",
             "video_id": "bYWLJb3vCWY",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -3065,7 +3187,10 @@
             "url": "https://youtu.be/wvcQg43_V8U?t=61",
             "video_id": "wvcQg43_V8U",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 61,
+            "endSeconds": 445,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -3104,7 +3229,10 @@
             "url": "https://youtu.be/wvcQg43_V8U?t=485",
             "video_id": "wvcQg43_V8U",
             "topic_association": "Arrays / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 445,
+            "endSeconds": 1218,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -3143,7 +3271,10 @@
             "url": "https://youtu.be/wvcQg43_V8U?t=1633",
             "video_id": "wvcQg43_V8U",
             "topic_association": "Arrays / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1218,
+            "endSeconds": 1592,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -3182,7 +3313,10 @@
             "url": "https://youtu.be/37E9ckMDdTk?t=1887",
             "video_id": "37E9ckMDdTk",
             "topic_association": "Arrays / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1725,
+            "endSeconds": 2532,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -3251,7 +3385,10 @@
             "url": "https://youtu.be/wvcQg43_V8U?t=2584",
             "video_id": "wvcQg43_V8U",
             "topic_association": "Arrays / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2004,
+            "endSeconds": 2083,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -4111,7 +4248,8 @@
             "url": "https://www.youtube.com/watch?v=KEs5UyBJ39g",
             "video_id": "KEs5UyBJ39g",
             "topic_association": "Hashing / Theory",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       }
@@ -4409,7 +4547,10 @@
             "url": "https://youtu.be/6zhGS79oQ4k",
             "video_id": "6zhGS79oQ4k",
             "topic_association": "Binary Search / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 0,
+            "endSeconds": 948,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -4448,7 +4589,10 @@
             "url": "https://youtu.be/6zhGS79oQ4k",
             "video_id": "6zhGS79oQ4k",
             "topic_association": "Binary Search / Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 948,
+            "endSeconds": 1177,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -4487,7 +4631,10 @@
             "url": "https://youtu.be/6zhGS79oQ4k",
             "video_id": "6zhGS79oQ4k",
             "topic_association": "Binary Search / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1177,
+            "endSeconds": 1368,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -4526,7 +4673,10 @@
             "url": "https://www.youtube.com/watch?v=6zhGS79oQ4k&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=3",
             "video_id": "6zhGS79oQ4k",
             "topic_association": "Binary Search / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 1368,
+            "endSeconds": 1900,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -4565,7 +4715,8 @@
             "url": "https://youtu.be/hjR1IYVx9lY",
             "video_id": "hjR1IYVx9lY",
             "topic_association": "Binary Search / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -4799,7 +4950,8 @@
             "url": "https://youtu.be/hjR1IYVx9lY",
             "video_id": "hjR1IYVx9lY",
             "topic_association": "Binary Search / Logic Building",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -5111,7 +5263,8 @@
             "url": "https://www.youtube.com/watch?v=thUd_WJn6wk&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=20",
             "video_id": "thUd_WJn6wk",
             "topic_association": "Binary Search / On answers",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -5384,7 +5537,8 @@
             "url": "https://www.youtube.com/watch?v=thUd_WJn6wk&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=20",
             "video_id": "thUd_WJn6wk",
             "topic_association": "Binary Search / FAQs",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -6213,7 +6367,8 @@
             "url": "https://www.youtube.com/watch?v=rYkfBRtMJr8&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=52",
             "video_id": "rYkfBRtMJr8",
             "topic_association": "Recursion / FAQs (Medium)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -6351,7 +6506,8 @@
             "url": "https://youtu.be/_H8V5hJUGd0",
             "video_id": "_H8V5hJUGd0",
             "topic_association": "Recursion / FAQs (Hard)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -6619,7 +6775,10 @@
             "url": "https://youtu.be/Nq7ok-OyEpg?si=9PR1o8OPRWil7fRA",
             "video_id": "Nq7ok-OyEpg",
             "topic_association": "Linked-List / Fundamentals (Single LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 0,
+            "endSeconds": 2239,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       }
@@ -6718,7 +6877,8 @@
             "url": "https://youtu.be/VaECK03Dz-g?si=CRaBHbOo2bHFbOT5",
             "video_id": "VaECK03Dz-g",
             "topic_association": "Linked-List / Fundamentals (Single LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -6826,7 +6986,8 @@
             "url": "https://youtu.be/VaECK03Dz-g?si=vHSwdf9jhE05adKM&t=1934",
             "video_id": "VaECK03Dz-g",
             "topic_association": "Linked-List / Fundamentals (Single LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -6934,7 +7095,10 @@
             "url": "https://youtu.be/Nq7ok-OyEpg?si=xqQbukLfo2oZ6C6s&t=2240",
             "video_id": "Nq7ok-OyEpg",
             "topic_association": "Linked-List / Fundamentals (Single LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2239,
+            "endSeconds": 2415,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -6973,7 +7137,10 @@
             "url": "https://youtu.be/Nq7ok-OyEpg?si=WNXcIaXZ_B6cNq0s&t=2524",
             "video_id": "Nq7ok-OyEpg",
             "topic_association": "Linked-List / Fundamentals (Single LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "startSeconds": 2415,
+            "endSeconds": 2716,
+            "segment_status": "verified_youtube_chapters"
           }
         ]
       },
@@ -7005,7 +7172,8 @@
             "url": "https://youtu.be/0eKMU10uEDI?si=uDnoj_C5ghEpNLvP",
             "video_id": "0eKMU10uEDI",
             "topic_association": "Linked-List / Fundamentals (Doubly LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       }
@@ -7173,7 +7341,8 @@
             "url": "https://youtu.be/0eKMU10uEDI?si=J5a0pQTosimcO_aA&t=2684",
             "video_id": "0eKMU10uEDI",
             "topic_association": "Linked-List / Fundamentals (Doubly LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -7281,7 +7450,8 @@
             "url": "https://youtu.be/0eKMU10uEDI?si=sE7jqrW46lfRHVLd&t=853",
             "video_id": "0eKMU10uEDI",
             "topic_association": "Linked-List / Fundamentals (Doubly LL)",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8266,7 +8436,8 @@
             "url": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
             "video_id": "nttpF8kwgd4",
             "topic_association": "Bit Manipulation / Bit Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8305,7 +8476,8 @@
             "url": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
             "video_id": "nttpF8kwgd4",
             "topic_association": "Bit Manipulation / Bit Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8344,7 +8516,8 @@
             "url": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
             "video_id": "nttpF8kwgd4",
             "topic_association": "Bit Manipulation / Bit Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8383,7 +8556,8 @@
             "url": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
             "video_id": "nttpF8kwgd4",
             "topic_association": "Bit Manipulation / Bit Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8445,7 +8619,8 @@
             "url": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
             "video_id": "nttpF8kwgd4",
             "topic_association": "Bit Manipulation / Bit Fundamentals",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -8523,7 +8698,8 @@
             "url": "https://youtu.be/bYWLJb3vCWY?t=1369",
             "video_id": "bYWLJb3vCWY",
             "topic_association": "Bit Manipulation / Problems",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -9853,7 +10029,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -9892,7 +10069,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -9931,7 +10109,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -9970,7 +10149,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10009,7 +10189,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10048,7 +10229,8 @@
             "url": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w",
             "video_id": "tqQ5fTamIN4",
             "topic_association": "Stack / Queues / Implementation",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10126,7 +10308,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=ryeVvQWpCgwbTQrh",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10165,7 +10348,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=0pWtyDC1GhbiYP3P",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10204,7 +10388,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=ryeVvQWpCgwbTQrh",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10243,7 +10428,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=0pWtyDC1GhbiYP3P",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10282,7 +10468,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=0pWtyDC1GhbiYP3P",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -10321,7 +10508,8 @@
             "url": "https://youtu.be/4pIc9UBHJtk?si=0pWtyDC1GhbiYP3P",
             "video_id": "4pIc9UBHJtk",
             "topic_association": "Stack / Queues / Prefix, Infix and Postfix Conversions",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -12185,7 +12373,8 @@
             "url": "https://youtu.be/80Zug6D1_r4",
             "video_id": "80Zug6D1_r4",
             "topic_association": "Binary Trees / Traversal in Constant Space",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -12224,7 +12413,8 @@
             "url": "https://youtu.be/80Zug6D1_r4",
             "video_id": "80Zug6D1_r4",
             "topic_association": "Binary Trees / Traversal in Constant Space",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -14017,7 +14207,8 @@
             "url": "https://youtu.be/WAOfKpxYHR8",
             "video_id": "WAOfKpxYHR8",
             "topic_association": "Graphs / Hard Problems",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -14056,7 +14247,8 @@
             "url": "https://youtu.be/WAOfKpxYHR8",
             "video_id": "WAOfKpxYHR8",
             "topic_association": "Graphs / Hard Problems",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -15871,7 +16063,8 @@
             "url": "https://www.youtube.com/watch?v=rYkfBRtMJr8&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=52",
             "video_id": "rYkfBRtMJr8",
             "topic_association": "Dynamic Programming / DP on subsequences",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
@@ -17009,7 +17202,8 @@
             "url": "https://youtu.be/_H8V5hJUGd0",
             "video_id": "_H8V5hJUGd0",
             "topic_association": "Dynamic Programming / MCM DP",
-            "verification_status": "present_in_tuf_source"
+            "verification_status": "present_in_tuf_source",
+            "segment_status": "pending_verification"
           }
         ]
       },
