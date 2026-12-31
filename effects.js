@@ -28,14 +28,14 @@
       const ev = lastEvent;
       if (!ev || !ev.target || !ev.target.closest) return;
 
-      const spot = ev.target.closest('.ac-spotlight, .goal-card, .challenge-track-card, .dash-card, .project-card');
+      const spot = ev.target.closest('.ac-spotlight, .goal-card, .challenge-track-card, .dash-card, .project-card, .card, .stat, .lesson-card');
       if (spot) {
         const rect = spot.getBoundingClientRect();
         spot.style.setProperty('--mx', (ev.clientX - rect.left) + 'px');
         spot.style.setProperty('--my', (ev.clientY - rect.top) + 'px');
       }
 
-      const tilt = ev.target.closest('.ac-tilt, .challenge-track-card, .project-card');
+      const tilt = ev.target.closest('.ac-tilt, .challenge-track-card, .project-card, .badge');
       if (tilt) {
         const rect = tilt.getBoundingClientRect();
         const px = (ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
@@ -57,7 +57,8 @@
 
   function textGenerate(root) {
     if (reduced()) return;
-    const els = (root || D).querySelectorAll('.ac-text-gen:not([data-gen-done])');
+    const container = root || D;
+    const els = container.querySelectorAll('.ac-text-gen:not([data-gen-done]), .view__head h1:not([data-gen-done]), .dash-head h1:not([data-gen-done])');
     els.forEach(el => {
       el.setAttribute('data-gen-done', '1');
       const text = el.textContent || '';
@@ -66,6 +67,14 @@
       el.innerHTML = words.map((w, i) =>
         `<span class="ac-word" style="animation-delay:${i * 42}ms">${w.replace(/</g, '&lt;')}</span>`
       ).join(' ');
+    });
+
+    const cards = container.querySelectorAll('.card, .stat, .lesson-card, .project-card, .sprint-card, .quiz-card');
+    cards.forEach((c, idx) => {
+      if (c.dataset.staggerDone) return;
+      c.dataset.staggerDone = '1';
+      c.classList.add('ac-spotlight');
+      c.style.animation = `acViewIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(idx, 10) * 45}ms both`;
     });
   }
 
