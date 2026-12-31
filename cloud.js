@@ -7,14 +7,20 @@
   let client = null;
   let configError = '';
 
+  const FALLBACK_URL = 'https://zqumzjoajaeohdfmomjr.supabase.co';
+  const FALLBACK_KEY = 'sb_publishable_moMhEqyTVIfhBnUxxn3b9A_KZzB3_xT';
+
   Cloud.ready = fetch('/api/config', { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : Promise.reject(new Error('Cloud config unavailable')))
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
     .then(cfg => {
-      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+      const url = (cfg && cfg.supabaseUrl) || FALLBACK_URL;
+      const key = (cfg && cfg.supabaseAnonKey) || FALLBACK_KEY;
+      if (!url || !key || !window.supabase) {
         configError = 'supabase-not-configured';
         return null;
       }
-      client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+      client = window.supabase.createClient(url, key, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
       client.auth.onAuthStateChange((event, session) => {
