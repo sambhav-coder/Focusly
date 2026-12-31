@@ -273,4 +273,6 @@ window.FocuslyStore = {
 };
 ```
 State is versioned under `localStorage['focusly_v3']` and migrated from `focusly_sambhav_v2`.
-An optional server sync hook (`/api/profile`) is attempted first and silently falls back to local.
+Progress and notes save locally first. After the learner connects a Supabase email account,
+`cloud.js` syncs profile and progress rows to `focusly_profiles` with RLS. See
+[`supabase.sql`](supabase.sql) for the table and owner-only policies.

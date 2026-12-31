@@ -1,14 +1,13 @@
 // Focusly — persistence layer
 // Primary storage: browser localStorage (versioned, migrated from legacy keys).
-// Optional cloud sync: POST/GET /api/profile (Vercel serverless + KV/Redis REST, see README).
-// The app works fully offline/local; when the API is configured, profiles and progress
-// are backed up and can be restored on a new device by submitting the same e-mail.
+// Optional authenticated cloud sync through FocuslyCloud (Supabase Auth + RLS).
+// The app works fully offline/local; connected profiles, progress, and notes sync
+// through the learner's authenticated Supabase session.
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'focusly_v3';
   const LEGACY_KEY = 'focusly_sambhav_v2';
-  const API_ENDPOINT = '/api/profile';
 
   function defaultState() {
     return {
@@ -18,6 +17,7 @@
       progress: {
         topics: {},        // topicId -> true
         lessons: {},       // lessonId -> 'completed'
+        lessonNotes: {},   // lessonId -> learner notes
         questions: {},     // questionId -> 'attempted' | 'solved' | 'revision'
         quizzes: {},       // quizId -> { score, total, at }
         projects: {},      // projectId -> 'completed'
@@ -114,6 +114,7 @@
 
   let state = load();
   let saveTimer = null;
+  let cloudTimer = null;
 
   function persist() {
     try {
@@ -134,6 +135,10 @@
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(persist, 150);
+    if (state.persistence === 'cloud') {
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(() => syncProfile(), 1200);
+    }
   }
 
   function saveNow() {
@@ -155,33 +160,17 @@
       gamification: state.gamification,
       certificates: state.certificates
     };
-    return fetch(API_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then((r) => r.json().then((body) => ({ ok: r.ok, body })))
-      .then(({ ok, body }) => {
-        if (ok && body && body.persisted) {
-          state.persistence = 'cloud';
-          saveNow();
-          return { ok: true };
-        }
-        state.persistence = 'local';
-        save();
-        return { ok: false, reason: body && body.error };
-      })
-      .catch(() => {
-        state.persistence = 'local';
-        return { ok: false, reason: 'unreachable' };
-      });
+    if (!window.FocuslyCloud) return Promise.resolve({ ok: false, reason: 'cloud-client-missing' });
+    return window.FocuslyCloud.syncProfile(payload).then((result) => {
+      state.persistence = result.ok ? 'cloud' : 'local';
+      saveNow();
+      return result;
+    });
   }
 
   function fetchProfile(email) {
-    return fetch(API_ENDPOINT + '?email=' + encodeURIComponent(email), { method: 'GET' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((body) => (body && body.profile ? body.profile : null))
-      .catch(() => null);
+    if (!window.FocuslyCloud) return Promise.resolve(null);
+    return window.FocuslyCloud.fetchProfile(email);
   }
 
   // ---- public API --------------------------------------------------------

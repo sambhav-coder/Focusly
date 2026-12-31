@@ -102,12 +102,7 @@
   D.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
 
-    /* Zen mode exits first, then the assistant, then a dismissable modal. */
-    if (D.body.classList.contains('zen')) {
-      const zen = $('zen-toggle');
-      if (zen) zen.click();
-      return;
-    }
+    /* Escape closes the assistant or a dismissable modal. */
     if (window.FocuslyAI && FocuslyAI.isOpen && FocuslyAI.isOpen()) {
       FocuslyAI.close();
       return;
@@ -342,9 +337,8 @@
           '<label class="consent">' +
           '<input type="checkbox" id="reg-consent"' + (draft.consent ? ' checked' : '') + '>' +
           '<span aria-hidden="true"></span>' +
-          '<span>I agree that my name, e-mail, goals and photo are stored in this browser\'s localStorage and, ' +
-          'if cloud sync is enabled, sent to the Focusly <code>/api/profile</code> endpoint. I understand this is ' +
-          'not a secure account system.</span>' +
+          '<span>I agree to store my name, e-mail, goals and photo on this device. If I later connect Supabase ' +
+          'from Profile, this information, my progress and lesson notes will sync to my verified account.</span>' +
           '</label>';
       }
 
@@ -805,21 +799,6 @@
     paintTimer();
   }
 
-  /* ============================================================ ZEN MODE */
-  function initZen() {
-    const btn = $('zen-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const on = D.body.classList.toggle('zen');
-      btn.setAttribute('aria-pressed', String(on));
-      btn.textContent = on ? 'Exit Zen' : 'Zen';
-      if (window.Focusly3D && Focusly3D.setProgress && mountainAlive) {
-        /* keep the scene alive; nothing else needed */
-      }
-      if (on) FV_toast('Zen mode — Esc or the Zen button exits.', 'ok');
-    });
-  }
-
   /* ================================================================== AI */
   function initAI() {
     if (!window.FocuslyAI) return;
@@ -873,7 +852,6 @@
   async function boot() {
     bindApp();
     initTimer();
-    initZen();
     initAI();
 
     const s = st();

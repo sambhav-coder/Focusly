@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -76,11 +76,8 @@
           <span class="timer-dot" id="timer-dot"></span>
           <span class="timer-display" id="timer-display">25:00</span>
           <button type="button" class="icon-btn" id="timer-toggle" aria-label="Start or pause timer">▶</button>
-          <button type="button" class="icon-btn" id="timer-mode" aria-label="Switch timer length">25m</button>
           <button type="button" class="icon-btn" id="timer-reset" aria-label="Reset timer">↺</button>
         </div>
-
-        <button type="button" class="ghost-btn" id="zen-toggle" aria-pressed="false">Zen</button>
 
         <button type="button" class="profile-chip" id="nav-profile" title="Profile and settings">
           <img id="topbar-avatar" src="" alt="" />
@@ -135,7 +132,9 @@
   <script src="data/roadmap-flutter.js"></script>
   <script src="data/quizzes.js"></script>
   <script src="data/gamification.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="storage.js"></script>
+  <script src="cloud.js"></script>
   <script src="certificate.js"></script>
   <script src="scene3d.js"></script>
   <script src="ai.js"></script>

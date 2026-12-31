@@ -7,7 +7,7 @@ Focusly is a cinematic, gamified learning platform for two tracks:
 - **DSA with Java** — a 19-phase roadmap, the complete official **Striver A2Z sheet (511 entries: 453 practice · 42 learning · 16 contests)**, topic quizzes, and the original 15-day sprint.
 - **Flutter Development** — a 7-phase Dart/Flutter roadmap, **29 timestamped lessons** carved from two verified video courses, and **8 build projects**.
 
-Everything runs as a static site (vanilla JS + Three.js from a CDN, no build step) with two optional Vercel serverless functions for AI and cloud backup.
+Everything runs as a static site (vanilla JS + Three.js from a CDN, no build step) with optional Vercel serverless functions for AI and public Supabase configuration.
 
 ---
 
@@ -36,7 +36,8 @@ app.js              boot: intro → AIMERS registration → welcome → mountain
 views.js            Dashboard · Course (roadmap / sheet / lessons / projects /
                     quizzes / sprint) · Profile · Certificate
 ai.js               "Ask Focusly AI" client panel (no keys in the browser)
-storage.js          FocuslyStore — versioned localStorage + optional /api/profile
+storage.js          FocuslyStore — versioned localStorage + authenticated Supabase sync
+cloud.js            Supabase email-link auth and RLS-protected profile sync
 certificate.js      canvas renderer + PNG / hand-written PDF / print
 scene3d.js          window.Focusly3D — time- and moon-aware 3D mountain
 data.js             legacy 15-day sprint (kept intact)
@@ -46,7 +47,7 @@ data/roadmap-flutter.js  FOCUSLY_ROADMAPS.flutter · FLUTTER_LESSONS · FLUTTER_
 data/quizzes.js     FOCUSLY_QUIZZES { dsa: [], flutter: [] }
 data/gamification.js  checkpoints, badges, XP, completion criteria, stats
 api/ai.js           server-side AI proxy (key never reaches the client)
-api/profile.js      optional profile backup over Upstash/Vercel-KV REST
+api/config.js       publishes only Supabase URL and anon/publishable key
 docs/DATA-CONTRACT.md  the authoritative schema for every module above
 assets/intro/       licensed opening imagery + credits.json
 ```
@@ -81,24 +82,31 @@ If a resource cannot be verified, Focusly shows the gap instead of filling it.
 
 ---
 
-## Persistence — what is real and what is not
+## Persistence and Supabase setup
 
 | Layer | Where | Notes |
 |---|---|---|
 | Primary | `localStorage['focusly_v3']` | versioned; migrates from `focusly_sambhav_v2` |
 | Export / import | Profile → *Export JSON* / *Import JSON* | full state, human-readable |
-| Optional backup | `POST/GET /api/profile` | Upstash/Vercel-KV REST, keyed by e-mail |
+| Optional cloud sync | `focusly_profiles` | Supabase Auth email link + Postgres row-level security |
 
 **Honest limits, stated in the UI too:**
 
-- `localStorage` is **not** a security boundary and **not** an account system. Anyone with
-  the device can edit it. Nothing stored there should be secret.
-- `/api/profile` has **no authentication**: whoever knows an e-mail address can read or
-  overwrite that record. It is a convenience backup only.
-- Photos are downscaled to 320 px before storage; oversized data URLs are dropped rather
-  than losing progress.
-- Cloud sync is attempted and **silently falls back to local** when the endpoint is
-  missing or unconfigured. The profile page always shows which mode is active.
+- Local progress and lesson notes remain available without a cloud connection.
+- Cloud sync uses a verified Supabase email magic link. Postgres RLS restricts each row to
+  its matching `auth.uid()`; the app never receives or uses a service-role key.
+- Cloud sync automatically follows local changes after the user connects. The Profile
+  screen shows the current storage mode.
+- Profile photos are resized in the browser before being included with the profile data.
+
+To enable Supabase on Vercel:
+
+1. Create a Supabase project and run [`docs/supabase.sql`](docs/supabase.sql) in its SQL Editor.
+2. Enable email authentication and add the deployed Focusly URL to Supabase Auth's redirect URL allowlist.
+3. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`) to the Vercel project environment, then redeploy.
+4. In Focusly, open Profile → **Try cloud sync**, then use the secure link sent to the registered e-mail.
+
+The public anon/publishable key is safe to expose when RLS is enabled. Never add the Supabase service-role key to this repository or browser config.
 
 ---
 
@@ -111,13 +119,11 @@ Nothing is required to run the site. Add these to enable the optional features:
 | `OPENAI_API_KEY` **or** `GEMINI_API_KEY` | Ask Focusly AI (`/api/ai`) |
 | `AI_MODEL` | optional model override (`gpt-4o-mini`, `gemini-1.5-flash`, …) |
 | `AI_RATE_LIMIT_PER_MIN` | default `20` per IP per minute |
-| `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Vercel KV profile backup |
-| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | Upstash profile backup (alternative) |
-| `PROFILE_RATE_LIMIT_PER_MIN` | default `30` per IP per minute |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY` | Public key used with Supabase Auth and RLS |
 
 Without any AI key, `/api/ai` returns `503` with a plain explanation and **never invents
-a reply**. Without store credentials, `/api/profile` returns
-`{ persisted: false, error: "store-not-configured" }` and the app keeps working locally.
+a reply**. Without Supabase configuration, Focusly keeps saving locally and reports that cloud sync is not configured.
 
 No key ever ships to the browser — the proxy lives in `api/ai.js`.
 

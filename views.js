@@ -359,6 +359,31 @@
   };
 
   /* ------------------------------------------------------------- roadmap */
+  /* Keep the Rivaan course visibly attached to the Flutter roadmap phases.
+     Links open the original video at the curated segment start time. */
+  function flutterPhaseVideos(track, phaseId) {
+    if (track !== 'flutter') return '';
+    const phaseLessons = {
+      'phase-1': ['fl-l01', 'fl-l11'],
+      'phase-2': ['fl-l02', 'fl-l03', 'fl-l04', 'fl-l05', 'fl-l06', 'fl-l07', 'fl-l08', 'fl-l09', 'fl-l10'],
+      'phase-3': ['fl-l12', 'fl-l13', 'fl-l14', 'fl-l15', 'fl-l16', 'fl-l17', 'fl-l20', 'fl-l21', 'fl-l22'],
+      'phase-4': ['fl-l23', 'fl-l25', 'fl-l26', 'fl-l27', 'fl-l28', 'fl-l29'],
+      'phase-5': ['fl-l18', 'fl-l19'],
+      'phase-6': ['fl-l24'],
+      'phase-7': []
+    };
+    const ids = phaseLessons[phaseId] || [];
+    const lessons = (window.FLUTTER_LESSONS || []).filter(l => ids.indexOf(l.id) >= 0);
+    if (!lessons.length) return '<p class="flutter-source-note">No Rivaan Ranawat segment is mapped to this phase yet.</p>';
+    return '<aside class="flutter-video-map" aria-label="Rivaan Ranawat video lessons">' +
+      '<div class="flutter-video-map__head"><span class="flutter-video-map__play" aria-hidden="true">▶</span>' +
+      '<span><b>Rivaan Ranawat</b><small>Mapped course segments for this phase</small></span></div>' +
+      '<div class="flutter-video-map__list">' + lessons.map(l =>
+        '<button type="button" data-rivaan-video="' + esc(l.videoId) + '" data-start="' + Number(l.startSec || 0) + '" data-end="' + Number(l.endSec || 0) + '" data-title="' + esc(l.topic) + '">' +
+        '<span>▶ ' + esc(l.topic) + '</span><time>' + secToClock(l.startSec) + '</time></button>'
+      ).join('') + '</div><div class="flutter-video-player" hidden></div></aside>';
+  }
+
   function renderRoadmap(rm, track) {
     const wrap = h('<div class="roadmap"></div>');
     if (!rm) { wrap.appendChild(h(emptyState('Roadmap not loaded', 'The data module is missing.'))); return wrap; }
@@ -395,7 +420,18 @@
         (locked
           ? '<div class="notice notice--lock">🔒 Finish <b>' + esc(prev.title) + '</b> to unlock this phase.</div>'
           : '') +
+        flutterPhaseVideos(track, phase.id) +
         '<div class="topic-list"></div>';
+      const phasePlayer = $('.flutter-video-player', body);
+      $$('[data-rivaan-video]', body).forEach(button => button.addEventListener('click', () => {
+        const id = button.getAttribute('data-rivaan-video');
+        const start = Number(button.getAttribute('data-start')) || 0;
+        const end = Number(button.getAttribute('data-end')) || 0;
+        const title = button.getAttribute('data-title') || 'Flutter lesson';
+        phasePlayer.innerHTML = '<iframe title="' + esc(title + ' · Rivaan Ranawat') + '" src="https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(id) + '?start=' + start + '&end=' + end + '&autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+        phasePlayer.hidden = false;
+      }));
       const list = $('.topic-list', body);
 
       topics.forEach(topic => {
@@ -792,7 +828,7 @@
       }
 
       const isDone = s.progress.lessons[l.id] === 'completed';
-      const href = 'https://www.youtube.com/watch?v=' + l.videoId + '&t=' + (l.startSec || 0) + 's';
+      const creator = 'Rivaan Ranawat';
 
       const card = h(
         '<article class="card lesson-card' + (isDone ? ' is-done' : '') + '">' +
@@ -801,6 +837,7 @@
         '<h3>' + esc(l.topic) + '</h3>' +
         '<span class="pill">' + esc(l.durationLabel || '') + '</span>' +
         '</div>' +
+        '<p class="lesson-credit">' + esc(creator) + ' · timestamped course lesson</p>' +
         (l.description ? '<p class="muted">' + esc(l.description) + '</p>' : '') +
         '<details class="disc"><summary>What you will learn</summary>' +
         '<ul>' + (l.objectives || []).map(o => '<li>' + esc(o) + '</li>').join('') + '</ul>' +
@@ -809,15 +846,45 @@
           : '') +
         '</details>' +
         '<div class="lesson-card__actions"></div>' +
+        '<div class="lesson-player" hidden></div>' +
+        '<div class="lesson-notes"><label for="note-' + esc(l.id) + '">Your notes</label>' +
+        '<textarea id="note-' + esc(l.id) + '" data-lesson-note="' + esc(l.id) + '" maxlength="10000" placeholder="Write the key idea, example, or question you want to remember…">' +
+        esc((s.progress.lessonNotes || {})[l.id] || '') + '</textarea><small>Saved on this device · available to Focusly AI for this lesson</small></div>' +
         '</article>'
       );
 
       const actions = $('.lesson-card__actions', card);
-      actions.appendChild(h(
-        '<a class="btn btn--ghost" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
-        '▶ Watch segment <span class="mono">' + esc(l.durationLabel || '') + '</span></a>'
-      ));
+      actions.appendChild(h('<button type="button" class="btn btn--primary" data-watch-lesson>▶ Play here · ' + esc(l.durationLabel || '') + '</button>'));
       actions.appendChild(h('<span class="chip">' + secToClock(l.startSec) + ' → ' + secToClock(l.endSec) + '</span>'));
+      actions.appendChild(h('<button type="button" class="btn btn--ghost" data-lesson-ai>Ask Focusly AI</button>'));
+
+      $('[data-watch-lesson]', actions).addEventListener('click', () => {
+        const player = $('.lesson-player', card);
+        if (!player.hidden) {
+          player.hidden = true;
+          player.innerHTML = '';
+          $('[data-watch-lesson]', actions).textContent = '▶ Play here · ' + (l.durationLabel || '');
+          return;
+        }
+        player.innerHTML = '<iframe title="' + esc(l.topic + ' · ' + creator) + '" src="https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(l.videoId) + '?start=' + Number(l.startSec || 0) + '&end=' + Number(l.endSec || 0) + '&autoplay=1&rel=0" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+        player.hidden = false;
+        $('[data-watch-lesson]', actions).textContent = 'Close video';
+      });
+
+      $('[data-lesson-note]', card).addEventListener('input', e => {
+        const value = e.target.value;
+        store().update(state => { state.progress.lessonNotes[l.id] = value; });
+      });
+
+      $('[data-lesson-ai]', actions).addEventListener('click', () => {
+        const notes = (st().progress.lessonNotes || {})[l.id] || '';
+        if (window.FocuslyAI) {
+          FocuslyAI.setContext({ route: 'course', track: 'flutter', tab: 'lessons', detail: 'Current Rivaan Ranawat lesson: ' + l.topic + '. Lesson description: ' + l.description + '. Timestamp ' + secToClock(l.startSec) + ' to ' + secToClock(l.endSec) + '. Learner notes: ' + (notes || '(none yet)') });
+          FocuslyAI.open();
+        }
+      });
 
       const cb = h('<label class="check check--inline"><input type="checkbox"' + (isDone ? ' checked' : '') +
         '><span aria-hidden="true"></span><span>Completed</span></label>');
@@ -1200,7 +1267,7 @@
       '<header class="view__head"><div>' +
       '<p class="eyebrow">Account</p>' +
       '<h1 id="prof-title" class="view__title">Profile</h1>' +
-      '<p class="view__sub">Stored on this device' + (s.persistence === 'cloud' ? ' and backed up by /api/profile' : ' only — cloud sync is not configured') + '</p>' +
+      '<p class="view__sub">Saved locally' + (s.persistence === 'cloud' ? ' and synced to your Supabase account' : ' · connect Supabase to continue across devices') + '</p>' +
       '</div></header>' +
 
       '<div class="prof-grid">' +
@@ -1240,9 +1307,7 @@
 
       '<article class="card">' +
       '<div class="card__head"><h2>Your data</h2></div>' +
-      '<p class="muted">Progress lives in this browser\'s <code>localStorage</code> under <code>focusly_v3</code>. ' +
-      'Local storage is not a security boundary and is not an account system — anyone with your device can edit it. ' +
-      'The optional <code>/api/profile</code> endpoint only backs up your own record when you submit the same e-mail.</p>' +
+      '<p class="muted">Your progress and lesson notes are saved on this device. Connect a verified Supabase email account to sync your profile, progress and notes across devices. Cloud access is scoped to your signed-in account.</p>' +
       '<div class="prof-card__actions">' +
       '<button class="btn btn--ghost" data-act="export">Export JSON</button>' +
       '<button class="btn btn--ghost" data-act="import">Import JSON</button>' +
@@ -1254,10 +1319,9 @@
 
       '<article class="card">' +
       '<div class="card__head"><h2>Cloud status</h2></div>' +
-      '<p class="mono muted">endpoint: /api/profile</p>' +
+      '<p class="mono muted">provider: Supabase Auth + Postgres</p>' +
       '<p class="mono muted">persistence: ' + esc(s.persistence) + '</p>' +
-      '<p class="muted">If the endpoint is not deployed with KV credentials the app keeps working locally and ' +
-      'reports <code>local</code> here.</p>' +
+      '<p class="muted">Connect with a one-time email link. Your data stays local if cloud settings have not been added to this deployment.</p>' +
       '</article>' +
 
       '</div>';
@@ -1289,10 +1353,18 @@
         }
       } else if (act === 'sync') {
         store().syncProfile().then(r => {
-          FV.toast(r.ok ? 'Backed up to /api/profile' :
-            (r.reason === 'unreachable' ? 'Sync endpoint unavailable — still saving locally' :
-              'Sync not available: ' + (r.reason || 'unknown')), r.ok ? 'ok' : 'warn');
-          refresh();
+          if (r.ok) {
+            FV.toast('Synced to your Supabase account', 'ok');
+            refresh();
+          } else if (r.reason === 'auth-required') {
+            window.FocuslyCloud.connect(s.user.email).then(auth => {
+              FV.toast(auth.ok ? 'Check your email for the secure sign-in link' :
+                (auth.reason === 'supabase-not-configured' ? 'Supabase is not configured for this deployment yet' : 'Could not connect: ' + auth.reason), auth.ok ? 'info' : 'warn');
+            });
+          } else {
+            FV.toast(r.reason === 'supabase-not-configured' ? 'Supabase is not configured for this deployment yet' :
+              'Sync unavailable: ' + (r.reason || 'unknown') + '. Your changes are still saved locally.', 'warn');
+          }
         });
       }
     });
