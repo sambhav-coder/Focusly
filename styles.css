@@ -1913,3 +1913,140 @@ body.intro-active .reg-bg-stage .intro-bg {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ============================================================================
+   OFFICIAL INTRO & REGISTRATION COLOUR PALETTE
+   Midnight Black (#0B0F14) · Electric Blue (#2563EB) · Ice White (#F8FAFC)
+   ========================================================================== */
+:root {
+  --fx-black: #0B0F14;
+  --fx-blue: #2563EB;
+  --fx-white: #F8FAFC;
+}
+
+.intro-overlay .brain-mark--intro .brain-svg {
+  filter: drop-shadow(0 0 20px rgba(37, 99, 235, 0.5)) !important;
+}
+.intro-overlay .brain-mark--intro .brain-hemisphere {
+  fill: rgba(37, 99, 235, 0.16) !important;
+  stroke: var(--fx-blue) !important;
+}
+.intro-overlay .brain-mark--intro .brain-fold {
+  stroke: rgba(248, 250, 252, 0.72) !important;
+}
+.intro-overlay .brain-mark--intro .brain-node {
+  fill: var(--fx-white) !important;
+}
+
+.reg-bg-stage {
+  background: var(--fx-black) !important;
+}
+
+.reg-bg-stage .intro-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 20, 0.72) 0%,
+    rgba(11, 15, 20, 0.16) 28%,
+    rgba(11, 15, 20, 0.08) 60%,
+    rgba(11, 15, 20, 0.28) 100%
+  ) !important;
+}
+
+.modal:has(.reg) {
+  background: rgba(11, 15, 20, 0.54) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.36) !important;
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.75), 0 0 42px -18px rgba(37, 99, 235, 0.3) !important;
+}
+
+.modal-root:has(.reg) .modal::before {
+  color: var(--fx-blue) !important;
+}
+
+.modal:has(.reg) .eyebrow {
+  color: var(--fx-blue) !important;
+}
+
+.modal:has(.reg) .reg__title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--fx-white) !important;
+}
+
+.modal:has(.reg) .reg__head .muted,
+.modal:has(.reg) .field__label,
+.modal:has(.reg) .consent {
+  color: rgba(248, 250, 252, 0.85) !important;
+}
+
+.modal:has(.reg) .reg__steps span.is-on {
+  background: var(--fx-blue) !important;
+  border-color: var(--fx-blue) !important;
+  color: var(--fx-white) !important;
+}
+
+.modal:has(.reg) .ac-beams::before,
+.modal:has(.reg) .ac-beams::after {
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.32), rgba(248, 250, 252, 0.2), transparent) !important;
+}
+
+.modal:has(.reg) .field input[type="text"],
+.modal:has(.reg) .field input[type="email"] {
+  background: rgba(11, 15, 20, 0.82) !important;
+  border-color: rgba(248, 250, 252, 0.2) !important;
+  color: var(--fx-white) !important;
+}
+
+.modal:has(.reg) .field input[type="text"]:focus,
+.modal:has(.reg) .field input[type="email"]:focus {
+  border-color: var(--fx-blue) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28) !important;
+}
+
+.modal:has(.reg) .goal-card {
+  background: rgba(11, 15, 20, 0.62) !important;
+  border-color: rgba(248, 250, 252, 0.16) !important;
+  color: var(--fx-white) !important;
+}
+
+.modal:has(.reg) .goal-card::before {
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.18), transparent 65%) !important;
+}
+
+.modal:has(.reg) .goal-card:hover {
+  border-color: rgba(37, 99, 235, 0.55) !important;
+  box-shadow: 0 12px 28px -14px rgba(37, 99, 235, 0.45) !important;
+}
+
+.modal:has(.reg) .goal-card.is-on {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: var(--fx-blue) !important;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.45) !important;
+}
+
+.modal:has(.reg) .goal-card.is-on .goal-card__tick {
+  background: var(--fx-blue) !important;
+  border-color: var(--fx-blue) !important;
+  color: var(--fx-white) !important;
+}
+
+.modal:has(.reg) .photo-drop {
+  background: rgba(11, 15, 20, 0.65) !important;
+  border-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+.modal:has(.reg) .photo-ring-wrap {
+  background: conic-gradient(from 0deg, var(--fx-blue), rgba(248, 250, 252, 0.7), var(--fx-blue)) !important;
+}
+
+.modal:has(.reg) .btn--primary {
+  background: var(--fx-blue) !important;
+  color: var(--fx-white) !important;
+  box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.75) !important;
+}
+
+.modal:has(.reg) .ac-moving-border::after {
+  background: conic-gradient(from var(--ac-angle, 0deg), transparent 65%, rgba(37, 99, 235, 0.9) 84%, rgba(248, 250, 252, 0.85) 95%, transparent 100%) !important;
+}

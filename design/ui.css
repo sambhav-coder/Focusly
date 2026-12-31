@@ -276,18 +276,17 @@ body.intro-active{overflow:hidden}
 .brain-mark--intro .brain-hemisphere{fill:rgba(139,92,246,.22); stroke:var(--violet)}
 .brain-mark--intro .brain-node{fill:var(--gold)}
 
-/* wordmark — consistent Yellowtail script from character 1 (typed via JS, zero font swap) */
+/* wordmark — consistent Yellowtail script from character 1 (Midnight Black + Electric Blue + Ice White) */
 .intro-wordmark{margin:2px 0 0; line-height:1.15; min-height:1.15em}
 .intro-wordmark .wordmark-text{
   display:inline-block; font-family:var(--font-script); font-weight:400;
   font-size:clamp(2.8rem,7.5vw,5rem); letter-spacing:0.01em;
-  background:linear-gradient(120deg,#FFFFFF 15%, #cdbcff 58%, var(--gold) 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
+  color:#F8FAFC; text-shadow:0 4px 28px rgba(37,99,235,0.38);
   opacity:1; transform:none}
 .intro-tagline{font-family:var(--font-display); font-weight:600;
-  font-size:clamp(0.95rem,2vw,1.25rem); color:var(--text-primary);
+  font-size:clamp(0.95rem,2vw,1.25rem); color:rgba(248,250,252,0.86);
   letter-spacing:.02em; opacity:1}
-.typing-cursor{display:inline-block; width:3px; height:0.8em; margin-left:4px; background:var(--gold); vertical-align:-0.05em; animation:blink 1s steps(2) infinite}
+.typing-cursor{display:inline-block; width:3px; height:0.8em; margin-left:4px; background:#2563EB; vertical-align:-0.05em; animation:blink 1s steps(2) infinite}
 
 /* reveal sequence — keep wordmark typography 100% static */
 .intro-overlay.is-live .intro-wordmark .wordmark-text{animation:none}
