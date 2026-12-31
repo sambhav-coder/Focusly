@@ -93,9 +93,8 @@
         return { title: s.title, total: sTotal, completed: sDone, pct: sTotal ? Math.round((sDone / sTotal) * 100) : 0 };
       });
       const quiz = (state.quizzes && state.quizzes[m.slug]) || { passed: false, bestScore: null, attempts: [], weakConcepts: [] };
-      const isModUnlocked = unlocked;
+      const isModUnlocked = true; // All 8 modules accessible for development/review; progress & completion remain accurate
       const isModCompleted = mDone === mTotal && !!quiz.passed;
-      unlocked = isModCompleted;
       if (isModCompleted) completedModules++;
       return {
         order: m.order, slug: m.slug, name: m.name, focus: m.focus, accent: m.accent,
@@ -181,10 +180,10 @@
           : (m.quiz.attempts && m.quiz.attempts.length ? 'Retry (' + m.quiz.bestScore + '%)' : 'Assessment Ready');
         return '' +
           '<div class="dsa-node-wrap">' +
-          '  <button type="button" class="dsa-module-card' + (m.unlocked ? '' : ' is-locked') + '" data-fl-mod="' + esc(m.slug) + '" style="--mod-accent:' + esc(m.accent) + '">' +
+          '  <button type="button" class="dsa-module-card" data-fl-mod="' + esc(m.slug) + '" style="--mod-accent:' + esc(m.accent) + '">' +
           '    <div class="dsa-module-top">' +
           '      <span class="dsa-module-num">MODULE ' + String(m.order).padStart(2, '0') + '</span>' +
-          '      <span class="dsa-module-subs">' + (m.unlocked ? (m.completedModule ? 'Completed ✓' : 'Unlocked') : 'Locked 🔒') + '</span>' +
+          '      <span class="dsa-module-subs">' + (m.completedModule ? 'Completed ✓' : 'Available') + '</span>' +
           '    </div>' +
           '    <h2 class="dsa-module-title">' + esc(m.name) + '</h2>' +
           '    <p class="fl-mod-focus">' + esc(m.focus) + '</p>' +
@@ -197,31 +196,18 @@
           '</div>';
       }).join('');
 
-      const projCards = catalog.projects.map(function (p) {
-        const pState = (data.state.projects && data.state.projects[p.id]) || {};
-        return '' +
-          '<button type="button" class="fl-proj-card' + (pState.completed ? ' is-done' : '') + '" data-fl-proj="' + esc(p.id) + '">' +
-          '  <div class="fl-proj-top"><span>Project #' + p.num + ' · ' + esc(p.difficulty) + '</span><span>' + (pState.completed ? 'Completed ✓' : p.durationHrs + ' hrs') + '</span></div>' +
-          '  <h3>' + esc(p.name) + '</h3>' +
-          '  <p>' + esc(p.stateMgmt) + ' · ' + esc(p.backend) + '</p>' +
-          '</button>';
-      }).join('');
-
       container.innerHTML =
         '<section class="dsa-shell fl-dash" aria-label="Flutter Development Track">' +
         '  <header class="dsa-header">' +
         '    <button type="button" class="dsa-back-btn" id="fl-back-mountain">← Back to Mountain</button>' +
-        '    <span class="dsa-eyebrow">RIVAAN RANAWAT FLUTTER MASTERY · 8 MODULES · 33 VIDEOS · 17 PROJECTS</span>' +
-        '    <h1 class="dsa-title">Flutter Development Track</h1>' +
-        '    <p class="dsa-subtitle">Theory from official Dart &amp; Flutter docs, segmented YouTube lectures, real-world projects, and gated module assessments.</p>' +
+        '    <span class="dsa-eyebrow">RIVAAN RANAWAT FLUTTER MASTERY · 8 MODULES · 33 VIDEOS</span>' +
+        '    <h1 class="dsa-title">Flutter Development</h1>' +
+        '    <p class="dsa-subtitle">Choose a module to study official documentation, watch segmented lectures, or open the dedicated Projects showcase.</p>' +
         '  </header>' +
-        '  <div class="fl-summary-grid">' +
-        '    <div class="prof-kpi"><b>' + stats.overallPct + '%</b><span>Overall Flutter (' + stats.completedTopics + '/' + stats.totalTopics + ' topics)</span></div>' +
-        '    <div class="prof-kpi"><b>' + stats.completedModules + ' / ' + stats.totalModules + '</b><span>Modules Passed</span></div>' +
-        '    <div class="prof-kpi"><b>' + stats.projectsDone + ' / ' + stats.totalProjects + '</b><span>Portfolio Projects</span></div>' +
-        '    <div class="prof-kpi"><b>' + (stats.currentMod ? 'Module ' + stats.currentMod.order : 'Done') + '</b><span>' + (stats.nextTopic ? esc(stats.nextTopic.title) : 'All topics complete') + '</span></div>' +
+        '  <div class="fl-top-actions">' +
+        '    <button type="button" class="btn btn--primary fl-projects-cta" id="fl-open-projects">Projects (17 Real-World Apps) →</button>' +
+        (stats.nextTopic ? '<button type="button" class="btn btn--mini" id="fl-continue-btn">Continue: ' + esc(stats.nextTopic.title) + ' →</button>' : '') +
         '  </div>' +
-        (stats.nextTopic ? '<div class="fl-continue-bar"><button type="button" class="btn btn--primary" id="fl-continue-btn">Continue Learning: ' + esc(stats.nextTopic.title) + ' →</button></div>' : '') +
         '  <section class="fl-pace-card">' +
         '    <div class="fl-pace-head"><div><span class="dsa-eyebrow">STUDY PACE CALCULATOR (ESTIMATE ONLY)</span><h2>Plan Your Daily Commitment</h2></div>' +
         '      <div class="prof-filter-pills" id="fl-pace-btns">' +
@@ -231,11 +217,10 @@
         '  </section>' +
         '  <h2 class="fl-section-heading">8-Module Learning Roadmap</h2>' +
         '  <div class="dsa-roadmap-grid">' + modCards + '</div>' +
-        '  <h2 class="fl-section-heading">17 Real-World Portfolio Projects</h2>' +
-        '  <div class="fl-proj-grid">' + projCards + '</div>' +
         '</section>';
 
       container.querySelector('#fl-back-mountain').addEventListener('click', function () { navTo('/dashboard'); });
+      container.querySelector('#fl-open-projects').addEventListener('click', function () { navTo('/flutter/projects'); });
       const contBtn = container.querySelector('#fl-continue-btn');
       if (contBtn && stats.nextTopic) {
         contBtn.addEventListener('click', function () { navTo('/flutter/theory/' + stats.nextTopic.id); });
@@ -249,9 +234,57 @@
       });
       container.addEventListener('click', function (e) {
         const mBtn = e.target.closest('[data-fl-mod]');
-        if (mBtn) { navTo('/flutter/module/' + mBtn.getAttribute('data-fl-mod')); return; }
-        const pBtn = e.target.closest('[data-fl-proj]');
-        if (pBtn) navTo('/flutter/project/' + pBtn.getAttribute('data-fl-proj'));
+        if (mBtn) navTo('/flutter/module/' + mBtn.getAttribute('data-fl-mod'));
+      });
+    } catch (err) {
+      container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
+    }
+  };
+
+  /* ==============================================================
+     1B. DEDICATED FLUTTER PROJECTS PAGE (/flutter/projects)
+     ============================================================== */
+  FL.renderProjects = async function (container) {
+    cleanupPlayer();
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading 17 Flutter Portfolio Projects…</p></section>';
+    try {
+      const [catalog, data] = await Promise.all([loadCatalog(), ensureLoaded()]);
+      const accByMod = {};
+      const nameByMod = {};
+      catalog.modules.forEach(function (m) { accByMod[m.order] = m.accent; nameByMod[m.order] = m.name; });
+
+      const cardsHtml = catalog.projects.map(function (p) {
+        const pSt = (data.state.projects && data.state.projects[p.id]) || {};
+        const msDone = pSt.milestones ? Object.values(pSt.milestones).filter(Boolean).length : 0;
+        const accent = accByMod[p.moduleOrder] || '#2563EB';
+        const modName = nameByMod[p.moduleOrder] || ('Module ' + p.moduleOrder);
+        return '' +
+          '<button type="button" class="fl-proj-card' + (pSt.completed ? ' is-done' : '') + '" data-fl-proj="' + esc(p.id) + '" style="border-top:3px solid ' + esc(accent) + '">' +
+          '  <div class="fl-proj-top"><span>Project #' + p.num + ' · ' + esc(p.difficulty) + '</span><span>' + (pSt.completed ? 'Completed ✓' : (msDone + '/' + p.milestones.length + ' milestones')) + '</span></div>' +
+          '  <h3>' + esc(p.name) + '</h3>' +
+          '  <p class="fl-proj-desc">' + esc(p.short_description || '') + '</p>' +
+          '  <div class="dsa-module-meta">' +
+          '    <span class="dsa-chip">' + esc(modName) + '</span>' +
+          '    <span class="dsa-chip dsa-chip--question">' + esc(p.stateMgmt) + '</span>' +
+          '  </div>' +
+          '</button>';
+      }).join('');
+
+      container.innerHTML =
+        '<section class="dsa-shell">' +
+        '  <header class="dsa-header">' +
+        '    <button type="button" class="dsa-back-btn" id="fl-proj-back">← Flutter Modules</button>' +
+        '    <span class="dsa-eyebrow">PROJECTS MATRIX · 17 REAL-WORLD PORTFOLIO APPS</span>' +
+        '    <h1 class="dsa-title">Flutter Projects</h1>' +
+        '    <p class="dsa-subtitle">Build production-grade apps step by step with milestones, architecture notes, and personal GitHub tracking.</p>' +
+        '  </header>' +
+        '  <div class="fl-proj-grid">' + cardsHtml + '</div>' +
+        '</section>';
+
+      container.querySelector('#fl-proj-back').addEventListener('click', function () { navTo('/flutter'); });
+      container.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-fl-proj]');
+        if (b) navTo('/flutter/project/' + b.getAttribute('data-fl-proj'));
       });
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
@@ -269,13 +302,6 @@
       const stats = computeAnalytics(catalog, data.records, data.state);
       const modStat = stats.modules.find(function (m) { return m.slug === slug; }) || stats.modules[0];
       const mod = catalog.modules.find(function (m) { return m.slug === modStat.slug; });
-      if (!modStat.unlocked) {
-        container.innerHTML =
-          '<section class="dsa-shell"><button type="button" class="dsa-back-btn" id="fl-back-dash">← Back to Flutter Track</button>' +
-          '<div class="dsa-info-card"><h1>Module Locked 🔒</h1><p>Complete all topics and pass the Module ' + (mod.order - 1) + ' Assessment (70%+) to unlock <b>' + esc(mod.name) + '</b>.</p></div></section>';
-        container.querySelector('#fl-back-dash').addEventListener('click', function () { navTo('/flutter'); });
-        return;
-      }
 
       const modProjects = catalog.projects.filter(function (p) { return p.moduleOrder === mod.order; });
 
@@ -366,30 +392,67 @@
       const th = topic.theory;
       const done = !!(data.records[topic.id] && data.records[topic.id].status === 'completed');
 
+      const docPanelBody = th.embeddable
+        ? '<div class="fl-doc-iframe-wrap"><iframe src="' + esc(th.doc_url) + '" title="Official Flutter Documentation" loading="lazy"></iframe></div>'
+        : '<div class="fl-doc-blocked">' +
+          '  <span class="dsa-eyebrow">EMBEDDING RESTRICTED BY SOURCE SITE</span>' +
+          '  <p>The official site (<code>' + esc(new URL(th.doc_url).hostname) + '</code>) sends <code>X-Frame-Options: DENY</code>, so Focusly respects its security header instead of bypassing it. Read the full Focusly Educational Guide below or open the official page in a new tab.</p>' +
+          '  <a class="btn btn--primary" href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer">Open Official Documentation ↗</a>' +
+          '</div>';
+
+      const adv = (th.advantages_limitations && th.advantages_limitations.advantages) || [];
+      const lim = (th.advantages_limitations && th.advantages_limitations.limitations) || [];
+
       container.innerHTML =
         '<section class="dsa-shell fl-theory-page">' +
         '  <div class="dsa-room-breadcrumb">' +
         '    <button type="button" class="dsa-back-btn" id="fl-th-back">← ' + esc(mod.name) + '</button>' +
         '    <button type="button" class="btn btn--mini btn--primary" id="fl-th-room">Open Learning Room (Video &amp; Notes) →</button>' +
+        '    <button type="button" class="btn btn--mini" id="fl-th-complete">' + (done ? 'Completed ✓ (Undo)' : 'Mark Topic Completed ✓') + '</button>' +
         '  </div>' +
-        '  <article class="dsa-info-card fl-theory-card">' +
-        '    <span class="dsa-eyebrow">' + esc(mod.name) + ' · ' + esc(sec.title) + ' · EXCEL STEP #' + topic.excelStep + '</span>' +
-        '    <h1 class="dsa-title">' + esc(topic.title) + '</h1>' +
-        '    <h3>Learning Objectives</h3><ul>' + th.objectives.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>Concept Explanation</h3><p>' + esc(th.explanation) + '</p>' +
-        '    <h3>Important Terminology</h3><ul>' + th.terminology.map(function (x) { return '<li><b>' + esc(x.term) + ':</b> ' + esc(x.def) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>How It Works Internally</h3><p>' + esc(th.internals) + '</p>' +
-        '    <h3>Code Example</h3><pre class="fl-code-block"><code>' + esc(th.code_example) + '</code></pre>' +
-        '    <h3>Code Explanation</h3><p>' + esc(th.code_explanation) + '</p>' +
-        '    <h3>Practical Use Cases</h3><ul>' + th.use_cases.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>Common Mistakes</h3><ul>' + th.common_mistakes.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>Key Takeaways</h3><ul>' + th.takeaways.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' +
-        '    <div class="dsa-room-links" style="margin-top:18px">' +
-        '      <a class="btn btn--primary" href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer">Official Documentation ↗</a>' +
-        '      <button type="button" class="btn btn--mini" id="fl-th-complete">' + (done ? 'Completed ✓ (Undo)' : 'Mark Topic Completed ✓') + '</button>' +
+        '  <section class="fl-doc-reader" id="fl-doc-reader">' +
+        '    <div class="fl-doc-toolbar">' +
+        '      <div><span class="dsa-eyebrow">' + (th.embeddable ? 'EMBEDDED OFFICIAL DOCUMENTATION (docs.flutter.dev)' : 'OFFICIAL DOCUMENTATION REFERENCE') + '</span><strong>' + esc(topic.title) + '</strong></div>' +
+        '      <div class="fl-doc-controls">' +
+        '        <button type="button" class="btn btn--mini" id="fl-doc-min">Minimize</button>' +
+        '        <button type="button" class="btn btn--mini" id="fl-doc-exp">Expand</button>' +
+        '        <a class="btn btn--mini btn--primary" href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer">Open Official Docs ↗</a>' +
+        '      </div>' +
         '    </div>' +
+        '    <div class="fl-doc-body" id="fl-doc-body">' + docPanelBody + '</div>' +
+        '  </section>' +
+        '  <article class="dsa-info-card fl-theory-card" style="margin-top:18px">' +
+        '    <span class="dsa-eyebrow">FOCUSLY EDUCATIONAL GUIDE (AUTHORED FROM OFFICIAL DOCS) · EXCEL STEP #' + topic.excelStep + '</span>' +
+        '    <h1 class="dsa-title">' + esc(topic.title) + '</h1>' +
+        '    <h3>1. Introduction</h3><p>' + esc(th.introduction) + '</p>' +
+        '    <h3>2. Definition</h3><p>' + esc(th.definition) + '</p>' +
+        '    <h3>3. Detailed Explanation</h3><p>' + esc(th.detailed_explanation) + '</p>' +
+        '    <h3>4. Important Concepts &amp; Terminology</h3><ul>' + (th.important_concepts || []).map(function (x) { return '<li><b>' + esc(x.term) + ':</b> ' + esc(x.def) + '</li>'; }).join('') + '</ul>' +
+        '    <h3>5. Syntax</h3><pre class="fl-code-block"><code>' + esc(th.syntax) + '</code></pre>' +
+        '    <h3>6. Code Example</h3><pre class="fl-code-block"><code>' + esc(th.code_example) + '</code></pre>' +
+        '    <h3>7. Line-by-Line Explanation</h3><p>' + esc(th.line_by_line) + '</p>' +
+        '    <h3>8. Practical Examples &amp; Real-World Applications</h3><ul>' + (th.practical_examples || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
+        '    <h3>9. How It Works Internally</h3><p>' + esc(th.internals) + '</p>' +
+        '    <h3>10. Advantages &amp; Limitations</h3><ul>' + adv.map(function (a) { return '<li><b>Advantage:</b> ' + esc(a) + '</li>'; }).join('') + lim.map(function (l) { return '<li><b>Limitation:</b> ' + esc(l) + '</li>'; }).join('') + '</ul>' +
+        '    <h3>11. Common Mistakes</h3><ul>' + (th.common_mistakes || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+        '    <h3>12. Best Practices</h3><ul>' + (th.best_practices || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+        '    <h3>13. Summary</h3><p>' + esc(th.summary) + '</p>' +
+        '    <h3>14. Official Documentation Reference</h3><p><a href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer" style="color:#60a5fa">' + esc(th.doc_url) + ' ↗</a></p>' +
         '  </article>' +
         '</section>';
+
+      const reader = container.querySelector('#fl-doc-reader');
+      const minBtn = container.querySelector('#fl-doc-min');
+      const expBtn = container.querySelector('#fl-doc-exp');
+      let mode = 'normal';
+      function syncMode() {
+        reader.classList.toggle('is-minimized', mode === 'minimized');
+        reader.classList.toggle('is-expanded', mode === 'expanded');
+        minBtn.textContent = mode === 'minimized' ? 'Restore' : 'Minimize';
+        expBtn.textContent = mode === 'expanded' ? 'Normal' : 'Expand';
+      }
+      minBtn.addEventListener('click', function () { mode = (mode === 'minimized') ? 'normal' : 'minimized'; syncMode(); });
+      expBtn.addEventListener('click', function () { mode = (mode === 'expanded') ? 'normal' : 'expanded'; syncMode(); });
 
       container.querySelector('#fl-th-back').addEventListener('click', function () { navTo('/flutter/module/' + mod.slug); });
       container.querySelector('#fl-th-room').addEventListener('click', function () { navTo('/flutter/room/' + topic.id); });

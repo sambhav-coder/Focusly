@@ -656,6 +656,12 @@
       FocuslyProfile.render(main, s.user);
       return;
     }
+    if (currentPath === '/flutter/projects' && window.FocuslyFlutter) {
+      destroyMountain();
+      document.title = 'Focusly — Flutter Projects';
+      FocuslyFlutter.renderProjects(main);
+      return;
+    }
     if (currentPath.indexOf('/flutter/assessment/') === 0 && window.FocuslyFlutter) {
       destroyMountain();
       document.title = 'Focusly — Flutter Assessment';

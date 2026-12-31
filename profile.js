@@ -223,32 +223,62 @@
           '</section>'
         : '';
 
-      container.innerHTML =
-        '<section class="dsa-shell prof-page" aria-label="User Profile and Analytics">' +
-        '  <div class="prof-top-nav">' +
-        '    <button type="button" class="dsa-back-btn" id="prof-back-mountain">← Back to Mountain World</button>' +
-        '    <div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        (hasDsa ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-dsa">Open DSA Roadmap →</button>' : '') +
-        (hasFlutter ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-fl">Open Flutter Track →</button>' : '') +
-        '    </div>' +
-        '  </div>' +
-        '  <div class="prof-grid">' +
-        userInfoHtml +
-        (hasDsa ? overviewHtml + donutHtml + modulesHtml + topicsHtml : '') +
-        flutterAnalyticsHtml +
-        activityHtml +
-        '  </div>' +
-        '</section>';
+      let activeTrack = hasDsa ? 'dsa' : 'flutter';
 
-      container.querySelector('#prof-back-mountain').addEventListener('click', function () {
-        navTo('/dashboard');
-      });
-      const openDsaBtn = container.querySelector('#prof-open-dsa');
-      if (openDsaBtn) openDsaBtn.addEventListener('click', function () { navTo('/dsa'); });
-      const openFlBtn = container.querySelector('#prof-open-fl');
-      if (openFlBtn) openFlBtn.addEventListener('click', function () { navTo('/flutter'); });
+      function paintProfileView() {
+        const trackCardsHtml =
+          '<section class="prof-track-switcher" aria-label="Select Track Analytics">' +
+          (hasDsa
+            ? '<button type="button" class="prof-track-btn' + (activeTrack === 'dsa' ? ' is-active' : '') + '" data-prof-track="dsa">' +
+              '<span class="dsa-eyebrow">TRACK 01</span><b>DSA</b><span>' + stats.completedItems + ' / ' + stats.totalEligible + ' items (' + stats.overallPct + '%)</span>' +
+              '</button>'
+            : '') +
+          (hasFlutter && flBundle
+            ? '<button type="button" class="prof-track-btn' + (activeTrack === 'flutter' ? ' is-active' : '') + '" data-prof-track="flutter">' +
+              '<span class="dsa-eyebrow">TRACK 02</span><b>Flutter Development</b><span>' + flBundle.completedTopics + ' / ' + flBundle.totalTopics + ' topics (' + flBundle.overallPct + '%)</span>' +
+              '</button>'
+            : '') +
+          '</section>';
+
+        const trackBodyHtml = activeTrack === 'flutter'
+          ? flutterAnalyticsHtml
+          : (hasDsa ? (overviewHtml + donutHtml + modulesHtml + topicsHtml) : '');
+
+        container.innerHTML =
+          '<section class="dsa-shell prof-page" aria-label="User Profile and Analytics">' +
+          '  <div class="prof-top-nav">' +
+          '    <button type="button" class="dsa-back-btn" id="prof-back-mountain">← Back to Mountain World</button>' +
+          '    <div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          (hasDsa ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-dsa">Open DSA Roadmap →</button>' : '') +
+          (hasFlutter ? '<button type="button" class="btn btn--mini btn--primary" id="prof-open-fl">Open Flutter Track →</button>' : '') +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="prof-grid">' +
+          userInfoHtml +
+          '<div style="grid-column:span 7">' + trackCardsHtml + '</div>' +
+          trackBodyHtml +
+          activityHtml +
+          '  </div>' +
+          '</section>';
+
+        container.querySelector('#prof-back-mountain').addEventListener('click', function () {
+          navTo('/dashboard');
+        });
+        const openDsaBtn = container.querySelector('#prof-open-dsa');
+        if (openDsaBtn) openDsaBtn.addEventListener('click', function () { navTo('/dsa'); });
+        const openFlBtn = container.querySelector('#prof-open-fl');
+        if (openFlBtn) openFlBtn.addEventListener('click', function () { navTo('/flutter'); });
+      }
+
+      paintProfileView();
 
       container.addEventListener('click', function (e) {
+        const trackBtn = e.target.closest('[data-prof-track]');
+        if (trackBtn) {
+          activeTrack = trackBtn.getAttribute('data-prof-track');
+          paintProfileView();
+          return;
+        }
         const navBtn = e.target.closest('[data-nav-path]');
         if (navBtn) {
           navTo(navBtn.getAttribute('data-nav-path'));

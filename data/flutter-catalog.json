@@ -35,11 +35,13 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Dart 3 Fundamentals & Null Safety), you will master one of the foundational building blocks of Dart & Flutter Foundation (Dart 3 Language & OOP) in modern Dart & Flutter development.",
+                "definition": "Dart is a sound null-safe, strongly typed language compiled ahead-of-time (AOT) for mobile/desktop and just-in-time (JIT) for fast Flutter hot reload.",
+                "detailed_explanation": "Dart is a sound null-safe, strongly typed language compiled ahead-of-time (AOT) for mobile/desktop and just-in-time (JIT) for fast Flutter hot reload. Sound null safety guarantees that non-nullable variables can never hold null at runtime.",
                 "objectives": [
                   "Understand Dart 3 Fundamentals & Null Safety and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Dart is a sound null-safe, strongly typed language compiled ahead-of-time (AOT) for mobile/desktop and just-in-time (JIT) for fast Flutter hot reload. Sound null safety guarantees that non-nullable variables can never hold null at runtime.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Sound Null Safety",
                     "def": "Compile-time and runtime guarantee preventing null dereference errors unless explicitly opted in with ?."
@@ -49,19 +51,34 @@
                     "def": "final is runtime-immutable once assigned; const is compile-time constant and canonicalized in memory."
                   }
                 ],
-                "internals": "Dart compiles to native ARM/x64 machine code via AOT for release builds, eliminating JS-bridge overhead.",
+                "syntax": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable",
                 "code_example": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable\n  print(\"$appName — ${nickname ?? \"Aimer\"}\");\n}",
-                "code_explanation": "Uses const for compile-time string, nullable String?, and the null-coalescing operator ?? as a safe fallback.",
-                "use_cases": [
+                "line_by_line": "Uses const for compile-time string, nullable String?, and the null-coalescing operator ?? as a safe fallback.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Dart compiles to native ARM/x64 machine code via AOT for release builds, eliminating JS-bridge overhead.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Dart 3 Fundamentals & Null Safety before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://dart.dev/language"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Dart 3 Fundamentals & Null Safety before moving to advanced modules.",
+                "doc_url": "https://dart.dev/language",
+                "embeddable": false
               }
             },
             {
@@ -78,11 +95,13 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Object-Oriented Programming & Mixins), you will master one of the foundational building blocks of Dart & Flutter Foundation (Dart 3 Language & OOP) in modern Dart & Flutter development.",
+                "definition": "Dart supports single-inheritance classes, abstract classes, interfaces (via implements), and Mixins (with) to share reusable behavior across unrelated class hierarchies without deep inheritance trees.",
+                "detailed_explanation": "Dart supports single-inheritance classes, abstract classes, interfaces (via implements), and Mixins (with) to share reusable behavior across unrelated class hierarchies without deep inheritance trees.",
                 "objectives": [
                   "Understand Object-Oriented Programming & Mixins and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Dart supports single-inheritance classes, abstract classes, interfaces (via implements), and Mixins (with) to share reusable behavior across unrelated class hierarchies without deep inheritance trees.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Mixin",
                     "def": "A way of reusing a class body in multiple class hierarchies using the with keyword."
@@ -92,19 +111,34 @@
                     "def": "extends inherits implementation; implements enforces the contract of an interface."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "mixin Logger {\n  void log(String msg) => print(\"[LOG] $msg\");\n}",
                 "code_example": "mixin Logger {\n  void log(String msg) => print(\"[LOG] $msg\");\n}\nclass AuthService with Logger {\n  void login() => log(\"User signed in\");\n}",
-                "code_explanation": "Logger provides reusable logging behavior mixed into AuthService via with.",
-                "use_cases": [
+                "line_by_line": "Logger provides reusable logging behavior mixed into AuthService via with.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Object-Oriented Programming & Mixins before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://dart.dev/language/mixins"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Object-Oriented Programming & Mixins before moving to advanced modules.",
+                "doc_url": "https://dart.dev/language/mixins",
+                "embeddable": false
               }
             },
             {
@@ -121,29 +155,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Collections: List, Set, Map & Enums), you will master one of the foundational building blocks of Dart & Flutter Foundation (Dart 3 Language & OOP) in modern Dart & Flutter development.",
+                "definition": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (.",
+                "detailed_explanation": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (...) operators that are used heavily inside Flutter widget trees.",
                 "objectives": [
                   "Understand Collections: List, Set, Map & Enums and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (...) operators that are used heavily inside Flutter widget trees.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Collections: List, Set, Map & Enums",
                     "def": "Dart provides strongly typed List, Set, and Map collections with collection-if, collection-for, and spread (."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final items = <String>[\"Dart\", \"Flutter\"];\nfinal tags = {\"mobile\", ...items}; // Set with spread\nfinal scores = {\"module1\": 100};",
                 "code_example": "final items = <String>[\"Dart\", \"Flutter\"];\nfinal tags = {\"mobile\", ...items}; // Set with spread\nfinal scores = {\"module1\": 100};",
-                "code_explanation": "Demonstrates generic List, Set spread operator ..., and key-value Map.",
-                "use_cases": [
+                "line_by_line": "Demonstrates generic List, Set spread operator ..., and key-value Map.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Collections: List, Set, Map & Enums before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://dart.dev/language/collections"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Collections: List, Set, Map & Enums before moving to advanced modules.",
+                "doc_url": "https://dart.dev/language/collections",
+                "embeddable": false
               }
             }
           ]
@@ -165,29 +216,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Futures, Async / Await & Error Handling), you will master one of the foundational building blocks of Dart & Flutter Foundation (Asynchronous Dart) in modern Dart & Flutter development.",
+                "definition": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query.",
+                "detailed_explanation": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query.",
                 "objectives": [
                   "Understand Futures, Async / Await & Error Handling and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Futures, Async / Await & Error Handling",
                     "def": "A Future<T> represents a potential value or error that will be available at a later time from an asynchronous operation such as an HTTP request or database query."
                   }
                 ],
-                "internals": "Dart runs on a single-threaded event loop with a microtask queue and an event queue.",
+                "syntax": "Future<String> fetchGoal() async {\n  await Future.delayed(Duration(milliseconds: 300));\n  return \"Flutter Mastery\";",
                 "code_example": "Future<String> fetchGoal() async {\n  await Future.delayed(Duration(milliseconds: 300));\n  return \"Flutter Mastery\";\n}",
-                "code_explanation": "async marks the function as returning a Future; await suspends execution cleanly without blocking the UI thread.",
-                "use_cases": [
+                "line_by_line": "async marks the function as returning a Future; await suspends execution cleanly without blocking the UI thread.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Dart runs on a single-threaded event loop with a microtask queue and an event queue.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Futures, Async / Await & Error Handling before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://dart.dev/libraries/async/async-await"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Futures, Async / Await & Error Handling before moving to advanced modules.",
+                "doc_url": "https://dart.dev/libraries/async/async-await",
+                "embeddable": false
               }
             },
             {
@@ -204,29 +272,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Streams & Reactive Data Flows), you will master one of the foundational building blocks of Dart & Flutter Foundation (Asynchronous Dart) in modern Dart & Flutter development.",
+                "definition": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
+                "detailed_explanation": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
                 "objectives": [
                   "Understand Streams & Reactive Data Flows and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Streams & Reactive Data Flows",
                     "def": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "Stream<int> countStream() async* {\n  for (int i = 1; i <= 3; i++) {\n    await Future.delayed(Duration(seconds: 1));",
                 "code_example": "Stream<int> countStream() async* {\n  for (int i = 1; i <= 3; i++) {\n    await Future.delayed(Duration(seconds: 1));\n    yield i;\n  }\n}",
-                "code_explanation": "async* creates a Stream generator that emits values over time using yield.",
-                "use_cases": [
+                "line_by_line": "async* creates a Stream generator that emits values over time using yield.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Streams & Reactive Data Flows before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://dart.dev/libraries/async/using-streams"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Streams & Reactive Data Flows before moving to advanced modules.",
+                "doc_url": "https://dart.dev/libraries/async/using-streams",
+                "embeddable": false
               }
             }
           ]
@@ -248,29 +333,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Flutter Installation, SDK & Project Anatomy), you will master one of the foundational building blocks of Dart & Flutter Foundation (Flutter Setup & Widget Fundamentals) in modern Dart & Flutter development.",
+                "definition": "A Flutter project organizes Dart code under lib/, dependencies in pubspec.",
+                "detailed_explanation": "A Flutter project organizes Dart code under lib/, dependencies in pubspec.yaml, and platform runners under android/, ios/, web/, and desktop folders.",
                 "objectives": [
                   "Understand Flutter Installation, SDK & Project Anatomy and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "A Flutter project organizes Dart code under lib/, dependencies in pubspec.yaml, and platform runners under android/, ios/, web/, and desktop folders.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Flutter Installation, SDK & Project Anatomy",
                     "def": "A Flutter project organizes Dart code under lib/, dependencies in pubspec."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "void main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Text(\"Focusly\")))));",
                 "code_example": "void main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Text(\"Focusly\")))));",
-                "code_explanation": "runApp inflates the root widget and attaches it to the screen.",
-                "use_cases": [
+                "line_by_line": "runApp inflates the root widget and attaches it to the screen.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Flutter Installation, SDK & Project Anatomy before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/get-started/install"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Flutter Installation, SDK & Project Anatomy before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/get-started/install",
+                "embeddable": true
               }
             },
             {
@@ -287,29 +389,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Widget Tree, Material, Cupertino & Starter Apps), you will master one of the foundational building blocks of Dart & Flutter Foundation (Flutter Setup & Widget Fundamentals) in modern Dart & Flutter development.",
+                "definition": "Everything in Flutter UI is a Widget.",
+                "detailed_explanation": "Everything in Flutter UI is a Widget. StatelessWidget is immutable configuration; StatefulWidget holds mutable State that triggers rebuilds via setState(). Includes Currency Converter, Weather App, and Shop App.",
                 "objectives": [
                   "Understand Widget Tree, Material, Cupertino & Starter Apps and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Everything in Flutter UI is a Widget. StatelessWidget is immutable configuration; StatefulWidget holds mutable State that triggers rebuilds via setState(). Includes Currency Converter, Weather App, and Shop App.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Widget Tree, Material, Cupertino & Starter Apps",
                     "def": "Everything in Flutter UI is a Widget."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "class CounterBox extends StatefulWidget {\n  const CounterBox({super.key});\n  @override",
                 "code_example": "class CounterBox extends StatefulWidget {\n  const CounterBox({super.key});\n  @override\n  State<CounterBox> createState() => _CounterBoxState();\n}\nclass _CounterBoxState extends State<CounterBox> {\n  int count = 0;\n  @override\n  Widget build(BuildContext context) => ElevatedButton(\n    onPressed: () => setState(() => count++),\n    child: Text(\"Count: $count\"),\n  );\n}",
-                "code_explanation": "Calling setState marks the Element dirty so Flutter rebuilds only the affected subtree.",
-                "use_cases": [
+                "line_by_line": "Calling setState marks the Element dirty so Flutter rebuilds only the affected subtree.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Widget Tree, Material, Cupertino & Starter Apps before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/widgets-intro"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Widget Tree, Material, Cupertino & Starter Apps before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/widgets-intro",
+                "embeddable": true
               }
             }
           ]
@@ -340,29 +459,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Responsive Login UI & Custom TextFields), you will master one of the foundational building blocks of Responsive UI & Animations (Adaptive & Responsive Layouts) in modern Dart & Flutter development.",
+                "definition": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports.",
+                "detailed_explanation": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports.",
                 "objectives": [
                   "Understand Responsive Login UI & Custom TextFields and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Responsive Login UI & Custom TextFields",
                     "def": "ConstrainedBox and reusable InputDecoration themes allow login forms to stay crisp and centered across phone, tablet, and desktop viewports."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "ConstrainedBox(\n  constraints: const BoxConstraints(maxWidth: 420),\n  child: TextField(decoration: InputDecoration(labelText: \"Email\")),",
                 "code_example": "ConstrainedBox(\n  constraints: const BoxConstraints(maxWidth: 420),\n  child: TextField(decoration: InputDecoration(labelText: \"Email\")),\n)",
-                "code_explanation": "Caps form width at 420 logical pixels on wide screens while shrinking cleanly on phones.",
-                "use_cases": [
+                "line_by_line": "Caps form width at 420 logical pixels on wide screens while shrinking cleanly on phones.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Responsive Login UI & Custom TextFields before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Responsive Login UI & Custom TextFields before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive",
+                "embeddable": true
               }
             },
             {
@@ -379,29 +515,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (MediaQuery, LayoutBuilder & Adaptive Screens), you will master one of the foundational building blocks of Responsive UI & Animations (Adaptive & Responsive Layouts) in modern Dart & Flutter development.",
+                "definition": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
+                "detailed_explanation": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
                 "objectives": [
                   "Understand MediaQuery, LayoutBuilder & Adaptive Screens and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "MediaQuery, LayoutBuilder & Adaptive Screens",
                     "def": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "LayoutBuilder(builder: (context, constraints) {\n  if (constraints.maxWidth > 900) return const WebSplitLayout();\n  return const MobileListLayout();",
                 "code_example": "LayoutBuilder(builder: (context, constraints) {\n  if (constraints.maxWidth > 900) return const WebSplitLayout();\n  return const MobileListLayout();\n})",
-                "code_explanation": "Switches layout cleanly at a 900px breakpoint without hardcoding device types.",
-                "use_cases": [
+                "line_by_line": "Switches layout cleanly at a 900px breakpoint without hardcoding device types.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master MediaQuery, LayoutBuilder & Adaptive Screens before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master MediaQuery, LayoutBuilder & Adaptive Screens before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive",
+                "embeddable": true
               }
             },
             {
@@ -418,29 +571,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (REST API Integration & Pagination), you will master one of the foundational building blocks of Responsive UI & Animations (Adaptive & Responsive Layouts) in modern Dart & Flutter development.",
+                "definition": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth.",
+                "detailed_explanation": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth.",
                 "objectives": [
                   "Understand REST API Integration & Pagination and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "REST API Integration & Pagination",
                     "def": "Paginated APIs fetch data in discrete pages/offsets using ScrollController listeners or Next/Prev page tokens to keep memory usage low and scrolling smooth."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final res = await http.get(Uri.parse(\"https://api.example.com/items?page=$page\"));",
                 "code_example": "final res = await http.get(Uri.parse(\"https://api.example.com/items?page=$page\"));",
-                "code_explanation": "Fetches a single page slice from a REST endpoint.",
-                "use_cases": [
+                "line_by_line": "Fetches a single page slice from a REST endpoint.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master REST API Integration & Pagination before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/networking/fetch-data"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master REST API Integration & Pagination before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/fetch-data",
+                "embeddable": true
               }
             }
           ]
@@ -462,29 +632,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Implicit Animations & TweenAnimationBuilder), you will master one of the foundational building blocks of Responsive UI & Animations (Flutter Animations & CustomPainter) in modern Dart & Flutter development.",
+                "definition": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController.",
+                "detailed_explanation": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController.",
                 "objectives": [
                   "Understand Implicit Animations & TweenAnimationBuilder and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Implicit Animations & TweenAnimationBuilder",
                     "def": "ImplicitlyAnimatedWidgets (AnimatedContainer, AnimatedOpacity, TweenAnimationBuilder) automatically interpolate between old and new property values without requiring an AnimationController."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "AnimatedContainer(\n  duration: const Duration(milliseconds: 300),\n  curve: Curves.easeOut,",
                 "code_example": "AnimatedContainer(\n  duration: const Duration(milliseconds: 300),\n  curve: Curves.easeOut,\n  width: isExpanded ? 240 : 120,\n)",
-                "code_explanation": "Automatically animates width changes over 300ms.",
-                "use_cases": [
+                "line_by_line": "Automatically animates width changes over 300ms.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Implicit Animations & TweenAnimationBuilder before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/animations/implicit-animations"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Implicit Animations & TweenAnimationBuilder before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/animations/implicit-animations",
+                "embeddable": true
               }
             },
             {
@@ -501,29 +688,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Explicit Animations, Staggered Lists & CustomPainter), you will master one of the foundational building blocks of Responsive UI & Animations (Flutter Animations & CustomPainter) in modern Dart & Flutter development.",
+                "definition": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines.",
+                "detailed_explanation": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines. CustomPainter draws custom paths and shapes directly onto Canvas.",
                 "objectives": [
                   "Understand Explicit Animations, Staggered Lists & CustomPainter and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines. CustomPainter draws custom paths and shapes directly onto Canvas.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Explicit Animations, Staggered Lists & CustomPainter",
                     "def": "Explicit animations use AnimationController + SingleTickerProviderStateMixin for repeating, reversible, or staggered timelines."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "class RingPainter extends CustomPainter {\n  @override\n  void paint(Canvas canvas, Size size) {",
                 "code_example": "class RingPainter extends CustomPainter {\n  @override\n  void paint(Canvas canvas, Size size) {\n    canvas.drawCircle(size.center(Offset.zero), 40, Paint()..color = Colors.blue);\n  }\n  @override\n  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;\n}",
-                "code_explanation": "CustomPainter renders directly to Skia/Impeller Canvas.",
-                "use_cases": [
+                "line_by_line": "CustomPainter renders directly to Skia/Impeller Canvas.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Explicit Animations, Staggered Lists & CustomPainter before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/animations/tutorial"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Explicit Animations, Staggered Lists & CustomPainter before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/animations/tutorial",
+                "embeddable": true
               }
             }
           ]
@@ -554,29 +758,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Widget Tree Propagation & InheritedWidget), you will master one of the foundational building blocks of State Management Mastery (InheritedWidget & Provider) in modern Dart & Flutter development.",
+                "definition": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context.",
+                "detailed_explanation": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context.dependOnInheritedWidgetOfExactType and rebuild only when notified.",
                 "objectives": [
                   "Understand Widget Tree Propagation & InheritedWidget and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context.dependOnInheritedWidgetOfExactType and rebuild only when notified.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Widget Tree Propagation & InheritedWidget",
                     "def": "InheritedWidget allows descendant widgets to look up shared data in O(1) time via context."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final data = context.dependOnInheritedWidgetOfExactType<MyInherited>();",
                 "code_example": "final data = context.dependOnInheritedWidgetOfExactType<MyInherited>();",
-                "code_explanation": "Registers the calling BuildContext as a dependent of MyInherited.",
-                "use_cases": [
+                "line_by_line": "Registers the calling BuildContext as a dependent of MyInherited.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Widget Tree Propagation & InheritedWidget before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Widget Tree Propagation & InheritedWidget before moving to advanced modules.",
+                "doc_url": "https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html",
+                "embeddable": false
               }
             },
             {
@@ -593,29 +814,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Provider, ChangeNotifier & MultiProvider), you will master one of the foundational building blocks of State Management Mastery (InheritedWidget & Provider) in modern Dart & Flutter development.",
+                "definition": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider.",
+                "detailed_explanation": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider.",
                 "objectives": [
                   "Understand Provider, ChangeNotifier & MultiProvider and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Provider, ChangeNotifier & MultiProvider",
                     "def": "Provider wraps InheritedWidget with ergonomic APIs: ChangeNotifierProvider, Consumer, FutureProvider, StreamProvider, and MultiProvider."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "ChangeNotifierProvider(\n  create: (_) => CartModel(),\n  child: Consumer<CartModel>(builder: (_, cart, __) => Text(\"${cart.count}\")),",
                 "code_example": "ChangeNotifierProvider(\n  create: (_) => CartModel(),\n  child: Consumer<CartModel>(builder: (_, cart, __) => Text(\"${cart.count}\")),\n)",
-                "code_explanation": "Consumer scopes rebuilds to only the widgets reading CartModel.",
-                "use_cases": [
+                "line_by_line": "Consumer scopes rebuilds to only the widgets reading CartModel.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Provider, ChangeNotifier & MultiProvider before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/simple"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Provider, ChangeNotifier & MultiProvider before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/simple",
+                "embeddable": true
               }
             },
             {
@@ -632,29 +870,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (State Management Architecture Trade-offs), you will master one of the foundational building blocks of State Management Mastery (InheritedWidget & Provider) in modern Dart & Flutter development.",
+                "definition": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow.",
+                "detailed_explanation": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow.",
                 "objectives": [
                   "Understand State Management Architecture Trade-offs and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "State Management Architecture Trade-offs",
                     "def": "Production teams evaluate state solutions by testability, compile-time safety, BuildContext decoupling, and predictable unidirectional data flow."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// Prefer explicit dependency injection & testable state classes (BLoC / Riverpod)",
                 "code_example": "// Prefer explicit dependency injection & testable state classes (BLoC / Riverpod)",
-                "code_explanation": "Avoid global mutable singletons that bypass the widget tree and complicate unit testing.",
-                "use_cases": [
+                "line_by_line": "Avoid global mutable singletons that bypass the widget tree and complicate unit testing.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master State Management Architecture Trade-offs before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master State Management Architecture Trade-offs before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
+                "embeddable": true
               }
             }
           ]
@@ -676,29 +931,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Cubit & BLoC Pattern (BlocProvider, Builder, Listener)), you will master one of the foundational building blocks of State Management Mastery (BLoC & Riverpod 2) in modern Dart & Flutter development.",
+                "definition": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver.",
+                "detailed_explanation": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver.",
                 "objectives": [
                   "Understand Cubit & BLoC Pattern (BlocProvider, Builder, Listener) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Cubit & BLoC Pattern (BlocProvider, Builder, Listener)",
                     "def": "BLoC separates presentation from business logic using immutable States and Events (or Cubit methods), enabling deterministic testing with BlocObserver."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "class CounterCubit extends Cubit<int> {\n  CounterCubit() : super(0);\n  void increment() => emit(state + 1);",
                 "code_example": "class CounterCubit extends Cubit<int> {\n  CounterCubit() : super(0);\n  void increment() => emit(state + 1);\n}",
-                "code_explanation": "emit publishes a new immutable state to all BlocBuilder listeners.",
-                "use_cases": [
+                "line_by_line": "emit publishes a new immutable state to all BlocBuilder listeners.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Cubit & BLoC Pattern (BlocProvider, Builder, Listener) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Cubit & BLoC Pattern (BlocProvider, Builder, Listener) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
+                "embeddable": true
               }
             },
             {
@@ -715,29 +987,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Riverpod 2, ProviderScope, AsyncValue & Code Gen), you will master one of the foundational building blocks of State Management Mastery (BLoC & Riverpod 2) in modern Dart & Flutter development.",
+                "definition": "Riverpod is a compile-safe reactive caching framework independent of BuildContext.",
+                "detailed_explanation": "Riverpod is a compile-safe reactive caching framework independent of BuildContext. AsyncValue cleanly models loading, data, and error states, while @riverpod code generation reduces boilerplate.",
                 "objectives": [
                   "Understand Riverpod 2, ProviderScope, AsyncValue & Code Gen and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Riverpod is a compile-safe reactive caching framework independent of BuildContext. AsyncValue cleanly models loading, data, and error states, while @riverpod code generation reduces boilerplate.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Riverpod 2, ProviderScope, AsyncValue & Code Gen",
                     "def": "Riverpod is a compile-safe reactive caching framework independent of BuildContext."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "class HomeView extends ConsumerWidget {\n  const HomeView({super.key});\n  @override",
                 "code_example": "class HomeView extends ConsumerWidget {\n  const HomeView({super.key});\n  @override\n  Widget build(BuildContext context, WidgetRef ref) {\n    final count = ref.watch(counterProvider);\n    return Text(\"$count\");\n  }\n}",
-                "code_explanation": "ConsumerWidget provides WidgetRef to watch providers reactively.",
-                "use_cases": [
+                "line_by_line": "ConsumerWidget provides WidgetRef to watch providers reactively.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Riverpod 2, ProviderScope, AsyncValue & Code Gen before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Riverpod 2, ProviderScope, AsyncValue & Code Gen before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
+                "embeddable": true
               }
             }
           ]
@@ -768,29 +1057,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (FlutterFire CLI, Firestore CRUD & Storage), you will master one of the foundational building blocks of Backend Foundations (Firebase & Node) (Firebase & FlutterFire) in modern Dart & Flutter development.",
+                "definition": "FlutterFire CLI configures firebase_options.",
+                "detailed_explanation": "FlutterFire CLI configures firebase_options.dart across Android, iOS, and Web. Cloud Firestore provides NoSQL document/collection storage with real-time streams and security rules.",
                 "objectives": [
                   "Understand FlutterFire CLI, Firestore CRUD & Storage and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "FlutterFire CLI configures firebase_options.dart across Android, iOS, and Web. Cloud Firestore provides NoSQL document/collection storage with real-time streams and security rules.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "FlutterFire CLI, Firestore CRUD & Storage",
                     "def": "FlutterFire CLI configures firebase_options."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "await FirebaseFirestore.instance.collection(\"tasks\").add({\"title\": \"Learn Flutter\", \"done\": false});",
                 "code_example": "await FirebaseFirestore.instance.collection(\"tasks\").add({\"title\": \"Learn Flutter\", \"done\": false});",
-                "code_explanation": "Adds a document to the tasks collection in Cloud Firestore.",
-                "use_cases": [
+                "line_by_line": "Adds a document to the tasks collection in Cloud Firestore.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master FlutterFire CLI, Firestore CRUD & Storage before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master FlutterFire CLI, Firestore CRUD & Storage before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
+                "embeddable": true
               }
             },
             {
@@ -807,29 +1113,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Firebase Auth: Email, Phone OTP, Google & Anonymous), you will master one of the foundational building blocks of Backend Foundations (Firebase & Node) (Firebase & FlutterFire) in modern Dart & Flutter development.",
+                "definition": "FirebaseAuth.",
+                "detailed_explanation": "FirebaseAuth.instance.authStateChanges() emits a Stream<User?> whenever a user signs in or signs out across Email/Password, Phone OTP, OAuth, or Anonymous sessions.",
                 "objectives": [
                   "Understand Firebase Auth: Email, Phone OTP, Google & Anonymous and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "FirebaseAuth.instance.authStateChanges() emits a Stream<User?> whenever a user signs in or signs out across Email/Password, Phone OTP, OAuth, or Anonymous sessions.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Firebase Auth: Email, Phone OTP, Google & Anonymous",
                     "def": "FirebaseAuth."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "StreamBuilder<User?>(\n  stream: FirebaseAuth.instance.authStateChanges(),\n  builder: (ctx, snap) => snap.hasData ? const Home() : const Login(),",
                 "code_example": "StreamBuilder<User?>(\n  stream: FirebaseAuth.instance.authStateChanges(),\n  builder: (ctx, snap) => snap.hasData ? const Home() : const Login(),\n)",
-                "code_explanation": "Reacts automatically to Firebase authentication state changes.",
-                "use_cases": [
+                "line_by_line": "Reacts automatically to Firebase authentication state changes.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Firebase Auth: Email, Phone OTP, Google & Anonymous before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Firebase Auth: Email, Phone OTP, Google & Anonymous before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
+                "embeddable": true
               }
             }
           ]
@@ -851,29 +1174,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Node.js, Express, MongoDB & JWT Auth Integration), you will master one of the foundational building blocks of Backend Foundations (Firebase & Node) (Custom Node.js, Express, MongoDB & JWT) in modern Dart & Flutter development.",
+                "definition": "Building a custom backend with Node.",
+                "detailed_explanation": "Building a custom backend with Node.js, Express, and MongoDB gives full control over REST endpoints, bcrypt password hashing, JWT token signing, and auth middleware verification.",
                 "objectives": [
                   "Understand Node.js, Express, MongoDB & JWT Auth Integration and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Building a custom backend with Node.js, Express, and MongoDB gives full control over REST endpoints, bcrypt password hashing, JWT token signing, and auth middleware verification.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Node.js, Express, MongoDB & JWT Auth Integration",
                     "def": "Building a custom backend with Node."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final res = await http.post(\n  Uri.parse(\"$baseUrl/api/signin\"),\n  headers: {\"Content-Type\": \"application/json\"},",
                 "code_example": "final res = await http.post(\n  Uri.parse(\"$baseUrl/api/signin\"),\n  headers: {\"Content-Type\": \"application/json\"},\n  body: jsonEncode({\"email\": email, \"password\": password}),\n);",
-                "code_explanation": "Sends JSON credentials from Flutter to a custom Express REST API.",
-                "use_cases": [
+                "line_by_line": "Sends JSON credentials from Flutter to a custom Express REST API.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Node.js, Express, MongoDB & JWT Auth Integration before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Node.js, Express, MongoDB & JWT Auth Integration before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data",
+                "embeddable": true
               }
             }
           ]
@@ -904,29 +1244,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (AI Voice Assistant (OpenAI, STT & TTS)), you will master one of the foundational building blocks of Intermediate Real-World Apps (AI & Real-Time Communication) in modern Dart & Flutter development.",
+                "definition": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback.",
+                "detailed_explanation": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback.",
                 "objectives": [
                   "Understand AI Voice Assistant (OpenAI, STT & TTS) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "AI Voice Assistant (OpenAI, STT & TTS)",
                     "def": "Combines device Speech-to-Text capture, REST calls to LLM/image APIs, and Text-to-Speech synthesis with animated UI feedback."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final speech = SpeechToText();\nawait speech.initialize();",
                 "code_example": "final speech = SpeechToText();\nawait speech.initialize();",
-                "code_explanation": "Initializes platform microphone speech recognition.",
-                "use_cases": [
+                "line_by_line": "Initializes platform microphone speech recognition.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master AI Voice Assistant (OpenAI, STT & TTS) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master AI Voice Assistant (OpenAI, STT & TTS) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data",
+                "embeddable": true
               }
             },
             {
@@ -943,29 +1300,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Zoom Clone (Jitsi Meet SDK & Firestore History)), you will master one of the foundational building blocks of Intermediate Real-World Apps (AI & Real-Time Communication) in modern Dart & Flutter development.",
+                "definition": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs.",
+                "detailed_explanation": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs.",
                 "objectives": [
                   "Understand Zoom Clone (Jitsi Meet SDK & Firestore History) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Zoom Clone (Jitsi Meet SDK & Firestore History)",
                     "def": "Integrates WebRTC video conferencing via Jitsi Meet SDK alongside Firebase Google Sign-In and Firestore meeting history logs."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// Join room using authenticated user displayName & room ID",
                 "code_example": "// Join room using authenticated user displayName & room ID",
-                "code_explanation": "Connects authenticated user identity to a video conference room.",
-                "use_cases": [
+                "line_by_line": "Connects authenticated user identity to a video conference room.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Zoom Clone (Jitsi Meet SDK & Firestore History) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Zoom Clone (Jitsi Meet SDK & Firestore History) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
+                "embeddable": true
               }
             }
           ]
@@ -987,29 +1361,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Socket.io Multiplayer Games (TicTacToe & TypeRacer)), you will master one of the foundational building blocks of Intermediate Real-World Apps (WebSockets & Media Feeds) in modern Dart & Flutter development.",
+                "definition": "Real-time multiplayer games rely on persistent Socket.",
+                "detailed_explanation": "Real-time multiplayer games rely on persistent Socket.io WebSocket rooms, server-authoritative turn/timer validation, and singleton socket clients.",
                 "objectives": [
                   "Understand Socket.io Multiplayer Games (TicTacToe & TypeRacer) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Real-time multiplayer games rely on persistent Socket.io WebSocket rooms, server-authoritative turn/timer validation, and singleton socket clients.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Socket.io Multiplayer Games (TicTacToe & TypeRacer)",
                     "def": "Real-time multiplayer games rely on persistent Socket."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "socket.emit(\"joinRoom\", {\"roomId\": roomId, \"nickname\": name});",
                 "code_example": "socket.emit(\"joinRoom\", {\"roomId\": roomId, \"nickname\": name});",
-                "code_explanation": "Emits a room join event over a persistent Socket.io channel.",
-                "use_cases": [
+                "line_by_line": "Emits a room join event over a persistent Socket.io channel.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Socket.io Multiplayer Games (TicTacToe & TypeRacer) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Socket.io Multiplayer Games (TicTacToe & TypeRacer) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets",
+                "embeddable": true
               }
             },
             {
@@ -1026,29 +1417,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Social Media & Video Feeds (Instagram & TikTok)), you will master one of the foundational building blocks of Intermediate Real-World Apps (WebSockets & Media Feeds) in modern Dart & Flutter development.",
+                "definition": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks.",
+                "detailed_explanation": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks.",
                 "objectives": [
                   "Understand Social Media & Video Feeds (Instagram & TikTok) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Social Media & Video Feeds (Instagram & TikTok)",
                     "def": "Media-heavy apps require pre-upload video compression, thumbnail generation, responsive feed grids, and proper VideoPlayerController disposal to prevent memory leaks."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "@override\nvoid dispose() {\n  _videoController.dispose();",
                 "code_example": "@override\nvoid dispose() {\n  _videoController.dispose();\n  super.dispose();\n}",
-                "code_explanation": "Always dispose native video controllers when leaving the widget tree.",
-                "use_cases": [
+                "line_by_line": "Always dispose native video controllers when leaving the widget tree.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Social Media & Video Feeds (Instagram & TikTok) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/plugins/play-video"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Social Media & Video Feeds (Instagram & TikTok) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/plugins/play-video",
+                "embeddable": true
               }
             }
           ]
@@ -1079,29 +1487,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (SOLID Principles in Flutter), you will master one of the foundational building blocks of Architecture & Clean Code (SOLID & Clean Architecture) in modern Dart & Flutter development.",
+                "definition": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor.",
+                "detailed_explanation": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor.",
                 "objectives": [
                   "Understand SOLID Principles in Flutter and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "SOLID Principles in Flutter",
                     "def": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion keep large Flutter codebases decoupled, testable, and easy to refactor."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "abstract interface class AuthRepository {\n  Future<User> signIn(String email, String password);\n}",
                 "code_example": "abstract interface class AuthRepository {\n  Future<User> signIn(String email, String password);\n}",
-                "code_explanation": "High-level use cases depend on the abstract AuthRepository interface, not concrete Supabase/Firebase SDKs.",
-                "use_cases": [
+                "line_by_line": "High-level use cases depend on the abstract AuthRepository interface, not concrete Supabase/Firebase SDKs.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master SOLID Principles in Flutter before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/app-architecture"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master SOLID Principles in Flutter before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/app-architecture",
+                "embeddable": true
               }
             },
             {
@@ -1118,29 +1543,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive)), you will master one of the foundational building blocks of Architecture & Clean Code (SOLID & Clean Architecture) in modern Dart & Flutter development.",
+                "definition": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection.",
+                "detailed_explanation": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection.",
                 "objectives": [
                   "Understand Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive)",
                     "def": "Clean Architecture isolates pure Dart Domain entities and UseCases from Data sources (Supabase PostgreSQL + Hive offline cache) and Presentation (BLoC), wired via get_it Dependency Injection."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "class GetBlogs implements UseCase<List<Blog>, NoParams> {\n  final BlogRepository repo;\n  GetBlogs(this.repo);",
                 "code_example": "class GetBlogs implements UseCase<List<Blog>, NoParams> {\n  final BlogRepository repo;\n  GetBlogs(this.repo);\n  @override\n  Future<Either<Failure, List<Blog>>> call(NoParams p) => repo.getAllBlogs();\n}",
-                "code_explanation": "UseCase encapsulates a single business action independent of UI or database details.",
-                "use_cases": [
+                "line_by_line": "UseCase encapsulates a single business action independent of UI or database details.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/app-architecture/guide"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/app-architecture/guide",
+                "embeddable": true
               }
             }
           ]
@@ -1162,29 +1604,46 @@
                 "verified": true
               },
               "theory": {
+                "introduction": "In this topic (MVVM, Feature-First Structure, FastAPI & Riverpod Generators), you will master one of the foundational building blocks of Architecture & Clean Code (MVVM & Feature-First Architecture) in modern Dart & Flutter development.",
+                "definition": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
+                "detailed_explanation": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
                 "objectives": [
                   "Understand MVVM, Feature-First Structure, FastAPI & Riverpod Generators and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "MVVM, Feature-First Structure, FastAPI & Riverpod Generators",
                     "def": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// lib/features/player/view/player_page.dart\n// lib/features/player/viewmodel/player_viewmodel.dart\n// lib/features/player/repositories/player_remote_repo.dart",
                 "code_example": "// lib/features/player/view/player_page.dart\n// lib/features/player/viewmodel/player_viewmodel.dart\n// lib/features/player/repositories/player_remote_repo.dart",
-                "code_explanation": "Feature-first layout keeps related UI, state, and data code cohesive.",
-                "use_cases": [
+                "line_by_line": "Feature-first layout keeps related UI, state, and data code cohesive.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master MVVM, Feature-First Structure, FastAPI & Riverpod Generators before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/app-architecture/recommendations"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master MVVM, Feature-First Structure, FastAPI & Riverpod Generators before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/app-architecture/recommendations",
+                "embeddable": true
               }
             }
           ]
@@ -1215,29 +1674,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Unit Testing, Mocking & Stubbing HTTP Calls), you will master one of the foundational building blocks of Testing & Production Skills (Automated Testing Pyramid) in modern Dart & Flutter development.",
+                "definition": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients.",
+                "detailed_explanation": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients.",
                 "objectives": [
                   "Understand Unit Testing, Mocking & Stubbing HTTP Calls and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Unit Testing, Mocking & Stubbing HTTP Calls",
                     "def": "Unit tests verify pure Dart functions, BLoCs, and repositories in milliseconds without launching UI, using dependency injection and mock HTTP clients."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "test(\"increments counter\", () {\n  final counter = Counter();\n  counter.increment();",
                 "code_example": "test(\"increments counter\", () {\n  final counter = Counter();\n  counter.increment();\n  expect(counter.value, 1);\n});",
-                "code_explanation": "Verifies deterministic state transitions using package:test.",
-                "use_cases": [
+                "line_by_line": "Verifies deterministic state transitions using package:test.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Unit Testing, Mocking & Stubbing HTTP Calls before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/testing/overview"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Unit Testing, Mocking & Stubbing HTTP Calls before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/testing/overview",
+                "embeddable": true
               }
             },
             {
@@ -1254,29 +1730,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Widget Testing (WidgetTester & Finders)), you will master one of the foundational building blocks of Testing & Production Skills (Automated Testing Pyramid) in modern Dart & Flutter development.",
+                "definition": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers.",
+                "detailed_explanation": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers.",
                 "objectives": [
                   "Understand Widget Testing (WidgetTester & Finders) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Widget Testing (WidgetTester & Finders)",
                     "def": "Widget tests pump widgets in a headless test environment, simulate taps/scrolls via WidgetTester, and assert rendered UI with Finder matchers."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "testWidgets(\"shows title\", (tester) async {\n  await tester.pumpWidget(const MaterialApp(home: Text(\"Focusly\")));\n  expect(find.text(\"Focusly\"), findsOneWidget);",
                 "code_example": "testWidgets(\"shows title\", (tester) async {\n  await tester.pumpWidget(const MaterialApp(home: Text(\"Focusly\")));\n  expect(find.text(\"Focusly\"), findsOneWidget);\n});",
-                "code_explanation": "pumpWidget builds the widget tree; find.text verifies presence.",
-                "use_cases": [
+                "line_by_line": "pumpWidget builds the widget tree; find.text verifies presence.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Widget Testing (WidgetTester & Finders) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/testing/widget/introduction"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Widget Testing (WidgetTester & Finders) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/testing/widget/introduction",
+                "embeddable": true
               }
             },
             {
@@ -1293,29 +1786,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Integration Testing & Performance Profiling), you will master one of the foundational building blocks of Testing & Production Skills (Automated Testing Pyramid) in modern Dart & Flutter development.",
+                "definition": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling.",
+                "detailed_explanation": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling.",
                 "objectives": [
                   "Understand Integration Testing & Performance Profiling and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Integration Testing & Performance Profiling",
                     "def": "Integration tests run end-to-end user flows on real devices or emulators using package:integration_test and allow frame-time profiling."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "IntegrationTestWidgetsFlutterBinding.ensureInitialized();",
                 "code_example": "IntegrationTestWidgetsFlutterBinding.ensureInitialized();",
-                "code_explanation": "Initializes the integration test driver binding for device execution.",
-                "use_cases": [
+                "line_by_line": "Initializes the integration test driver binding for device execution.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Integration Testing & Performance Profiling before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/testing/integration-tests"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Integration Testing & Performance Profiling before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/testing/integration-tests",
+                "embeddable": true
               }
             }
           ]
@@ -1337,29 +1847,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (SQLite Local Persistence, Auto-Sync & Dockerized Backend), you will master one of the foundational building blocks of Testing & Production Skills (Offline-First Architecture & Sync) in modern Dart & Flutter development.",
+                "definition": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns.",
+                "detailed_explanation": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns.",
                 "objectives": [
                   "Understand SQLite Local Persistence, Auto-Sync & Dockerized Backend and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "SQLite Local Persistence, Auto-Sync & Dockerized Backend",
                     "def": "Offline-first apps write immediately to local SQLite with a sync-status flag and automatically reconcile unsynced mutations with PostgreSQL when network connectivity returns."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "await db.insert(\"tasks\", {\"id\": id, \"title\": title, \"isSynced\": 0});",
                 "code_example": "await db.insert(\"tasks\", {\"id\": id, \"title\": title, \"isSynced\": 0});",
-                "code_explanation": "Persists local changes immediately with isSynced=0 for background sync.",
-                "use_cases": [
+                "line_by_line": "Persists local changes immediately with isSynced=0 for background sync.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master SQLite Local Persistence, Auto-Sync & Dockerized Backend before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/persistence/sqlite"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master SQLite Local Persistence, Auto-Sync & Dockerized Backend before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/persistence/sqlite",
+                "embeddable": true
               }
             }
           ]
@@ -1390,29 +1917,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Google Docs (OAuth, JWT & Socket.io Collaboration)), you will master one of the foundational building blocks of Mega Full-Stack & System Design Apps (Collaborative & Social Platforms) in modern Dart & Flutter development.",
+                "definition": "Demonstrates real-time collaborative document editing using Socket.",
+                "detailed_explanation": "Demonstrates real-time collaborative document editing using Socket.io delta broadcasts, debounced auto-save to MongoDB, and JWT-protected REST APIs.",
                 "objectives": [
                   "Understand Google Docs (OAuth, JWT & Socket.io Collaboration) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Demonstrates real-time collaborative document editing using Socket.io delta broadcasts, debounced auto-save to MongoDB, and JWT-protected REST APIs.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Google Docs (OAuth, JWT & Socket.io Collaboration)",
                     "def": "Demonstrates real-time collaborative document editing using Socket."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "socket.emit(\"typing\", {\"delta\": delta, \"room\": docId});",
                 "code_example": "socket.emit(\"typing\", {\"delta\": delta, \"room\": docId});",
-                "code_explanation": "Broadcasts editor deltas to collaborators in the same document room.",
-                "use_cases": [
+                "line_by_line": "Broadcasts editor deltas to collaborators in the same document room.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Google Docs (OAuth, JWT & Socket.io Collaboration) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Google Docs (OAuth, JWT & Socket.io Collaboration) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets",
+                "embeddable": true
               }
             },
             {
@@ -1429,29 +1973,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Twitter / X (Appwrite, Docker & Realtime Feeds)), you will master one of the foundational building blocks of Mega Full-Stack & System Design Apps (Collaborative & Social Platforms) in modern Dart & Flutter development.",
+                "definition": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management.",
+                "detailed_explanation": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management.",
                 "objectives": [
                   "Understand Twitter / X (Appwrite, Docker & Realtime Feeds) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Twitter / X (Appwrite, Docker & Realtime Feeds)",
                     "def": "Uses self-hosted Appwrite via Docker for auth, document databases, file storage, and realtime subscriptions with Riverpod state management."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "final realtime = Realtime(client);\nfinal sub = realtime.subscribe([\"databases.*.collections.*.documents\"]);",
                 "code_example": "final realtime = Realtime(client);\nfinal sub = realtime.subscribe([\"databases.*.collections.*.documents\"]);",
-                "code_explanation": "Subscribes to live document mutations from Appwrite.",
-                "use_cases": [
+                "line_by_line": "Subscribes to live document mutations from Appwrite.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Twitter / X (Appwrite, Docker & Realtime Feeds) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Twitter / X (Appwrite, Docker & Realtime Feeds) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
+                "embeddable": true
               }
             },
             {
@@ -1468,29 +2029,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Reddit & WhatsApp (Riverpod 2.0, Communities & Calling)), you will master one of the foundational building blocks of Mega Full-Stack & System Design Apps (Collaborative & Social Platforms) in modern Dart & Flutter development.",
+                "definition": "Scales Riverpod 2.",
+                "detailed_explanation": "Scales Riverpod 2.0 across complex multi-feature social and messaging apps including Routemaster deep-linking, moderation roles, media stories, and real-time calls.",
                 "objectives": [
                   "Understand Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Scales Riverpod 2.0 across complex multi-feature social and messaging apps including Routemaster deep-linking, moderation roles, media stories, and real-time calls.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Reddit & WhatsApp (Riverpod 2.0, Communities & Calling)",
                     "def": "Scales Riverpod 2."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// Separate feature providers for Auth, Communities, Chat & Stories",
                 "code_example": "// Separate feature providers for Auth, Communities, Chat & Stories",
-                "code_explanation": "Modular provider scoping keeps large multi-screen apps maintainable.",
-                "use_cases": [
+                "line_by_line": "Modular provider scoping keeps large multi-screen apps maintainable.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/navigation"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/navigation",
+                "embeddable": true
               }
             }
           ]
@@ -1512,29 +2090,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (Amazon E-Commerce & Admin Analytics Panel), you will master one of the foundational building blocks of Mega Full-Stack & System Design Apps (E-Commerce & Cloud System Design) in modern Dart & Flutter development.",
+                "definition": "Builds role-based customer & admin experiences backed by Node.",
+                "detailed_explanation": "Builds role-based customer & admin experiences backed by Node.js/Express/MongoDB APIs, cart & order pipelines, payment flows, and admin sales charts.",
                 "objectives": [
                   "Understand Amazon E-Commerce & Admin Analytics Panel and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Builds role-based customer & admin experiences backed by Node.js/Express/MongoDB APIs, cart & order pipelines, payment flows, and admin sales charts.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "Amazon E-Commerce & Admin Analytics Panel",
                     "def": "Builds role-based customer & admin experiences backed by Node."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// Role-gated routing: user.type == \"admin\" ? AdminScreen() : BottomBar()",
                 "code_example": "// Role-gated routing: user.type == \"admin\" ? AdminScreen() : BottomBar()",
-                "code_explanation": "Routes authenticated users based on verified backend role.",
-                "use_cases": [
+                "line_by_line": "Routes authenticated users based on verified backend role.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master Amazon E-Commerce & Admin Analytics Panel before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/ui/navigation"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master Amazon E-Commerce & Admin Analytics Panel before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/ui/navigation",
+                "embeddable": true
               }
             },
             {
@@ -1551,29 +2146,46 @@
                 "verified": false
               },
               "theory": {
+                "introduction": "In this topic (YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS)), you will master one of the foundational building blocks of Mega Full-Stack & System Design Apps (E-Commerce & Cloud System Design) in modern Dart & Flutter development.",
+                "definition": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client.",
+                "detailed_explanation": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client.",
                 "objectives": [
                   "Understand YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) and apply it cleanly in Dart/Flutter apps."
                 ],
-                "explanation": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client.",
-                "terminology": [
+                "important_concepts": [
                   {
                     "term": "YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS)",
                     "def": "Covers production cloud architecture: AWS Cognito auth, presigned S3 video uploads, SQS async transcoding queues, Redis caching, PostgreSQL metadata, and a Flutter BLoC streaming client."
                   }
                 ],
-                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "syntax": "// Client uploads directly to S3 via short-lived presigned URL -> SQS triggers transcoding",
                 "code_example": "// Client uploads directly to S3 via short-lived presigned URL -> SQS triggers transcoding",
-                "code_explanation": "Offloads heavy binary upload traffic from API servers directly to object storage.",
-                "use_cases": [
+                "line_by_line": "Offloads heavy binary upload traffic from API servers directly to object storage.",
+                "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
                 ],
+                "internals": "Integrated into the Dart VM / Flutter framework runtime pipeline.",
+                "advantages_limitations": {
+                  "advantages": [
+                    "Improves code clarity, maintainability, and runtime reliability in production Flutter apps."
+                  ],
+                  "limitations": [
+                    "Requires understanding lifecycle and state scope to avoid unnecessary rebuilds or leaks."
+                  ]
+                },
                 "common_mistakes": [
                   "Overcomplicating early abstractions before understanding core framework guarantees."
                 ],
-                "takeaways": [
-                  "Master YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) before moving to advanced modules."
+                "best_practices": [
+                  "Keep widgets/classes small, single-purpose, and well-typed.",
+                  "Prefer const constructors and explicit disposal of controllers/streams."
                 ],
-                "doc_url": "https://docs.flutter.dev/app-architecture"
+                "real_world_apps": [
+                  "Production Flutter applications requiring clean, maintainable structure."
+                ],
+                "summary": "Master YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) before moving to advanced modules.",
+                "doc_url": "https://docs.flutter.dev/app-architecture",
+                "embeddable": true
               }
             }
           ]
@@ -2030,7 +2642,8 @@
         "Desktop/Web split-pane layout",
         "Deploy Flutter Web build to Netlify"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=g1hmeP8WZHU"
+      "youtubeUrl": "https://www.youtube.com/watch?v=g1hmeP8WZHU",
+      "short_description": "Build WhatsApp Responsive UI (Mobile + Web) (Beginner) using setState and None (UI + Netlify Hosting)."
     },
     {
       "id": "proj-2",
@@ -2049,7 +2662,8 @@
         "Search results list UI",
         "Pagination controls & state handling"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=LHmbkKJhAhU"
+      "youtubeUrl": "https://www.youtube.com/watch?v=LHmbkKJhAhU",
+      "short_description": "Build Google Search Clone (Responsive + API) (Beginner) using setState and Google Custom Search API."
     },
     {
       "id": "proj-3",
@@ -2068,7 +2682,8 @@
         "OpenAI ChatGPT & Dall-E REST integration",
         "Text-to-Speech response playback"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Q_pz4xFow3Q"
+      "youtubeUrl": "https://www.youtube.com/watch?v=Q_pz4xFow3Q",
+      "short_description": "Build AI Voice Assistant (ChatGPT + Dall-E) (Beginner+) using setState and OpenAI REST APIs."
     },
     {
       "id": "proj-4",
@@ -2087,7 +2702,8 @@
         "Create & join meeting rooms",
         "Persist meeting history in Cloud Firestore"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=sMA1dKbv33Y"
+      "youtubeUrl": "https://www.youtube.com/watch?v=sMA1dKbv33Y",
+      "short_description": "Build Zoom Video Conferencing Clone (Intermediate) using setState / Stream and Firebase Auth + Firestore + Jitsi Meet."
     },
     {
       "id": "proj-5",
@@ -2106,7 +2722,8 @@
         "Room creation & player matchmaking",
         "Real-time 3x3 board & win/draw logic"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Aut-wfXacXg"
+      "youtubeUrl": "https://www.youtube.com/watch?v=Aut-wfXacXg",
+      "short_description": "Build Multiplayer TicTacToe Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB."
     },
     {
       "id": "proj-6",
@@ -2125,7 +2742,8 @@
         "Live typing progress broadcast",
         "WPM calculation & leaderboard"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=DabC5B508tQ"
+      "youtubeUrl": "https://www.youtube.com/watch?v=DabC5B508tQ",
+      "short_description": "Build Multiplayer TypeRacer Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB."
     },
     {
       "id": "proj-7",
@@ -2144,7 +2762,8 @@
         "Image upload to Storage & feed posts",
         "Likes animation, comments, search & follow"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=BBccK1zTgxw"
+      "youtubeUrl": "https://www.youtube.com/watch?v=BBccK1zTgxw",
+      "short_description": "Build Instagram Clone (Android, iOS, Web) (Intermediate) using Provider and Firebase Auth + Firestore + Storage."
     },
     {
       "id": "proj-8",
@@ -2163,7 +2782,8 @@
         "Vertical PageView video feed",
         "Likes, comments & profile screen"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=4E4V9F3cbp4"
+      "youtubeUrl": "https://www.youtube.com/watch?v=4E4V9F3cbp4",
+      "short_description": "Build TikTok Video App Clone (Intermediate) using GetX and Firebase Auth + Firestore + Storage."
     },
     {
       "id": "proj-9",
@@ -2182,7 +2802,8 @@
         "Supabase PostgreSQL auth & blog CRUD",
         "get_it DI & Hive offline blog caching"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=ELFORM9fmss"
+      "youtubeUrl": "https://www.youtube.com/watch?v=ELFORM9fmss",
+      "short_description": "Build Clean Architecture Blog App (Offline Cache) (Advanced) using BLoC / Cubit and Supabase (PostgreSQL) + Hive + get_it."
     },
     {
       "id": "proj-10",
@@ -2201,7 +2822,8 @@
         "Audio streaming player & mini-player",
         "Favorites & local Hive recently-played cache"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik"
+      "youtubeUrl": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik",
+      "short_description": "Build Spotify Music Streaming Clone (MVVM) (Advanced) using Riverpod (Gen) and Python FastAPI + PostgreSQL + Hive."
     },
     {
       "id": "proj-11",
@@ -2220,7 +2842,8 @@
         "SQLite local task persistence",
         "Connectivity-aware background auto-sync"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo"
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo",
+      "short_description": "Build Offline-First Task Manager (Auto-Sync) (Advanced) using BLoC / Cubit and Node + TypeScript + Docker + PostgreSQL + SQLite."
     },
     {
       "id": "proj-12",
@@ -2239,7 +2862,8 @@
         "Rich text editor integration",
         "Socket.io real-time collaborative editing & auto-save"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=W6vAQdzLcu4"
+      "youtubeUrl": "https://www.youtube.com/watch?v=W6vAQdzLcu4",
+      "short_description": "Build Google Docs Real-Time Collaborative Clone (Advanced) using Riverpod and Node.js + Express + Socket.io + MongoDB + JWT."
     },
     {
       "id": "proj-13",
@@ -2258,7 +2882,8 @@
         "Tweet composer, hashtags & media feed",
         "Realtime retweets, replies & notifications"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=XnxZLhtkFeg"
+      "youtubeUrl": "https://www.youtube.com/watch?v=XnxZLhtkFeg",
+      "short_description": "Build Twitter / X Clone (Advanced) using Riverpod and Appwrite (Auth, DB, Storage, Realtime) + Docker."
     },
     {
       "id": "proj-14",
@@ -2277,7 +2902,8 @@
         "Communities, posts, upvotes & awards",
         "Moderator tools & responsive Web UI"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=B8Sx7wGiY-s"
+      "youtubeUrl": "https://www.youtube.com/watch?v=B8Sx7wGiY-s",
+      "short_description": "Build Reddit Responsive Social Clone (Advanced) using Riverpod 2.0 and Firebase Auth + Firestore + Storage."
     },
     {
       "id": "proj-15",
@@ -2296,7 +2922,8 @@
         "Audio, video, GIF & 24h status stories",
         "Video calling integration"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=yqwfP2vXWJQ"
+      "youtubeUrl": "https://www.youtube.com/watch?v=yqwfP2vXWJQ",
+      "short_description": "Build Full-Stack WhatsApp Chat & Calling App (Advanced) using Riverpod 2.0 and Firebase Phone Auth + Firestore + Storage."
     },
     {
       "id": "proj-16",
@@ -2315,7 +2942,8 @@
         "Checkout flow & payment integration",
         "Admin panel with order status & sales charts"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=O3nmP-lZAdg"
+      "youtubeUrl": "https://www.youtube.com/watch?v=O3nmP-lZAdg",
+      "short_description": "Build Amazon E-Commerce Clone + Admin Panel (Advanced) using Provider and Node.js + Express + MongoDB + GPay/Apple Pay."
     },
     {
       "id": "proj-17",
@@ -2334,7 +2962,8 @@
         "SQS video transcoding worker pipeline",
         "Flutter BLoC adaptive video streaming client"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=_88Uvrvp3UM"
+      "youtubeUrl": "https://www.youtube.com/watch?v=_88Uvrvp3UM",
+      "short_description": "Build YouTube Video Streaming System Design App (Expert) using BLoC and AWS (Cognito, S3, SQS) + FastAPI + Docker + Redis + Postgres."
     }
   ],
   "assessments": {
