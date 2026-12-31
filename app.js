@@ -1,9 +1,10 @@
-// Focusly Application Logic — Cinematic Intro + 3D Mountain Summit + Restrictive Courses
+// Focusly Application Logic — Public Login + Cinematic Intro + 3D Hill-Station Summit + Restrictive Courses
 (function () {
-  const STORAGE_KEY = 'focusly_sambhav_v1';
+  const STORAGE_KEY = 'focusly_sambhav_v2';
 
   const defaultState = {
-    activeView: 'home', // 'home' | 'dsa' | 'flutter'
+    user: null, // { name, email, goals: ['dsa', 'flutter'], avatarDataUrl }
+    activeView: 'home', // 'home' | 'dsa' | 'flutter' | 'login'
     activeDay: { dsa: 1, flutter: 1 },
     sidebarTab: { dsa: 'sprint', flutter: 'sprint' },
     completedDays: { dsa: [], flutter: [] },
@@ -23,7 +24,67 @@
 
   const mainEl = document.getElementById('main-content');
   const appEl = document.getElementById('app');
+  const topbarEl = document.getElementById('topbar');
   const toastEl = document.getElementById('toast');
+
+  // ================= CLIENT-SIDE AI ROBOT AVATAR GENERATOR =================
+  function generateRobotAvatarFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 256;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // Center-crop square
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
+          ctx.clip();
+
+          // Slight futuristic contrast boost
+          ctx.filter = 'contrast(1.12) saturate(1.18)';
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          ctx.filter = 'none';
+
+          // Subtle cybernetic scanline/rim tint
+          const grad = ctx.createRadialGradient(size / 2, size / 2, 40, size / 2, size / 2, size / 2);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0.35)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          ctx.restore();
+
+          // Glowing AI Robot HUD ring
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2 - 6, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2 - 14, 0.2, Math.PI * 1.3);
+          ctx.stroke();
+
+          resolve(canvas.toDataURL('image/jpeg', 0.88));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
 
   // ================= CINEMATIC TYPING INTRO =================
   function runIntro() {
@@ -35,14 +96,13 @@
     const word = 'Focusly';
     const quotes = [
       '"Discipline beats talent when talent scrolls Reels."',
-      '"Tier-3 College → Paid Flutter Intern. 180 Days. Zero Excuses."',
-      '"One stair at a time. At the summit: Your Internship Certificate."'
+      '"Every stair climbed brings you closer to the summit."',
+      '"Zero distractions. Pure execution. Your certificate awaits."'
     ];
 
     let idx = 0;
     let quoteIdx = 0;
 
-    // Changing motivational background & quotes
     const bgInterval = setInterval(() => {
       quoteIdx = (quoteIdx + 1) % quotes.length;
       overlay.classList.remove('bg-shift-1', 'bg-shift-2');
@@ -51,21 +111,19 @@
       if (quoteEl) quoteEl.textContent = quotes[quoteIdx];
     }, 950);
 
-    // Typing "Focusly"
     const typeInterval = setInterval(() => {
       if (idx < word.length) {
         typedEl.textContent += word[idx];
         idx++;
       } else {
         clearInterval(typeInterval);
-        // 2.5 seconds after Focusly is typed, transition to 3D Mountain scene
         setTimeout(() => {
           clearInterval(bgInterval);
           overlay.classList.add('fade-out');
           setTimeout(() => {
             overlay.style.display = 'none';
           }, 900);
-        }, 2500);
+        }, 2400);
       }
     }, 115);
   }
@@ -140,9 +198,22 @@
     }
   }
 
-  function updateNavPills() {
+  function syncTopbar() {
+    const isLoggedIn = !!state.user && state.activeView !== 'login';
+    topbarEl.style.display = isLoggedIn ? 'flex' : 'none';
+    if (!isLoggedIn) return;
+
+    const topAvatar = document.getElementById('topbar-avatar');
+    if (topAvatar) {
+      topAvatar.src = state.user.avatarDataUrl || 'assets/sambhav-avatar.jpg';
+    }
+
     document.querySelectorAll('.pill-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.view === state.activeView);
+      const v = btn.dataset.view;
+      if (v === 'dsa' || v === 'flutter') {
+        btn.style.display = state.user.goals.includes(v) ? 'inline-block' : 'none';
+      }
     });
   }
 
@@ -157,8 +228,15 @@
   }
 
   function render() {
-    updateNavPills();
     cleanupSummit();
+    if (!state.user || state.activeView === 'login') {
+      syncTopbar();
+      mainEl.classList.add('summit-mode');
+      renderLogin();
+      return;
+    }
+
+    syncTopbar();
     if (state.activeView === 'home') {
       renderSummitHome();
     } else {
@@ -167,113 +245,250 @@
     }
   }
 
-  // ================= 3D MOUNTAIN SUMMIT + CHALLENGES POPUP =================
+  // ================= PUBLIC LOGIN / ONBOARDING PAGE (NO GOOGLE LOGIN) =================
+  function renderLogin() {
+    const existing = state.user || { name: '', email: '', goals: ['dsa', 'flutter'], avatarDataUrl: '' };
+    let selectedGoals = new Set(existing.goals && existing.goals.length ? existing.goals : ['dsa', 'flutter']);
+    let uploadedAvatar = existing.avatarDataUrl || '';
+
+    mainEl.innerHTML = `
+      <section class="login-screen">
+        <div class="login-card">
+          <div style="font-size:11px; font-family:var(--font-mono); color:var(--gold-accent); letter-spacing:0.12em; margin-bottom:6px;">
+            FOCUSLY &bull; DISTRACTION-FREE MISSION CONTROL
+          </div>
+          <h1>Start Your Mountain Climb</h1>
+          <p style="font-size:13px; color:var(--text-secondary); margin: 4px 0 18px;">
+            No Google login needed. Enter your details, choose your goal(s), and upload your photo to forge your 3D AI Avatar Robot.
+          </p>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="u-name">Full Name (appears on your Summit Certificate)</label>
+              <input id="u-name" class="form-input" type="text" required placeholder="e.g., Sambhav Yadav" value="${existing.name || ''}" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="u-email">Email Address</label>
+              <input id="u-email" class="form-input" type="email" required placeholder="you@example.com" value="${existing.email || ''}" />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Choose Your Goal (select either or both)</span>
+              <div class="goal-grid">
+                <label class="goal-option ${selectedGoals.has('dsa') ? 'selected' : ''}" data-goal="dsa">
+                  <input type="checkbox" value="dsa" ${selectedGoals.has('dsa') ? 'checked' : ''} style="accent-color:var(--dsa-accent);" />
+                  <div>
+                    <div style="font-size:13px; font-weight:700;">DSA Mastery</div>
+                    <div style="font-size:11px; color:var(--text-secondary);">Kunal + Striver A2Z</div>
+                  </div>
+                </label>
+
+                <label class="goal-option ${selectedGoals.has('flutter') ? 'selected' : ''}" data-goal="flutter">
+                  <input type="checkbox" value="flutter" ${selectedGoals.has('flutter') ? 'checked' : ''} style="accent-color:var(--flutter-accent);" />
+                  <div>
+                    <div style="font-size:13px; font-weight:700;">Flutter Dev</div>
+                    <div style="font-size:11px; color:var(--text-secondary);">Rivaan + Riverpod 2</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Upload Your Photo (creates your AI Avatar Robot)</span>
+              <div class="photo-upload-row">
+                <div class="avatar-preview-ring" id="avatar-preview-box">
+                  ${
+                    uploadedAvatar
+                      ? `<img src="${uploadedAvatar}" alt="AI Avatar Preview" />`
+                      : `<span style="font-size:22px;">🤖</span>`
+                  }
+                </div>
+                <div style="flex:1;">
+                  <input id="u-photo" type="file" accept="image/*" style="font-size:12px; color:var(--text-secondary); width:100%;" />
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                    Processed locally in your browser — never uploaded to any server.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn btn-flutter" style="width:100%; margin-top:8px; padding:13px;">
+              Forge AI Avatar &amp; Enter 3D Mountain &rarr;
+            </button>
+          </form>
+        </div>
+      </section>
+    `;
+
+    mainEl.querySelectorAll('.goal-option').forEach((card) => {
+      const cb = card.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', () => {
+        if (cb.checked) selectedGoals.add(cb.value);
+        else selectedGoals.delete(cb.value);
+        card.classList.toggle('selected', cb.checked);
+      });
+    });
+
+    document.getElementById('u-photo').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedAvatar = await generateRobotAvatarFromFile(file);
+        document.getElementById('avatar-preview-box').innerHTML = `<img src="${uploadedAvatar}" alt="AI Avatar Preview" />`;
+        showToast('AI Robot Avatar forged from your photo!');
+      } catch {
+        showToast('Could not process image, try another photo.');
+      }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('u-name').value.trim();
+      const email = document.getElementById('u-email').value.trim();
+      const goals = Array.from(selectedGoals);
+      if (!goals.length) {
+        showToast('Please select at least one goal (DSA or Flutter).');
+        return;
+      }
+      state.user = {
+        name,
+        email,
+        goals,
+        avatarDataUrl: uploadedAvatar || 'assets/sambhav-avatar.jpg'
+      };
+      state.activeView = 'home';
+      saveState();
+      render();
+    });
+  }
+
+  // ================= 3D BROWN HILL-STATION MOUNTAIN SUMMIT =================
   function renderSummitHome() {
+    const user = state.user;
+    const hasDsa = user.goals.includes('dsa');
+    const hasFlutter = user.goals.includes('flutter');
+
     const dsaStats = getCourseStats('dsa');
     const flStats = getCourseStats('flutter');
-    const overallPct = Math.round(((dsaStats.doneTasks + flStats.doneTasks) / Math.max(1, dsaStats.totalTasks + flStats.totalTasks)) * 100);
+
+    let totTasks = 0;
+    let doneTasks = 0;
+    if (hasDsa) { totTasks += dsaStats.totalTasks; doneTasks += dsaStats.doneTasks; }
+    if (hasFlutter) { totTasks += flStats.totalTasks; doneTasks += flStats.doneTasks; }
+    const overallPct = Math.round((doneTasks / Math.max(1, totTasks)) * 100);
+
+    const certGoalLabel = hasDsa && hasFlutter
+      ? 'DSA & Flutter Developer Internship Certificate'
+      : hasDsa
+      ? 'DSA & Algorithms Mastery Certificate'
+      : 'Paid Flutter Developer Internship Certificate';
 
     mainEl.classList.add('summit-mode');
     mainEl.innerHTML = `
       <div class="summit-scroll-container" id="summit-scroll">
         <canvas id="three-canvas"></canvas>
 
-        <!-- 3D HUD -->
         <div class="summit-hud">
           <div class="hud-card">
-            <h2>Sambhav's 3D Summit</h2>
+            <h2>${user.name}'s Hill-Station Summit</h2>
             <p>
-              Climb the mountain stairs step-by-step. At the summit awaits your
-              <strong style="color:var(--gold-accent)">Paid Flutter Internship Certificate</strong>.
-              Scroll down to reveal your Daily Challenges.
+              Your AI Avatar Robot climbs the mountain stairs as you progress. At the peak awaits your
+              <strong style="color:var(--gold-accent)">${certGoalLabel}</strong>.
             </p>
           </div>
 
           <div class="altitude-meter">
-            <img src="assets/sambhav-avatar.jpg" alt="Sambhav AI Avatar" />
+            <img src="${user.avatarDataUrl || 'assets/sambhav-avatar.jpg'}" alt="AI Avatar Robot" />
             <div>
-              <div style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted)">SUMMIT PROGRESS</div>
-              <div id="altitude-val" style="font-size:18px; font-weight:800; font-family:var(--font-mono); color:var(--flutter-accent)">
+              <div style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted)">SUMMIT ALTITUDE</div>
+              <div style="font-size:18px; font-weight:800; font-family:var(--font-mono); color:var(--gold-accent)">
                 ${overallPct}% CLIMBED
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Scroll Prompt -->
         <div id="scroll-hint" class="scroll-hint">
-          ↓ Scroll to Climb &amp; Reveal Challenges ↓
+          ↓ Scroll to Climb Mountain &amp; Open Challenges ↓
         </div>
 
-        <!-- Challenges Popup (Revealed on Scroll) -->
         <div id="challenges-popup-wrap" class="challenges-popup-wrap">
           <div class="challenges-popup">
             <div class="challenges-header">
               <div>
-                <div style="font-size:11px; font-family:var(--font-mono); color:var(--flutter-accent); letter-spacing:0.1em;">
-                  CHALLENGES ARENA &bull; ZERO DISTRACTIONS
+                <div style="font-size:11px; font-family:var(--font-mono); color:var(--gold-accent); letter-spacing:0.1em;">
+                  CHALLENGES SECTION &bull; ZERO DISTRACTIONS
                 </div>
-                <h2>Choose Your Active Challenge</h2>
+                <h2>Your Active Challenges</h2>
               </div>
               <button id="scroll-top-btn" class="ext-link-btn">↑ View 3D Mountain</button>
             </div>
 
             <div class="challenges-grid">
-              <!-- Challenge 1: DSA -->
-              <article class="challenge-card dsa">
-                <span class="course-badge dsa">Challenge 01 &bull; Java + Striver A2Z</span>
-                <h3 style="font-size:19px; font-weight:800;">DSA Mastery</h3>
-                <p style="font-size:13px; color:var(--text-secondary);">
-                  Kunal Kushwaha Java DSA videos synced with Striver A2Z questions.
-                  Direct free LeetCode &amp; GeeksforGeeks submission links (no ₹6K paywall).
-                </p>
-                <div class="progress-wrap">
-                  <div class="progress-meta">
-                    <span>${dsaStats.completedDays}/15 Days &bull; ${dsaStats.doneTasks}/${dsaStats.totalTasks} Qs</span>
-                    <span>${dsaStats.pct}%</span>
+              ${
+                hasDsa
+                  ? `
+                <article class="challenge-card dsa">
+                  <span class="course-badge dsa">Challenge 01 &bull; Java + Striver A2Z</span>
+                  <h3 style="font-size:19px; font-weight:800;">DSA Mastery</h3>
+                  <p style="font-size:13px; color:var(--text-secondary);">
+                    Kunal Kushwaha Java DSA videos synced with Striver A2Z questions.
+                    Direct free LeetCode &amp; GeeksforGeeks submission links.
+                  </p>
+                  <div class="progress-wrap">
+                    <div class="progress-meta">
+                      <span>${dsaStats.completedDays}/15 Days &bull; ${dsaStats.doneTasks}/${dsaStats.totalTasks} Qs</span>
+                      <span>${dsaStats.pct}%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill dsa" style="width:${dsaStats.pct}%"></div>
+                    </div>
                   </div>
-                  <div class="progress-track">
-                    <div class="progress-fill dsa" style="width:${dsaStats.pct}%"></div>
-                  </div>
-                </div>
-                <button class="primary-btn btn-dsa" data-open-course="dsa" style="margin-top:auto;">
-                  ${dsaStats.completedDays > 0 ? `Resume DSA Day ${state.activeDay.dsa}` : 'Start DSA Challenge'} &rarr;
-                </button>
-              </article>
+                  <button class="primary-btn btn-dsa" data-open-course="dsa" style="margin-top:auto;">
+                    ${dsaStats.completedDays > 0 ? `Resume DSA Day ${state.activeDay.dsa}` : 'Start DSA Challenge'} &rarr;
+                  </button>
+                </article>
+              `
+                  : ''
+              }
 
-              <!-- Challenge 2: Flutter Development -->
-              <article class="challenge-card flutter">
-                <span class="course-badge flutter">Challenge 02 &bull; 6-Month Internship</span>
-                <h3 style="font-size:19px; font-weight:800;">Flutter Development</h3>
-                <p style="font-size:13px; color:var(--text-secondary);">
-                  Rivaan Ranawat 20-hr Dart &amp; Flutter course with exact timestamp jumps,
-                  Flutter 3.24–3.29+ deprecation fixes, practical problems, and Riverpod 2.
-                </p>
-                <div class="progress-wrap">
-                  <div class="progress-meta">
-                    <span>${flStats.completedDays}/15 Days &bull; ${flStats.doneTasks}/${flStats.totalTasks} Tasks</span>
-                    <span>${flStats.pct}%</span>
+              ${
+                hasFlutter
+                  ? `
+                <article class="challenge-card flutter">
+                  <span class="course-badge flutter">Challenge 02 &bull; App Development</span>
+                  <h3 style="font-size:19px; font-weight:800;">Flutter Development</h3>
+                  <p style="font-size:13px; color:var(--text-secondary);">
+                    Rivaan Ranawat 20-hr Dart &amp; Flutter course with exact timestamp jumps,
+                    Flutter 3.24–3.29+ updates, practical problems, and Riverpod 2.
+                  </p>
+                  <div class="progress-wrap">
+                    <div class="progress-meta">
+                      <span>${flStats.completedDays}/15 Days &bull; ${flStats.doneTasks}/${flStats.totalTasks} Tasks</span>
+                      <span>${flStats.pct}%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill flutter" style="width:${flStats.pct}%"></div>
+                    </div>
                   </div>
-                  <div class="progress-track">
-                    <div class="progress-fill flutter" style="width:${flStats.pct}%"></div>
-                  </div>
-                </div>
-                <button class="primary-btn btn-flutter" data-open-course="flutter" style="margin-top:auto;">
-                  ${flStats.completedDays > 0 ? `Resume Flutter Day ${state.activeDay.flutter}` : 'Start Flutter Challenge'} &rarr;
-                </button>
-              </article>
+                  <button class="primary-btn btn-flutter" data-open-course="flutter" style="margin-top:auto;">
+                    ${flStats.completedDays > 0 ? `Resume Flutter Day ${state.activeDay.flutter}` : 'Start Flutter Challenge'} &rarr;
+                  </button>
+                </article>
+              `
+                  : ''
+              }
             </div>
 
             <div class="summit-cert-banner">
               <div>
-                <strong style="color:var(--gold-accent); font-size:14px;">Summit Goal: Paid Flutter Internship Certificate</strong>
+                <strong style="color:var(--gold-accent); font-size:14px;">Summit Certificate: ${certGoalLabel}</strong>
                 <div style="font-size:12px; color:var(--text-secondary);">
-                  Kunal Kushwaha (Free) for Java+Core DSA &bull; Striver Free YT for Graphs/DP &bull; Rivaan Ranawat + Riverpod 2 for Flutter
+                  Logged in as ${user.name} (${user.email}) &bull; Sequential lock active
                 </div>
               </div>
-              <span style="font-family:var(--font-mono); font-size:12px; color:var(--gold-accent); font-weight:700;">
-                180-DAY MISSION
-              </span>
+              <button id="edit-profile-inline" class="ext-link-btn">Edit Goal / Photo</button>
             </div>
           </div>
         </div>
@@ -282,7 +497,7 @@
 
     const canvasEl = document.getElementById('three-canvas');
     if (window.Focusly3D) {
-      window.Focusly3D.init(canvasEl);
+      window.Focusly3D.init(canvasEl, user);
     }
 
     const popupWrap = document.getElementById('challenges-popup-wrap');
@@ -310,6 +525,12 @@
 
     document.getElementById('scroll-top-btn').addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('edit-profile-inline').addEventListener('click', () => {
+      state.activeView = 'login';
+      saveState();
+      render();
     });
 
     mainEl.querySelectorAll('[data-open-course]').forEach((btn) => {
@@ -451,7 +672,7 @@
           currentVideoSeek = null;
           showToast(`Day ${dayObj.day} completed! Day ${dayObj.day + 1} unlocked.`);
         } else {
-          showToast(`Congratulations Sambhav! You completed the 15-Day ${courseId.toUpperCase()} Challenge!`);
+          showToast(`Congratulations! You completed the 15-Day ${courseId.toUpperCase()} Challenge!`);
         }
         saveState();
         renderCourse(courseId);
@@ -673,6 +894,12 @@
   // Topbar navigation
   document.getElementById('nav-home').addEventListener('click', () => {
     state.activeView = 'home';
+    saveState();
+    render();
+  });
+
+  document.getElementById('nav-profile').addEventListener('click', () => {
+    state.activeView = 'login';
     saveState();
     render();
   });
