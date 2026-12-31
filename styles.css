@@ -1737,3 +1737,60 @@ body[data-track="flutter"] .project-card::before,
   opacity: 0;
   transform: translateY(4px);
 }
+
+/* ============================================================================
+   TASK 01 THIRD FIX — NON-OVERLAPPING WORDMARK + VIBRANT TRANSLUCENT GLASS
+   ========================================================================== */
+.intro-overlay {
+  background: transparent !important;
+  justify-content: flex-start !important;
+  padding-top: clamp(22px, 5vh, 48px) !important;
+}
+
+.intro-overlay .intro-wordmark .wordmark-text {
+  font-size: clamp(2.8rem, 7.5vw, 5.2rem) !important;
+}
+
+.reg-bg-stage .intro-slide {
+  filter: saturate(1.05) brightness(0.88) !important;
+  background-position: center 62% !important;
+}
+
+.reg-bg-stage .intro-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 6, 20, 0.84) 0%,
+    rgba(8, 6, 20, 0.36) 28%,
+    rgba(8, 6, 20, 0.14) 55%,
+    rgba(8, 6, 20, 0.38) 100%
+  ) !important;
+}
+
+.modal-root:has(.reg) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.modal:has(.reg) {
+  background: rgba(24, 18, 52, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border: 1px solid rgba(196, 181, 253, 0.32) !important;
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+.modal:has(.reg) .goal-card {
+  background: rgba(16, 12, 36, 0.56) !important;
+  border-color: rgba(196, 181, 253, 0.22) !important;
+}
+
+.modal:has(.reg) .goal-card.is-on {
+  background: rgba(124, 108, 246, 0.28) !important;
+  border-color: #c4b5fd !important;
+}
+
+.modal:has(.reg) .field input[type="text"],
+.modal:has(.reg) .field input[type="email"] {
+  background: rgba(10, 8, 24, 0.68) !important;
+  border-color: rgba(196, 181, 253, 0.28) !important;
+}

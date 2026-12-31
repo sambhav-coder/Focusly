@@ -148,8 +148,29 @@
       idx++;
     }
     paintSlide();
-    const id = setInterval(() => { if (!D.hidden) paintSlide(); }, REDUCED ? 999999 : 1600);
+    const id = setInterval(() => { if (!D.hidden) paintSlide(); }, REDUCED ? 999999 : 2200);
     return { stop: () => clearInterval(id), index: () => idx };
+  }
+
+  let sharedBgCycle = null;
+
+  function ensureSharedBg() {
+    const stage = $('reg-bg-stage');
+    if (!stage) return null;
+    stage.hidden = false;
+    if (!sharedBgCycle) {
+      sharedBgCycle = startSlideCycle(stage, 0);
+    }
+    return stage;
+  }
+
+  function stopSharedBg() {
+    if (sharedBgCycle) {
+      sharedBgCycle.stop();
+      sharedBgCycle = null;
+    }
+    const stage = $('reg-bg-stage');
+    if (stage) stage.hidden = true;
   }
 
   async function playIntro() {
@@ -168,6 +189,8 @@
       await Promise.race([D.fonts.load('400 72px "Yellowtail"'), sleep(750)]);
     }
 
+    ensureSharedBg();
+
     overlay.hidden = false;
     overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.remove('is-done');
@@ -176,27 +199,17 @@
 
     let resolveFn;
     const done = new Promise(r => { resolveFn = r; });
-    const bgCycle = startSlideCycle(overlay, 0);
-
-    const regBg = $('reg-bg-stage');
-    if (regBg && !st().user) {
-      regBg.hidden = false;
-      const firstSlide = regBg.querySelector('.intro-slide');
-      if (firstSlide) firstSlide.style.backgroundImage = 'url("' + INTRO_SLIDES[bgCycle.index() % INTRO_SLIDES.length].file + '")';
-    }
 
     const finish = () => {
       if (introAborted) return;
       introAborted = true;
-      const nextIdx = bgCycle.index();
-      bgCycle.stop();
-      if (regBg && !st().user) regBg.dataset.nextIdx = String(nextIdx);
       overlay.classList.add('is-done');
       D.body.classList.remove('intro-active');
       setTimeout(() => {
         overlay.hidden = true;
         overlay.setAttribute('aria-hidden', 'true');
       }, REDUCED ? 0 : 750);
+      if (st().user) stopSharedBg();
       store().update(s => { s.ui.introSeen = true; });
       resolveFn();
     };
@@ -270,19 +283,9 @@
     const box = h('<div class="reg"></div>');
     openModal(box, { label: 'Register with the AIMERS board', wide: true });
 
-    // Continue motivational quote wallpaper slideshow behind registration
-    const regBg = $('reg-bg-stage');
-    let regBgCycle = null;
-    if (regBg) {
-      regBg.hidden = false;
-      const startAt = Number(regBg.dataset.nextIdx || 1);
-      regBgCycle = startSlideCycle(regBg, startAt);
-    }
-
-    const cleanupRegStage = () => {
-      if (regBgCycle) { regBgCycle.stop(); regBgCycle = null; }
-      if (regBg) regBg.hidden = true;
-    };
+    // Keep the exact same motivational quote wallpaper slideshow running seamlessly behind registration
+    ensureSharedBg();
+    const cleanupRegStage = () => { stopSharedBg(); };
 
     function paint() {
       box.innerHTML =
