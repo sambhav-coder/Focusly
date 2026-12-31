@@ -874,6 +874,11 @@
       const btn = e.target.closest('[data-select-track]');
       if (btn) {
         selectedTrack = btn.getAttribute('data-select-track');
+        if (selectedTrack === 'dsa' && window.FocuslyApp && FocuslyApp.goPath) {
+          closeChallenges();
+          FocuslyApp.goPath('/dsa');
+          return;
+        }
         const oldPanel = section.querySelector('#m2d-challenges-panel');
         if (oldPanel) {
           const tmp = document.createElement('div');

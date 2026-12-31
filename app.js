@@ -574,6 +574,7 @@
       const top = $('topbar');
       if (top) top.hidden = true;
       destroyMountain();
+      if (window.FocuslyDSA && FocuslyDSA.clearNotesCache) FocuslyDSA.clearNotesCache();
       const main = $('main-content');
       if (main) main.innerHTML = '';
       setPath('/', true);
@@ -610,16 +611,30 @@
   }
 
   /* =============================================================== ROUTER */
-  function go(name, params, skipPush) {
-    params = params || {};
+  let currentPath = '/dashboard';
+
+  function goPath(path, skipPush) {
     const user = st().user;
     if (!user) {
       showWelcomeAuth();
       return;
     }
-    route = { name: 'home', params: params };
-    if (!skipPush) setPath('/dashboard');
+    const clean = String(path || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+    const hasDsa = Array.isArray(user.goals) && user.goals.indexOf('dsa') >= 0;
+
+    if (clean.indexOf('/dsa') === 0 && !hasDsa) {
+      currentPath = '/dashboard';
+    } else {
+      currentPath = clean;
+    }
+
+    if (!skipPush) setPath(currentPath);
     paint();
+  }
+
+  function go(name, params, skipPush) {
+    if (name === 'dsa') return goPath('/dsa', skipPush);
+    return goPath('/dashboard', skipPush);
   }
 
   function paint() {
@@ -628,9 +643,32 @@
       showWelcomeAuth();
       return;
     }
+    const main = $('main-content');
+    syncTopbar();
+
+    if (currentPath.indexOf('/dsa/room/') === 0 && window.FocuslyDSA) {
+      destroyMountain();
+      const itemId = decodeURIComponent(currentPath.slice('/dsa/room/'.length));
+      document.title = 'Focusly — Learning Room';
+      FocuslyDSA.renderLearningRoom(main, itemId);
+      return;
+    }
+    if (currentPath.indexOf('/dsa/module/') === 0 && window.FocuslyDSA) {
+      destroyMountain();
+      const modSlug = decodeURIComponent(currentPath.slice('/dsa/module/'.length));
+      document.title = 'Focusly — DSA Module';
+      FocuslyDSA.renderModule(main, modSlug);
+      return;
+    }
+    if (currentPath === '/dsa' && window.FocuslyDSA) {
+      destroyMountain();
+      document.title = 'Focusly — DSA Roadmap';
+      FocuslyDSA.renderRoadmap(main);
+      return;
+    }
+
     D.body.removeAttribute('data-track');
     mountMountain();
-    syncTopbar();
     updateTitle();
   }
 
@@ -659,8 +697,14 @@
     const nav = $('topbar');
     nav && nav.addEventListener('click', e => {
       if (e.target.closest('#nav-logout')) { logout(); return; }
+      if (e.target.closest('#nav-home')) { goPath('/dashboard'); return; }
       if (e.target.closest('#nav-challenges')) {
-        if (window.FocuslyMountain2D && FocuslyMountain2D.openChallenges) {
+        if (currentPath !== '/dashboard') {
+          goPath('/dashboard');
+          setTimeout(() => {
+            if (window.FocuslyMountain2D && FocuslyMountain2D.openChallenges) FocuslyMountain2D.openChallenges();
+          }, 80);
+        } else if (window.FocuslyMountain2D && FocuslyMountain2D.openChallenges) {
           FocuslyMountain2D.openChallenges();
         }
       }
@@ -681,6 +725,9 @@
     const session = await sessionPromise;
     if (session && session.user) {
       await completeAuthSession(session);
+      if (initialPath.indexOf('/dsa') === 0) {
+        goPath(initialPath, true);
+      }
       return;
     }
 
@@ -697,12 +744,12 @@
       else showWelcomeAuth(true);
       return;
     }
-    go('home', {}, true);
+    goPath(p === '/' ? '/dashboard' : p, true);
   });
 
   function onRegistered() {
     stopSharedBg();
-    go('home', {});
+    goPath('/dashboard');
   }
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
@@ -711,8 +758,9 @@
   /* small public surface for debugging / console */
   window.FocuslyApp = {
     go: go,
+    goPath: goPath,
     logout: logout,
     replayIntro: () => { introAborted = false; return playIntro(2500); },
-    route: () => route
+    route: () => ({ path: currentPath })
   };
 })();

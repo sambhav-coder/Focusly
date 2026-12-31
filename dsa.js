@@ -1,0 +1,480 @@
+/* ============================================================================
+   FOCUSLY · dsa.js
+   Phase 2: Official Striver A2Z DSA Roadmap, Module/Subsection Detail,
+   Learning Room (Embedded YouTube Player + Personal Notes via focusly.lessons),
+   External Platform Links, and Focusly AI Visual Placeholder.
+   Primary Data Source: data/dsa-catalog.json
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const DSA = {};
+  let catalogPromise = null;
+  let cachedCatalog = null;
+  let notesCache = {};
+  let notesLoaded = false;
+
+  const MODULE_ACCENTS = [
+    '#3b82f6', '#06b6d4', '#8b5cf6', '#10b981', '#f59e0b',
+    '#ec4899', '#6366f1', '#14b8a6', '#f97316', '#84cc16',
+    '#0ea5e9', '#a855f7', '#22c55e', '#eab308', '#ef4444',
+    '#38bdf8', '#2563eb', '#34d399', '#f472b6', '#fbbf24'
+  ];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function loadCatalog() {
+    if (cachedCatalog) return Promise.resolve(cachedCatalog);
+    if (!catalogPromise) {
+      catalogPromise = fetch('/data/dsa-catalog.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Failed to load DSA catalog (' + r.status + ')');
+          return r.json();
+        })
+        .then(function (json) {
+          cachedCatalog = json;
+          return json;
+        });
+    }
+    return catalogPromise;
+  }
+
+  async function ensureNotesLoaded() {
+    if (notesLoaded) return notesCache;
+    if (window.FocuslyCloud && FocuslyCloud.loadLessonNotes) {
+      const res = await FocuslyCloud.loadLessonNotes('dsa');
+      if (res && res.ok) {
+        notesCache = res.notes || {};
+        notesLoaded = true;
+      }
+    }
+    return notesCache;
+  }
+
+  function buildModuleIndex(catalog) {
+    const map = new Map();
+    (catalog.items || []).forEach(function (it) {
+      if (!map.has(it.module_order)) {
+        const slug = it.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        map.set(it.module_order, {
+          order: it.module_order,
+          name: it.module_name,
+          slug: slug,
+          accent: MODULE_ACCENTS[(it.module_order - 1) % MODULE_ACCENTS.length],
+          subsections: new Map(),
+          counts: { theory: 0, question: 0, contest: 0, total: 0 }
+        });
+      }
+      const mod = map.get(it.module_order);
+      mod.counts.total++;
+      if (mod.counts[it.item_type] != null) mod.counts[it.item_type]++;
+
+      const subKey = it.subsection_order + '::' + (it.subsection_name || 'Contests & Assessments');
+      if (!mod.subsections.has(subKey)) {
+        mod.subsections.set(subKey, {
+          order: it.subsection_order,
+          name: it.subsection_name || 'Contests & Assessments',
+          items: []
+        });
+      }
+      mod.subsections.get(subKey).items.push(it);
+    });
+
+    return Array.from(map.values()).sort(function (a, b) { return a.order - b.order; });
+  }
+
+  function platformIconSvg(platform) {
+    if (platform === 'LeetCode') {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>';
+    }
+    if (platform === 'GeeksforGeeks') {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M8 12h2M14 12h2"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>';
+  }
+
+  function youtubeIconSvg() {
+    return '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+  }
+
+  function aiPlaceholderHtml() {
+    return '' +
+      '<div class="dsa-ai-placeholder" title="Focusly AI — Coming Soon" aria-label="Focusly AI visual placeholder">' +
+      '  <svg viewBox="0 0 64 64" class="dsa-ai-brain" aria-hidden="true">' +
+      '    <path d="M31 12c-4.4 0-8 3-9 7-3.6.9-6.3 4.1-6.3 8 0 1.6.5 3.1 1.4 4.3-1.6 1.5-2.6 3.6-2.6 6 0 4.4 3.6 8 8 8 .6 2.6 2.9 4.6 5.7 4.9V54h3.4v-4.2c1-.2 1.9-.6 2.7-1.2V54H39v-6.4c2.6-1.6 4.2-4.5 4.2-7.7 0-1.4-.3-2.7-.9-3.9 1.3-1.4 2.1-3.3 2.1-5.4 0-3.3-2.1-6.1-5.1-7.2-.7-3.6-3.9-6.3-7.8-6.3-1 0-2 .2-2.9.5-.6-.4-1.3-.6-2-.6z"/>' +
+      '  </svg>' +
+      '</div>';
+  }
+
+  function navTo(path) {
+    if (window.FocuslyApp && FocuslyApp.goPath) {
+      FocuslyApp.goPath(path);
+    }
+  }
+
+  /* ==============================================================
+     1. MAIN 2.5D DSA ROADMAP (/dsa)
+     ============================================================== */
+  DSA.renderRoadmap = async function (container) {
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Striver A2Z DSA Roadmap…</p></section>';
+    try {
+      const catalog = await loadCatalog();
+      const modules = buildModuleIndex(catalog);
+
+      const cardsHtml = modules.map(function (m, idx) {
+        const subCount = Array.from(m.subsections.values()).filter(function (s) { return s.order > 0; }).length;
+        const isLast = idx === modules.length - 1;
+        return '' +
+          '<div class="dsa-node-wrap">' +
+          '  <button type="button" class="dsa-module-card" data-module-slug="' + esc(m.slug) + '" style="--mod-accent:' + esc(m.accent) + '">' +
+          '    <div class="dsa-module-top">' +
+          '      <span class="dsa-module-num">MODULE ' + String(m.order).padStart(2, '0') + '</span>' +
+          '      <span class="dsa-module-subs">' + subCount + ' ' + (subCount === 1 ? 'subsection' : 'subsections') + '</span>' +
+          '    </div>' +
+          '    <h2 class="dsa-module-title">' + esc(m.name) + '</h2>' +
+          '    <div class="dsa-module-meta">' +
+          (m.counts.theory ? '<span class="dsa-chip dsa-chip--theory">' + m.counts.theory + ' theory</span>' : '') +
+          (m.counts.question ? '<span class="dsa-chip dsa-chip--question">' + m.counts.question + ' questions</span>' : '') +
+          (m.counts.contest ? '<span class="dsa-chip dsa-chip--contest">' + m.counts.contest + ' contest</span>' : '') +
+          '    </div>' +
+          '  </button>' +
+          (isLast ? '' : '<div class="dsa-arrow" aria-hidden="true">→</div>') +
+          '</div>';
+      }).join('');
+
+      container.innerHTML =
+        '<section class="dsa-shell dsa-roadmap-page" aria-label="DSA Roadmap">' +
+        '  <header class="dsa-header">' +
+        '    <div>' +
+        '      <button type="button" class="dsa-back-btn" id="dsa-back-mountain">← Back to Mountain</button>' +
+        '      <span class="dsa-eyebrow">STRIVER\'S A2Z DSA SHEET · 20 MODULES · 511 ITEMS</span>' +
+        '      <h1 class="dsa-title">DSA with Java Roadmap</h1>' +
+        '      <p class="dsa-subtitle">Select any module to explore its subsections, theory lectures, TakeUForward practice problems, and personal notes.</p>' +
+        '    </div>' +
+        '  </header>' +
+        '  <div class="dsa-roadmap-grid">' + cardsHtml + '</div>' +
+        '</section>';
+
+      container.querySelector('#dsa-back-mountain').addEventListener('click', function () {
+        navTo('/dashboard');
+      });
+
+      container.querySelector('.dsa-roadmap-grid').addEventListener('click', function (e) {
+        const card = e.target.closest('[data-module-slug]');
+        if (!card) return;
+        navTo('/dsa/module/' + card.getAttribute('data-module-slug'));
+      });
+    } catch (err) {
+      container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
+    }
+  };
+
+  /* ==============================================================
+     2. MODULE & SUBSECTION DETAIL (/dsa/module/<slug>)
+     ============================================================== */
+  DSA.renderModule = async function (container, moduleSlug) {
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading module…</p></section>';
+    try {
+      const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
+      const modules = buildModuleIndex(catalog);
+      const mod = modules.find(function (m) { return m.slug === moduleSlug; }) || modules[0];
+      if (!mod) throw new Error('Module not found.');
+
+      const subsections = Array.from(mod.subsections.values()).sort(function (a, b) {
+        if (a.order === 0) return 1;
+        if (b.order === 0) return -1;
+        return a.order - b.order;
+      });
+
+      const sectionsHtml = subsections.map(function (sub) {
+        const rowsHtml = sub.items.sort(function (a, b) { return a.item_order - b.item_order; }).map(function (it) {
+          const isQuestion = it.item_type === 'question';
+          const hasVideos = it.resources && it.resources.videos && it.resources.videos.length > 0;
+          const platforms = (it.resources && it.resources.platforms) || [];
+          const hasNote = !!(notes[it.id]);
+
+          const titleEl = isQuestion
+            ? '<a class="dsa-item-link" href="' + esc(it.official_source_url) + '" target="_blank" rel="noopener noreferrer" title="Practice on TakeUForward">' + esc(it.item_title) + '</a>'
+            : '<button type="button" class="dsa-item-link dsa-item-link--btn" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
+
+          const platformBtns = platforms.map(function (p) {
+            return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + esc(p.platform) + '" aria-label="Open on ' + esc(p.platform) + '">' +
+              platformIconSvg(p.platform) +
+              '</a>';
+          }).join('');
+
+          const ytBtn = hasVideos
+            ? '<button type="button" class="dsa-yt-btn" data-open-room="' + esc(it.id) + '" title="Watch video inside Focusly (' + it.resources.videos.length + ')" aria-label="Watch video inside Focusly">' +
+              youtubeIconSvg() +
+              '</button>'
+            : '';
+
+          const roomBtn = '<button type="button" class="dsa-room-btn' + (hasNote ? ' has-note' : '') + '" data-open-room="' + esc(it.id) + '" title="Open Learning Room & Personal Notes">' +
+            (hasNote ? 'Notes •' : 'Room') +
+            '</button>';
+
+          return '' +
+            '<li class="dsa-item-row">' +
+            '  <div class="dsa-item-main">' +
+            '    <span class="dsa-type-badge dsa-type-badge--' + esc(it.item_type) + '">' + esc(it.item_type.toUpperCase()) + '</span>' +
+            titleEl +
+            '  </div>' +
+            '  <div class="dsa-item-actions">' +
+            platformBtns +
+            ytBtn +
+            roomBtn +
+            '  </div>' +
+            '</li>';
+        }).join('');
+
+        return '' +
+          '<section class="dsa-subsection" style="--mod-accent:' + esc(mod.accent) + '">' +
+          '  <header class="dsa-sub-head">' +
+          '    <h2>' + (sub.order > 0 ? esc(mod.order + '.' + sub.order + ' ') : '') + esc(sub.name) + '</h2>' +
+          '    <span class="dsa-sub-count">' + sub.items.length + ' items</span>' +
+          '  </header>' +
+          '  <ul class="dsa-item-list">' + rowsHtml + '</ul>' +
+          '</section>';
+      }).join('');
+
+      container.innerHTML =
+        '<section class="dsa-shell dsa-module-page" aria-label="' + esc(mod.name) + '">' +
+        '  <header class="dsa-header">' +
+        '    <button type="button" class="dsa-back-btn" id="dsa-back-roadmap">← All 20 Modules</button>' +
+        '    <span class="dsa-eyebrow" style="color:' + esc(mod.accent) + '">MODULE ' + String(mod.order).padStart(2, '0') + '</span>' +
+        '    <h1 class="dsa-title">' + esc(mod.name) + '</h1>' +
+        '    <p class="dsa-subtitle">Click a question title to practice on TakeUForward, a platform logo to open LeetCode/GFG/Code360, or the YouTube / Room button to study inside Focusly.</p>' +
+        '  </header>' +
+        '  <div class="dsa-subsections">' + sectionsHtml + '</div>' +
+        '</section>';
+
+      container.querySelector('#dsa-back-roadmap').addEventListener('click', function () {
+        navTo('/dsa');
+      });
+
+      container.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-open-room]');
+        if (!btn) return;
+        navTo('/dsa/room/' + btn.getAttribute('data-open-room'));
+      });
+    } catch (err) {
+      container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
+    }
+  };
+
+  /* ==============================================================
+     3. LEARNING ROOM (/dsa/room/<id>)
+     ============================================================== */
+  DSA.renderLearningRoom = async function (container, itemId) {
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Opening Learning Room…</p></section>';
+    try {
+      const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
+      const item = (catalog.items || []).find(function (i) { return i.id === itemId; });
+      if (!item) throw new Error('Learning item not found: ' + itemId);
+
+      const modSlug = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const videos = (item.resources && item.resources.videos) || [];
+      const platforms = (item.resources && item.resources.platforms) || [];
+      let activeVideoIdx = 0;
+      let isFullscreen = false;
+      let saveTimer = null;
+
+      function embedUrlFor(v) {
+        if (!v || !v.video_id) return '';
+        let start = '';
+        const tm = String(v.url || '').match(/[?&]t=(\d+)/);
+        if (tm) start = '&start=' + tm[1];
+        return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.video_id) + '?rel=0' + start;
+      }
+
+      const videoTabsHtml = videos.map(function (v, idx) {
+        return '<button type="button" class="dsa-inst-tab' + (idx === 0 ? ' is-active' : '') + '" data-vid-idx="' + idx + '">' +
+          '<span class="dsa-inst-name">' + esc(v.instructor) + '</span>' +
+          '<span class="dsa-inst-title">' + esc(v.title) + '</span>' +
+          '</button>';
+      }).join('');
+
+      const activeVid = videos[0] || null;
+      const playerHtml = activeVid
+        ? '<div class="dsa-player-card" id="dsa-player-card">' +
+          '  <div class="dsa-player-toolbar">' +
+          '    <div>' +
+          '      <span class="dsa-inst-badge" id="dsa-active-inst">' + esc(activeVid.instructor) + '</span>' +
+          '      <span class="dsa-vid-title" id="dsa-active-vtitle">' + esc(activeVid.title) + '</span>' +
+          '    </div>' +
+          '    <button type="button" class="btn btn--mini dsa-mode-btn" id="dsa-toggle-fullscreen">Fullscreen Mode</button>' +
+          '  </div>' +
+          '  <div class="dsa-iframe-wrap">' +
+          '    <iframe id="dsa-yt-iframe" src="' + esc(embedUrlFor(activeVid)) + '" title="' + esc(activeVid.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+          '  </div>' +
+          (videos.length > 1 ? '<div class="dsa-inst-tabs" id="dsa-inst-tabs">' + videoTabsHtml + '</div>' : '') +
+          '</div>'
+        : '<div class="dsa-player-card dsa-player-card--empty">' +
+          '  <span class="dsa-eyebrow">NO EMBEDDED LECTURE AVAILABLE</span>' +
+          '  <p>No verified YouTube lecture is mapped for this item yet. Use the official resource link and personal notes editor.</p>' +
+          '</div>';
+
+      const platformLinksHtml = platforms.map(function (p) {
+        return '<a class="dsa-ext-pill" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' +
+          platformIconSvg(p.platform) + '<span>' + esc(p.platform) + '</span></a>';
+      }).join('');
+
+      const infoCardHtml =
+        '<div class="dsa-info-card">' +
+        '  <div class="dsa-info-top">' +
+        '    <span class="dsa-type-badge dsa-type-badge--' + esc(item.item_type) + '">' + esc(item.item_type.toUpperCase()) + '</span>' +
+        '    <span class="dsa-info-sub">' + esc(item.module_name) + (item.subsection_name ? ' · ' + esc(item.subsection_name) : '') + '</span>' +
+        '  </div>' +
+        '  <h1 class="dsa-room-title">' + esc(item.item_title) + '</h1>' +
+        '  <p class="dsa-room-desc">' +
+        (item.description ? esc(item.description) : (
+          item.item_type === 'theory'
+            ? 'Study this core concept from the official TakeUForward resource and capture your key takeaways in your personal notes.'
+            : 'Attempt this problem on the official TakeUForward practice IDE or a verified external platform, and record your intuition and complexity notes.'
+        )) +
+        '  </p>' +
+        '  <div class="dsa-room-links">' +
+        '    <a class="btn btn--primary" href="' + esc(item.official_source_url) + '" target="_blank" rel="noopener noreferrer">' +
+        (item.item_type === 'question' ? 'Practice on TakeUForward →' : 'Open Official TakeUForward Resource →') +
+        '    </a>' +
+        platformLinksHtml +
+        '  </div>' +
+        '</div>';
+
+      const initialNote = notes[item.id] || '';
+      const notesHtml =
+        '<aside class="dsa-notes-card" aria-label="Personal Notes">' +
+        '  <div class="dsa-notes-head">' +
+        '    <div>' +
+        '      <span class="dsa-eyebrow">PERSONAL NOTES</span>' +
+        '      <h2>Study Notes</h2>' +
+        '    </div>' +
+        '    <span class="dsa-notes-status" id="dsa-notes-status">' + (initialNote ? 'Loaded from Supabase' : 'Ready') + '</span>' +
+        '  </div>' +
+        '  <textarea id="dsa-notes-textarea" class="dsa-notes-textarea" placeholder="Write your intuition, edge cases, Java code snippets, and time/space complexity notes…">' + esc(initialNote) + '</textarea>' +
+        '  <div class="dsa-notes-actions">' +
+        '    <button type="button" class="btn btn--primary" id="dsa-notes-save">Save Notes</button>' +
+        '    <button type="button" class="btn btn--mini dsa-notes-del" id="dsa-notes-delete">Delete Notes</button>' +
+        '  </div>' +
+        '</aside>';
+
+      container.innerHTML =
+        '<section class="dsa-shell dsa-room-page" aria-label="Learning Room">' +
+        '  <div class="dsa-room-breadcrumb">' +
+        '    <button type="button" class="dsa-back-btn" id="dsa-room-back-mod">← ' + esc(item.module_name) + '</button>' +
+        '    <button type="button" class="dsa-back-btn" id="dsa-room-back-all">All Modules</button>' +
+        '  </div>' +
+        '  <div class="dsa-room-split" id="dsa-room-split">' +
+        '    <div class="dsa-room-left">' + infoCardHtml + playerHtml + '</div>' +
+        '    <div class="dsa-room-right">' + notesHtml + '</div>' +
+        '  </div>' +
+        aiPlaceholderHtml() +
+        '</section>';
+
+      container.querySelector('#dsa-room-back-mod').addEventListener('click', function () {
+        navTo('/dsa/module/' + modSlug);
+      });
+      container.querySelector('#dsa-room-back-all').addEventListener('click', function () {
+        navTo('/dsa');
+      });
+
+      // Instructor video switching inside embedded player
+      const tabs = container.querySelector('#dsa-inst-tabs');
+      if (tabs) {
+        tabs.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-vid-idx]');
+          if (!btn) return;
+          activeVideoIdx = Number(btn.getAttribute('data-vid-idx')) || 0;
+          const v = videos[activeVideoIdx];
+          if (!v) return;
+          const iframe = container.querySelector('#dsa-yt-iframe');
+          const instEl = container.querySelector('#dsa-active-inst');
+          const titleEl = container.querySelector('#dsa-active-vtitle');
+          if (iframe) iframe.src = embedUrlFor(v);
+          if (instEl) instEl.textContent = v.instructor;
+          if (titleEl) titleEl.textContent = v.title;
+          Array.prototype.forEach.call(tabs.querySelectorAll('.dsa-inst-tab'), function (el, i) {
+            el.classList.toggle('is-active', i === activeVideoIdx);
+          });
+        });
+      }
+
+      // Compact / Fullscreen mode toggle
+      const fsBtn = container.querySelector('#dsa-toggle-fullscreen');
+      const playerCard = container.querySelector('#dsa-player-card');
+      if (fsBtn && playerCard) {
+        fsBtn.addEventListener('click', function () {
+          isFullscreen = !isFullscreen;
+          playerCard.classList.toggle('is-fullscreen', isFullscreen);
+          fsBtn.textContent = isFullscreen ? 'Compact Mode' : 'Fullscreen Mode';
+        });
+      }
+
+      // Personal Notes Persistence (focusly.lessons via FocuslyCloud)
+      const textarea = container.querySelector('#dsa-notes-textarea');
+      const statusEl = container.querySelector('#dsa-notes-status');
+      const saveBtn = container.querySelector('#dsa-notes-save');
+      const delBtn = container.querySelector('#dsa-notes-delete');
+
+      async function persistNotes(text) {
+        if (statusEl) statusEl.textContent = 'Saving…';
+        if (window.FocuslyCloud && FocuslyCloud.saveLessonNote) {
+          const res = await FocuslyCloud.saveLessonNote('dsa', item.id, text);
+          if (res && res.ok) {
+            notesCache[item.id] = text;
+            if (statusEl) statusEl.textContent = text ? 'Saved to Supabase ✓' : 'Notes cleared';
+            return;
+          }
+          if (statusEl) statusEl.textContent = 'Save failed: ' + (res && res.reason ? res.reason : 'error');
+        }
+      }
+
+      if (textarea) {
+        textarea.addEventListener('input', function () {
+          if (statusEl) statusEl.textContent = 'Unsaved changes…';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(function () {
+            persistNotes(textarea.value);
+          }, 900);
+        });
+      }
+
+      if (saveBtn && textarea) {
+        saveBtn.addEventListener('click', function () {
+          clearTimeout(saveTimer);
+          persistNotes(textarea.value);
+        });
+      }
+
+      if (delBtn && textarea) {
+        delBtn.addEventListener('click', async function () {
+          clearTimeout(saveTimer);
+          textarea.value = '';
+          if (statusEl) statusEl.textContent = 'Deleting…';
+          if (window.FocuslyCloud && FocuslyCloud.deleteLessonNote) {
+            const res = await FocuslyCloud.deleteLessonNote('dsa', item.id);
+            if (res && res.ok) {
+              delete notesCache[item.id];
+              if (statusEl) statusEl.textContent = 'Deleted from Supabase';
+              return;
+            }
+          }
+          if (statusEl) statusEl.textContent = 'Delete failed';
+        });
+      }
+    } catch (err) {
+      container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
+    }
+  };
+
+  DSA.clearNotesCache = function () {
+    notesCache = {};
+    notesLoaded = false;
+  };
+
+  window.FocuslyDSA = DSA;
+}());

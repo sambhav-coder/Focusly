@@ -318,5 +318,51 @@
     return { configured: true, signedIn: !!session, email: session && session.user.email };
   };
 
+  Cloud.loadLessonNotes = async function (track) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', notes: {} };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required', notes: {} };
+
+    const { data, error } = await db()
+      .from('lessons')
+      .select('lesson_id, notes, updated_at')
+      .eq('user_id', session.user.id)
+      .eq('track', track || 'dsa');
+
+    if (error) return { ok: false, reason: error.message, notes: {} };
+    const map = {};
+    (data || []).forEach(r => {
+      if (r.notes) map[r.lesson_id] = r.notes;
+    });
+    return { ok: true, notes: map };
+  };
+
+  Cloud.saveLessonNote = async function (track, lessonId, notesText) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const now = new Date().toISOString();
+    const { error } = await db()
+      .from('lessons')
+      .upsert({
+        user_id: session.user.id,
+        track: track || 'dsa',
+        lesson_id: String(lessonId),
+        status: 'in_progress',
+        notes: String(notesText || ''),
+        updated_at: now
+      }, { onConflict: 'user_id,lesson_id' });
+
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, updatedAt: now };
+  };
+
+  Cloud.deleteLessonNote = async function (track, lessonId) {
+    return Cloud.saveLessonNote(track, lessonId, '');
+  };
+
   window.FocuslyCloud = Cloud;
 }());
