@@ -15,11 +15,11 @@
     D.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const INTRO_SLIDES = [
-    { file: 'public/images/motivational-quotes/quote-1.jpg', pos: 'center 48%' },
-    { file: 'public/images/motivational-quotes/quote-2.jpg', pos: 'center 48%' },
-    { file: 'public/images/motivational-quotes/quote-3.jpg', pos: 'center 24%' },
-    { file: 'public/images/motivational-quotes/quote-4.jpg', pos: 'center 42%' },
-    { file: 'public/images/motivational-quotes/quote-5.jpg', pos: 'center 48%' }
+    { file: 'assets/quotes/quote-1.jpg', pos: 'center 48%' },
+    { file: 'assets/quotes/quote-2.jpg', pos: 'center 48%' },
+    { file: 'assets/quotes/quote-3.jpg', pos: 'center 24%' },
+    { file: 'assets/quotes/quote-4.jpg', pos: 'center 42%' },
+    { file: 'assets/quotes/quote-5.jpg', pos: 'center 48%' }
   ];
 
   // Preload quote wallpapers to avoid crossfade flicker
