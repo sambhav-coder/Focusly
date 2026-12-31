@@ -1646,3 +1646,58 @@ body[data-track="flutter"] .project-card::before,
     transform: none !important;
   }
 }
+
+/* ============================================================================
+   TASK 01 — INTRO & TRANSLUCENT GLASS REGISTRATION STAGE
+   ========================================================================== */
+.reg-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+.reg-bg-stage[hidden] { display: none; }
+
+.modal-root:has(.reg) {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.modal:has(.reg) {
+  background: rgba(10, 13, 24, 0.58) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 32px 84px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.reg-quote {
+  font-size: 0.96rem;
+  font-style: italic;
+  color: #e4e2ff;
+  min-height: 1.5em;
+  margin-top: 2px;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.reg-quote.is-fading {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+.modal:has(.reg) .field__label {
+  color: #f1f5f9;
+}
+
+.modal:has(.reg) .field input[type="text"],
+.modal:has(.reg) .field input[type="email"] {
+  background: rgba(6, 9, 18, 0.88);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.modal:has(.reg) .field input::placeholder {
+  color: #94a3b8;
+}

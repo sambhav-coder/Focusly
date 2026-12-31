@@ -15,19 +15,24 @@
     D.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const INTRO_SLIDES = [
-    { file: 'assets/intro/climber.jpg', caption: 'climber' },
-    { file: 'assets/intro/trail.jpg', caption: 'trail' },
-    { file: 'assets/intro/study.jpg', caption: 'study' },
-    { file: 'assets/intro/code.jpg', caption: 'code' },
-    { file: 'assets/intro/sunrise.jpg', caption: 'sunrise' },
-    { file: 'assets/intro/night.jpg', caption: 'night' }
+    { file: 'assets/intro/study.jpg' },
+    { file: 'assets/intro/code.jpg' },
+    { file: 'assets/bg/dsa/night-code.jpg' },
+    { file: 'assets/bg/dsa/library-study.jpg' },
+    { file: 'assets/bg/flutter/devices.jpg' },
+    { file: 'assets/bg/dsa/keyboard.jpg' }
   ];
-  const MOTTOS = [
-    'Discipline beats motivation.',
-    'Small reps, tall mountains.',
-    'Consistency is the shortcut.',
-    'Train your mind. Conquer your goals.'
+  const REG_QUOTES = [
+    'Great things take time. Keep going.',
+    'Your future is created by what you do today.',
+    'Discipline is the bridge between goals and achievement.',
+    'Small steps every day lead to big results.',
+    'Dream big. Start small. Act now.',
+    'Success begins when you refuse to give up.'
   ];
+
+  // Preload intro & registration photos to avoid crossfade flicker
+  INTRO_SLIDES.forEach(s => { const im = new Image(); im.src = s.file; });
 
   let route = { name: 'home', params: {} };
   let introAborted = false;
@@ -135,64 +140,10 @@
     host.appendChild(frag);
   }
 
-  function playIntro() {
-    const overlay = $('intro-overlay');
-    if (!overlay) return Promise.resolve();
-
-    const state = st();
-    if (state.ui.introSeen && !introReplayRequested) {
-      overlay.hidden = true;
-      overlay.setAttribute('aria-hidden', 'true');
-      return Promise.resolve();
-    }
-
-    overlay.hidden = false;
-    overlay.setAttribute('aria-hidden', 'false');
-    overlay.classList.remove('is-done', 'is-live');
-    D.body.classList.add('intro-active');
-
-    const loader = $('intro-loader');
-    const loaderNum = $('intro-loader-num');
-    const loaderFill = $('intro-loader-fill');
-    const progress = $('intro-progress');
-    if (loader) loader.classList.remove('is-out');
-
-    let resolveFn;
-    const done = new Promise(r => { resolveFn = r; });
-    let rafId = 0;
-    let revealTimer = 0;
-    const intervals = [];
-
-    const clearAll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (revealTimer) clearTimeout(revealTimer);
-      intervals.forEach(clearInterval);
-    };
-
-    const finish = () => {
-      if (introAborted) return;
-      introAborted = true;
-      clearAll();
-      overlay.classList.add('is-done');
-      D.body.classList.remove('intro-active');
-      setTimeout(() => {
-        overlay.hidden = true;
-        overlay.setAttribute('aria-hidden', 'true');
-      }, REDUCED ? 0 : 900);
-      store().update(s => { s.ui.introSeen = true; });
-      resolveFn();
-    };
-
-    const skip = $('intro-skip');
-    if (skip) skip.addEventListener('click', finish);
-
-    /* ambient meteors */
-    const meteorHost = $('intro-meteors');
-    if (meteorHost) { meteorHost.innerHTML = ''; spawnMeteors(meteorHost); }
-
-    /* background crossfade */
-    const slides = Array.prototype.slice.call(overlay.querySelectorAll('.intro-slide'));
-    let idx = 0, tick = 0;
+  function startSlideCycle(container, startIdx) {
+    const slides = Array.prototype.slice.call(container.querySelectorAll('.intro-slide'));
+    let idx = startIdx || 0;
+    let tick = 0;
     function paintSlide() {
       const s = INTRO_SLIDES[idx % INTRO_SLIDES.length];
       const el = slides[tick % slides.length];
@@ -206,61 +157,53 @@
       idx++;
     }
     paintSlide();
-    intervals.push(setInterval(() => { if (!introAborted) paintSlide(); }, REDUCED ? 999999 : 2600));
+    const id = setInterval(() => { if (!D.hidden) paintSlide(); }, REDUCED ? 999999 : 2500);
+    return { stop: () => clearInterval(id), index: () => idx };
+  }
 
-    /* credits */
-    fetch('assets/intro/credits.json')
-      .then(r => (r.ok ? r.json() : []))
-      .then(list => {
-        const c = $('intro-credits');
-        if (!c || !list || !list.length) return;
-        c.innerHTML = 'Opening imagery: ' + list.map(x =>
-          '<a href="' + esc(x.source) + '" target="_blank" rel="noopener noreferrer">' +
-          esc(x.title) + '</a> (' + esc(x.license) + ')').join(' · ');
-      })
-      .catch(() => { /* no credits available */ });
+  function playIntro() {
+    const overlay = $('intro-overlay');
+    if (!overlay) return Promise.resolve();
 
-    /* reveal: loader out, wordmark/tagline/motto/skip animate in, mottos rotate */
-    const reveal = () => {
-      if (introAborted) return;
-      if (loader) loader.classList.add('is-out');
-      overlay.classList.add('is-live');
-
-      let mi = 0;
-      const motto = $('intro-motto');
-      intervals.push(setInterval(() => {
-        if (introAborted) return;
-        mi = (mi + 1) % MOTTOS.length;
-        if (motto) motto.textContent = MOTTOS[mi];
-      }, 2200));
-
-      revealTimer = setTimeout(finish, REDUCED ? 400 : 3600);
-    };
-
-    /* loader count 0→100 → reveal */
-    const setBar = p => {
-      if (loaderNum) loaderNum.textContent = String(Math.round(p));
-      if (loaderFill) loaderFill.style.width = p + '%';
-      if (progress) progress.style.width = p + '%';
-    };
-
-    if (REDUCED) {
-      setBar(100);
-      reveal();
-    } else {
-      const DUR = 1900;
-      const t0 = performance.now();
-      const step = now => {
-        if (introAborted) return;
-        const p = Math.min(100, ((now - t0) / DUR) * 100);
-        setBar(p);
-        if (p < 100) rafId = requestAnimationFrame(step);
-        else rafId = 0, reveal();
-      };
-      setBar(0);
-      rafId = requestAnimationFrame(step);
+    const state = st();
+    if (state.ui.introSeen && !introReplayRequested) {
+      overlay.hidden = true;
+      overlay.setAttribute('aria-hidden', 'true');
+      return Promise.resolve();
     }
 
+    overlay.hidden = false;
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.remove('is-done');
+    overlay.classList.add('is-live');
+    D.body.classList.add('intro-active');
+
+    let resolveFn;
+    const done = new Promise(r => { resolveFn = r; });
+    const bgCycle = startSlideCycle(overlay, 0);
+
+    const regBg = $('reg-bg-stage');
+    if (regBg && !st().user) {
+      regBg.hidden = false;
+      const firstSlide = regBg.querySelector('.intro-slide');
+      if (firstSlide) firstSlide.style.backgroundImage = 'url("' + INTRO_SLIDES[1].file + '")';
+    }
+
+    const finish = () => {
+      if (introAborted) return;
+      introAborted = true;
+      bgCycle.stop();
+      overlay.classList.add('is-done');
+      D.body.classList.remove('intro-active');
+      setTimeout(() => {
+        overlay.hidden = true;
+        overlay.setAttribute('aria-hidden', 'true');
+      }, REDUCED ? 0 : 900);
+      store().update(s => { s.ui.introSeen = true; });
+      resolveFn();
+    };
+
+    setTimeout(finish, REDUCED ? 600 : 5000);
     return done;
   }
 
@@ -329,12 +272,29 @@
     const box = h('<div class="reg"></div>');
     openModal(box, { label: 'Register with the AIMERS board', wide: true });
 
+    // Continue motivational photographic background behind registration
+    const regBg = $('reg-bg-stage');
+    let regBgCycle = null;
+    if (regBg) {
+      regBg.hidden = false;
+      regBgCycle = startSlideCycle(regBg, 1);
+    }
+
+    let quoteIdx = 0;
+    let quoteTimer = null;
+    const cleanupRegStage = () => {
+      if (regBgCycle) { regBgCycle.stop(); regBgCycle = null; }
+      if (quoteTimer) { clearInterval(quoteTimer); quoteTimer = null; }
+      if (regBg) regBg.hidden = true;
+    };
+
     function paint() {
       box.innerHTML =
         '<div class="ac-beams" aria-hidden="true"></div>' +
         '<div class="reg__head">' +
         '<span class="eyebrow">AIMERS — THE BOARD OF DETERMINED MINDS</span>' +
         '<h2 class="reg__title">' + (step === 1 ? 'Welcome, Aimer!' : 'Add your photo') + '</h2>' +
+        '<p class="reg-quote" id="reg-quote">' + esc(REG_QUOTES[quoteIdx]) + '</p>' +
         '<div class="reg__steps" aria-hidden="true">' +
         '<span class="' + (step >= 1 ? 'is-on' : '') + '">1</span><i></i>' +
         '<span class="' + (step >= 2 ? 'is-on' : '') + '">2</span>' +
@@ -481,6 +441,7 @@
           s0.ui.challengeChosen = existed ? s0.ui.challengeChosen : false;
         });
         store().recordActivity('registration', existed ? 'Profile updated' : 'Joined the AIMERS board', existed ? 0 : 25);
+        cleanupRegStage();
         closeModal();
         if (window.FocuslyEffects) FocuslyEffects.burst();
         FV_toast(existed ? 'Profile updated' : 'Welcome to the board, ' + draft.name.split(' ')[0] + '!', 'ok');
@@ -489,6 +450,23 @@
     }
 
     paint();
+
+    if (!REDUCED) {
+      quoteTimer = setInterval(() => {
+        if (D.hidden) return;
+        const qEl = $('reg-quote', box);
+        if (!qEl) return;
+        qEl.classList.add('is-fading');
+        setTimeout(() => {
+          quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
+          const qEl2 = $('reg-quote', box);
+          if (qEl2) {
+            qEl2.textContent = REG_QUOTES[quoteIdx];
+            qEl2.classList.remove('is-fading');
+          }
+        }, 240);
+      }, 1150);
+    }
   }
 
   function FV_toast(msg, type) {
@@ -702,6 +680,23 @@
     route = { name: name, params: params };
 
     paint();
+
+    if (!REDUCED) {
+      quoteTimer = setInterval(() => {
+        if (D.hidden) return;
+        const qEl = $('reg-quote', box);
+        if (!qEl) return;
+        qEl.classList.add('is-fading');
+        setTimeout(() => {
+          quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
+          const qEl2 = $('reg-quote', box);
+          if (qEl2) {
+            qEl2.textContent = REG_QUOTES[quoteIdx];
+            qEl2.classList.remove('is-fading');
+          }
+        }, 240);
+      }, 1150);
+    }
   }
 
   function paint() {

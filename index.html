@@ -22,20 +22,13 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ================= CINEMATIC OPENING ================= -->
+  <!-- ================= CINEMATIC 5-SECOND INTRO ================= -->
   <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Focusly introduction" hidden>
-    <div class="intro-aurora" aria-hidden="true"></div>
-    <div class="intro-meteors" id="intro-meteors" aria-hidden="true"></div>
     <div class="intro-bg" id="intro-bg" aria-hidden="true">
       <div class="intro-slide is-active"></div>
       <div class="intro-slide"></div>
     </div>
     <div class="intro-scrim" aria-hidden="true"></div>
-
-    <div class="intro-loader" id="intro-loader" aria-hidden="true">
-      <span class="intro-loader__num mono" id="intro-loader-num">0</span>
-      <span class="intro-loader__bar"><i id="intro-loader-fill"></i></span>
-    </div>
 
     <div class="intro-content">
       <div class="brain-mark brain-mark--intro" aria-hidden="true">
@@ -49,16 +42,19 @@
       </div>
 
       <h1 class="intro-wordmark" aria-label="Focusly">
-        <span id="intro-typed" class="wordmark-text">Focusly</span><span class="typing-cursor" aria-hidden="true"></span>
+        <span id="intro-typed" class="wordmark-text">Focusly</span>
       </h1>
       <p class="intro-tagline">Train Your Mind. Conquer Your Goals.</p>
-      <p class="intro-motto" id="intro-motto">Discipline beats motivation.</p>
-
-      <button type="button" id="intro-skip" class="btn btn-ghost intro-skip">Skip introduction</button>
     </div>
+  </div>
 
-    <p class="intro-credits" id="intro-credits"></p>
-    <div class="intro-progress" aria-hidden="true"><i id="intro-progress"></i></div>
+  <!-- Persistent Motivational Photographic Background for Registration -->
+  <div id="reg-bg-stage" class="reg-bg-stage" aria-hidden="true" hidden>
+    <div class="intro-bg">
+      <div class="intro-slide is-active"></div>
+      <div class="intro-slide"></div>
+    </div>
+    <div class="intro-scrim"></div>
   </div>
 
   <!-- ================= APPLICATION SHELL ================= -->
