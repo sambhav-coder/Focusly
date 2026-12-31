@@ -15,11 +15,11 @@
     D.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const INTRO_SLIDES = [
-    { file: 'assets/quotes/quote-1.jpg' },
-    { file: 'assets/quotes/quote-2.jpg' },
-    { file: 'assets/quotes/quote-3.jpg' },
-    { file: 'assets/quotes/quote-4.jpg' },
-    { file: 'assets/quotes/quote-5.jpg' }
+    { file: 'public/images/motivational-quotes/quote-1.jpg', pos: 'center 48%' },
+    { file: 'public/images/motivational-quotes/quote-2.jpg', pos: 'center 48%' },
+    { file: 'public/images/motivational-quotes/quote-3.jpg', pos: 'center 24%' },
+    { file: 'public/images/motivational-quotes/quote-4.jpg', pos: 'center 42%' },
+    { file: 'public/images/motivational-quotes/quote-5.jpg', pos: 'center 48%' }
   ];
 
   // Preload quote wallpapers to avoid crossfade flicker
@@ -141,6 +141,7 @@
       const other = slides[(tick + 1) % slides.length];
       if (el && other) {
         el.style.backgroundImage = 'url("' + s.file + '")';
+        if (s.pos) el.style.backgroundPosition = s.pos;
         el.classList.add('is-active');
         other.classList.remove('is-active');
         tick++;
