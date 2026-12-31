@@ -1743,12 +1743,33 @@ body[data-track="flutter"] .project-card::before,
    ========================================================================== */
 .intro-overlay {
   background: transparent !important;
-  justify-content: flex-start !important;
-  padding-top: clamp(22px, 5vh, 48px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+}
+
+.intro-overlay .intro-content {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px !important;
 }
 
 .intro-overlay .intro-wordmark .wordmark-text {
-  font-size: clamp(2.8rem, 7.5vw, 5.2rem) !important;
+  font-size: clamp(4.4rem, 13.5vw, 9.5rem) !important;
+  line-height: 1.12 !important;
+  text-shadow: 0 8px 42px rgba(0, 0, 0, 0.8), 0 2px 18px rgba(37, 99, 235, 0.45) !important;
+}
+
+.intro-overlay .intro-tagline {
+  font-size: clamp(1rem, 2.2vw, 1.4rem) !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85) !important;
 }
 
 .reg-bg-stage .intro-slide {
@@ -1815,31 +1836,26 @@ body[data-track="flutter"] .project-card::before,
 /* ============================================================================
    FINAL VISUAL REFINEMENT — SAFE AREA + COMPACT 440PX GLASS REGISTRATION
    ========================================================================== */
-body.intro-active .reg-bg-stage .intro-bg {
-  top: 28vh;
-  height: 72vh;
-  transition: top 0.6s var(--ease), height 0.6s var(--ease);
-}
-
-.reg-bg-stage .intro-bg {
-  transition: top 0.6s var(--ease), height 0.6s var(--ease);
+/* Persistent full-viewport background geometry shared identically by intro & registration */
+.reg-bg-stage,
+.reg-bg-stage .intro-bg,
+.reg-bg-stage .intro-slide {
+  position: fixed;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
 }
 
 .reg-bg-stage .intro-slide {
+  background-size: cover !important;
   background-position: center center !important;
 }
 
-.intro-overlay {
-  padding-top: clamp(16px, 3.5vh, 34px) !important;
-}
-
-.intro-overlay .intro-content {
-  gap: 8px !important;
-}
-
 .intro-overlay .brain-mark--intro .brain-svg {
-  width: 48px !important;
-  height: 48px !important;
+  width: 72px !important;
+  height: 72px !important;
 }
 
 /* Compact 440px Translucent Glass Registration Card */
