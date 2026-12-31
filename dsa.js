@@ -504,6 +504,48 @@
         try {
           const YT = await ensureYouTubeAPI();
           let segmentCompleted = false;
+          let lastGuardAt = 0;
+
+          function enforceSegmentBounds() {
+            if (!activeYtPlayer || typeof activeYtPlayer.getCurrentTime !== 'function') return;
+            try {
+              const state = activeYtPlayer.getPlayerState();
+              if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.PAUSED && state !== YT.PlayerState.BUFFERING) {
+                return;
+              }
+              const cur = activeYtPlayer.getCurrentTime();
+              const dur = typeof activeYtPlayer.getDuration === 'function' ? activeYtPlayer.getDuration() : 0;
+              const now = Date.now();
+
+              // Enforce lower bound: never allow playback or seeking before startSeconds
+              if (seg.start > 0 && cur < seg.start - 0.5) {
+                if (now - lastGuardAt > 450) {
+                  lastGuardAt = now;
+                  activeYtPlayer.seekTo(seg.start, true);
+                }
+                return;
+              }
+
+              // Enforce upper bound: pause at endSeconds and show Segment Complete overlay
+              if (seg.segmented) {
+                const effectiveEnd = (dur > 0 && seg.end > dur) ? dur : seg.end;
+                if (cur >= effectiveEnd - 0.15) {
+                  if (state === YT.PlayerState.PLAYING || cur > effectiveEnd + 0.5) {
+                    activeYtPlayer.pauseVideo();
+                  }
+                  if (cur > effectiveEnd + 0.5 && (now - lastGuardAt > 450)) {
+                    lastGuardAt = now;
+                    activeYtPlayer.seekTo(effectiveEnd, true);
+                  }
+                  if (!segmentCompleted) {
+                    segmentCompleted = true;
+                    if (doneSub) doneSub.textContent = 'Segment (' + formatTime(seg.start) + ' – ' + formatTime(effectiveEnd) + ') finished. Replay or choose your next topic manually.';
+                    if (overlay) overlay.hidden = false;
+                  }
+                }
+              }
+            } catch (_) {}
+          }
 
           activeYtPlayer = new YT.Player('dsa-yt-player-host', {
             videoId: v.video_id,
@@ -519,31 +561,23 @@
                 if (seg.start > 0) {
                   try { ev.target.seekTo(seg.start, true); } catch (_) {}
                 }
-                if (seg.segmented) {
-                  segmentMonitor = setInterval(function () {
-                    if (!activeYtPlayer || typeof activeYtPlayer.getCurrentTime !== 'function') return;
-                    try {
-                      const state = activeYtPlayer.getPlayerState();
-                      const cur = activeYtPlayer.getCurrentTime();
-                      const dur = typeof activeYtPlayer.getDuration === 'function' ? activeYtPlayer.getDuration() : 0;
-                      const effectiveEnd = (dur > 0 && seg.end > dur) ? dur : seg.end;
-                      if (state === YT.PlayerState.PLAYING && cur >= effectiveEnd - 0.15) {
-                        activeYtPlayer.pauseVideo();
-                        if (!segmentCompleted) {
-                          segmentCompleted = true;
-                          if (doneSub) doneSub.textContent = 'Segment (' + formatTime(seg.start) + ' – ' + formatTime(effectiveEnd) + ') finished. Replay or choose your next topic manually.';
-                          if (overlay) overlay.hidden = false;
-                        }
-                      }
-                    } catch (_) {}
-                  }, 250);
+                if (seg.segmented || seg.start > 0) {
+                  segmentMonitor = setInterval(enforceSegmentBounds, 250);
                 }
               },
               onStateChange: function (ev) {
                 if (ev.data === YT.PlayerState.PLAYING && segmentCompleted) {
-                  segmentCompleted = false;
-                  if (overlay) overlay.hidden = true;
+                  try {
+                    const cur = activeYtPlayer.getCurrentTime();
+                    const dur = typeof activeYtPlayer.getDuration === 'function' ? activeYtPlayer.getDuration() : 0;
+                    const effectiveEnd = seg.segmented ? ((dur > 0 && seg.end > dur) ? dur : seg.end) : Infinity;
+                    if (cur < effectiveEnd - 0.5) {
+                      segmentCompleted = false;
+                      if (overlay) overlay.hidden = true;
+                    }
+                  } catch (_) {}
                 }
+                enforceSegmentBounds();
               },
               onError: function (ev) {
                 const reasons = {
@@ -563,6 +597,7 @@
           if (replayBtn) {
             replayBtn.onclick = function () {
               segmentCompleted = false;
+              lastGuardAt = Date.now();
               if (overlay) overlay.hidden = true;
               if (activeYtPlayer && typeof activeYtPlayer.seekTo === 'function') {
                 activeYtPlayer.seekTo(seg.start, true);
