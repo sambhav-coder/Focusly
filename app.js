@@ -23,12 +23,12 @@
     { file: 'assets/bg/dsa/keyboard.jpg' }
   ];
   const REG_QUOTES = [
-    'Great things take time. Keep going.',
-    'Your future is created by what you do today.',
-    'Discipline is the bridge between goals and achievement.',
-    'Small steps every day lead to big results.',
-    'Dream big. Start small. Act now.',
-    'Success begins when you refuse to give up.'
+    'Life rewards those who refuse to quit when it gets hard.',
+    'In the middle of every difficulty lies opportunity.',
+    'Your life changes the moment you choose discipline over comfort.',
+    'Live with purpose, build with patience, and trust your journey.',
+    'Every day is a second chance to rewrite your story.',
+    'Do not wait for an easier life; become stronger through the climb.'
   ];
 
   // Preload intro & registration photos to avoid crossfade flicker
@@ -451,18 +451,27 @@
 
     paint();
 
+    const bgQuoteEl = $('reg-bg-quote', regBg);
+    if (bgQuoteEl) bgQuoteEl.textContent = REG_QUOTES[quoteIdx];
+
     if (!REDUCED) {
       quoteTimer = setInterval(() => {
         if (D.hidden) return;
         const qEl = $('reg-quote', box);
-        if (!qEl) return;
-        qEl.classList.add('is-fading');
+        const bgQ = $('reg-bg-quote', regBg);
+        if (qEl) qEl.classList.add('is-fading');
+        if (bgQ) bgQ.classList.add('is-fading');
         setTimeout(() => {
           quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
           const qEl2 = $('reg-quote', box);
+          const bgQ2 = $('reg-bg-quote', regBg);
           if (qEl2) {
             qEl2.textContent = REG_QUOTES[quoteIdx];
             qEl2.classList.remove('is-fading');
+          }
+          if (bgQ2) {
+            bgQ2.textContent = REG_QUOTES[quoteIdx];
+            bgQ2.classList.remove('is-fading');
           }
         }, 240);
       }, 1150);
@@ -681,18 +690,27 @@
 
     paint();
 
+    const bgQuoteEl = $('reg-bg-quote', regBg);
+    if (bgQuoteEl) bgQuoteEl.textContent = REG_QUOTES[quoteIdx];
+
     if (!REDUCED) {
       quoteTimer = setInterval(() => {
         if (D.hidden) return;
         const qEl = $('reg-quote', box);
-        if (!qEl) return;
-        qEl.classList.add('is-fading');
+        const bgQ = $('reg-bg-quote', regBg);
+        if (qEl) qEl.classList.add('is-fading');
+        if (bgQ) bgQ.classList.add('is-fading');
         setTimeout(() => {
           quoteIdx = (quoteIdx + 1) % REG_QUOTES.length;
           const qEl2 = $('reg-quote', box);
+          const bgQ2 = $('reg-bg-quote', regBg);
           if (qEl2) {
             qEl2.textContent = REG_QUOTES[quoteIdx];
             qEl2.classList.remove('is-fading');
+          }
+          if (bgQ2) {
+            bgQ2.textContent = REG_QUOTES[quoteIdx];
+            bgQ2.classList.remove('is-fading');
           }
         }, 240);
       }, 1150);
