@@ -2176,3 +2176,416 @@ body[data-track="flutter"] .project-card::before,
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   2D MOUNTAIN WORLD, DYNAMIC LOCAL-TIME SKY & CHALLENGES
+   ========================================================================== */
+.topbar--mountain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(11, 15, 20, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(248, 250, 252, 0.1);
+}
+
+.topbar--mountain[hidden] {
+  display: none !important;
+}
+
+.topbar--mountain .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-user {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.88);
+  margin-right: 4px;
+}
+
+.topbar-challenges-btn {
+  background: var(--fx-blue) !important;
+  color: var(--fx-white) !important;
+  border: 1px solid rgba(248, 250, 252, 0.18) !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.topbar-logout-btn {
+  background: rgba(11, 15, 20, 0.72) !important;
+  color: var(--fx-white) !important;
+  border: 1px solid rgba(248, 250, 252, 0.2) !important;
+}
+
+.topbar-logout-btn:hover {
+  border-color: var(--fx-blue) !important;
+}
+
+.m2d-world {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  background: #0b0f14;
+}
+
+.m2d-sky-layer {
+  position: absolute;
+  inset: 0;
+  transition: background 1.5s ease;
+}
+
+/* Morning / Day: Blue sky, natural daylight */
+.m2d-world[data-sky="morning"] .m2d-sky-layer {
+  background: linear-gradient(180deg, #1d6fd6 0%, #52a4f5 48%, #a9d8ff 82%, #e0f2fe 100%);
+}
+
+/* Afternoon: Warm sky tones, golden sunlight */
+.m2d-world[data-sky="afternoon"] .m2d-sky-layer {
+  background: linear-gradient(180deg, #1e3a8a 0%, #7c3aed 26%, #db6b30 62%, #fbbf24 100%);
+}
+
+/* Night: Midnight sky, stars, moon */
+.m2d-world[data-sky="night"] .m2d-sky-layer {
+  background: linear-gradient(180deg, #050814 0%, #0b132b 45%, #1c2541 85%, #273459 100%);
+}
+
+.m2d-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: filter 1.2s ease;
+}
+
+.m2d-world[data-sky="afternoon"] .m2d-svg {
+  filter: saturate(1.06) contrast(1.02);
+}
+
+.m2d-world[data-sky="night"] .m2d-svg {
+  filter: brightness(0.76) contrast(1.08);
+}
+
+/* Sky celestial visibility & transitions */
+.m2d-stars,
+.m2d-sun,
+.m2d-moon,
+.m2d-clouds {
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.m2d-world[data-sky="morning"] .m2d-stars,
+.m2d-world[data-sky="morning"] .m2d-moon,
+.m2d-world[data-sky="afternoon"] .m2d-stars,
+.m2d-world[data-sky="afternoon"] .m2d-moon {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m2d-world[data-sky="morning"] .m2d-sun,
+.m2d-world[data-sky="afternoon"] .m2d-sun {
+  opacity: 1;
+}
+
+.m2d-world[data-sky="night"] .m2d-sun {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m2d-world[data-sky="night"] .m2d-stars,
+.m2d-world[data-sky="night"] .m2d-moon {
+  opacity: 1;
+}
+
+.m2d-cloud {
+  fill: rgba(255, 255, 255, 0.85);
+}
+
+.m2d-world[data-sky="afternoon"] .m2d-cloud {
+  fill: rgba(254, 215, 170, 0.72);
+}
+
+.m2d-world[data-sky="night"] .m2d-clouds {
+  opacity: 0.16;
+}
+
+.m2d-star {
+  fill: #f8fafc;
+  animation: m2dTwinkle 3.2s ease-in-out infinite;
+}
+
+.m2d-cloud--1 { animation: m2dDrift 46s linear infinite; }
+.m2d-cloud--2 { animation: m2dDrift 62s linear infinite reverse; }
+.m2d-cloud--3 { animation: m2dDrift 54s linear infinite; }
+
+.m2d-lego {
+  animation: m2dClimbPulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.m2d-trophy {
+  animation: m2dTrophyFloat 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes m2dTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes m2dDrift {
+  0% { transform: translate(120px, 120px); }
+  50% { transform: translate(190px, 120px); }
+  100% { transform: translate(120px, 120px); }
+}
+
+@keyframes m2dClimbPulse {
+  0%, 100% { transform: translate(656px, 444px) rotate(-14deg) translateY(0); }
+  50% { transform: translate(656px, 444px) rotate(-14deg) translateY(-4px); }
+}
+
+@keyframes m2dTrophyFloat {
+  0%, 100% { transform: translate(888px, 136px) translateY(0); }
+  50% { transform: translate(888px, 136px) translateY(-5px); }
+}
+
+/* Open-sky HUD */
+.m2d-hud {
+  position: relative;
+  z-index: 15;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 88px clamp(20px, 5vw, 64px) 32px;
+  pointer-events: none;
+}
+
+.m2d-hud-card {
+  pointer-events: auto;
+  width: min(400px, 100%);
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(37, 99, 235, 0.36);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.72);
+  color: var(--fx-white);
+}
+
+.m2d-sky-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(37, 99, 235, 0.5);
+  color: var(--fx-white);
+}
+
+.m2d-hud-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fx-white);
+}
+
+.m2d-hud-tagline {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: rgba(248, 250, 252, 0.78);
+}
+
+.m2d-challenges-cta {
+  width: 100%;
+  min-height: 44px;
+  background: var(--fx-blue) !important;
+  color: var(--fx-white) !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 12px;
+}
+
+/* CHALLENGES Modal */
+.m2d-challenges-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.m2d-challenges-backdrop[hidden] {
+  display: none !important;
+}
+
+.m2d-challenges-modal {
+  width: min(560px, 100%);
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(11, 15, 20, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.45);
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.85);
+  color: var(--fx-white);
+}
+
+.m2d-challenges-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.m2d-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #60a5fa;
+  margin-bottom: 4px;
+}
+
+.m2d-challenges-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--fx-white);
+}
+
+.m2d-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 250, 252, 0.18);
+  background: rgba(248, 250, 252, 0.06);
+  color: var(--fx-white);
+  cursor: pointer;
+}
+
+.m2d-challenges-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.m2d-challenges-grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.m2d-challenge-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(248, 250, 252, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m2d-challenge-card.is-selected {
+  border-color: var(--fx-blue);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.28);
+}
+
+.m2d-challenge-badge {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+}
+
+.m2d-challenge-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--fx-white);
+}
+
+.m2d-challenge-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(248, 250, 252, 0.74);
+  flex: 1;
+}
+
+.m2d-challenge-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  font-size: 0.82rem;
+  color: var(--fx-white);
+}
+
+/* Mobile-specific Mountain Composition */
+@media (max-width: 768px) {
+  .topbar--mountain {
+    padding: 10px 14px;
+  }
+
+  .topbar-user {
+    display: none;
+  }
+
+  .m2d-svg {
+    /* Shift mountain focal area (climber + rope + summit trophy) cleanly into mobile viewport */
+    width: 175%;
+    left: -52%;
+    height: 100%;
+  }
+
+  .m2d-hud {
+    align-items: flex-start;
+    padding: 72px 14px 16px;
+  }
+
+  .m2d-hud-card {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .m2d-hud-title {
+    font-size: 1.35rem;
+    margin: 8px 0 4px;
+  }
+
+  .m2d-hud-tagline {
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+  }
+
+  .m2d-challenges-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
