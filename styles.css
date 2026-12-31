@@ -2241,127 +2241,19 @@ body[data-track="flutter"] .project-card::before,
   background: #0b0f14;
 }
 
-.m2d-sky-layer {
-  position: absolute;
-  inset: 0;
-  transition: background 1.5s ease;
-}
-
-/* Morning / Day: Blue sky, natural daylight */
-.m2d-world[data-sky="morning"] .m2d-sky-layer {
-  background: linear-gradient(180deg, #1d6fd6 0%, #52a4f5 48%, #a9d8ff 82%, #e0f2fe 100%);
-}
-
-/* Afternoon: Warm sky tones, golden sunlight */
-.m2d-world[data-sky="afternoon"] .m2d-sky-layer {
-  background: linear-gradient(180deg, #1e3a8a 0%, #7c3aed 26%, #db6b30 62%, #fbbf24 100%);
-}
-
-/* Night: Midnight sky, stars, moon */
-.m2d-world[data-sky="night"] .m2d-sky-layer {
-  background: linear-gradient(180deg, #050814 0%, #0b132b 45%, #1c2541 85%, #273459 100%);
-}
-
-.m2d-svg {
+.m2d-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  transition: filter 1.2s ease;
 }
 
-.m2d-world[data-sky="afternoon"] .m2d-svg {
-  filter: saturate(1.06) contrast(1.02);
-}
-
-.m2d-world[data-sky="night"] .m2d-svg {
-  filter: brightness(0.76) contrast(1.08);
-}
-
-/* Sky celestial visibility & transitions */
-.m2d-stars,
-.m2d-sun,
-.m2d-moon,
-.m2d-clouds {
-  transition: opacity 1.2s ease, transform 1.2s ease;
-}
-
-.m2d-world[data-sky="morning"] .m2d-stars,
-.m2d-world[data-sky="morning"] .m2d-moon,
-.m2d-world[data-sky="afternoon"] .m2d-stars,
-.m2d-world[data-sky="afternoon"] .m2d-moon {
-  opacity: 0;
+.m2d-vignette {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
-}
-
-.m2d-world[data-sky="morning"] .m2d-sun,
-.m2d-world[data-sky="afternoon"] .m2d-sun {
-  opacity: 1;
-}
-
-.m2d-world[data-sky="night"] .m2d-sun {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.m2d-world[data-sky="night"] .m2d-stars,
-.m2d-world[data-sky="night"] .m2d-moon {
-  opacity: 1;
-}
-
-.m2d-cloud {
-  fill: rgba(255, 255, 255, 0.85);
-}
-
-.m2d-world[data-sky="afternoon"] .m2d-cloud {
-  fill: rgba(254, 215, 170, 0.72);
-}
-
-.m2d-world[data-sky="night"] .m2d-clouds {
-  opacity: 0.16;
-}
-
-.m2d-star {
-  fill: #f8fafc;
-  animation: m2dTwinkle 3.2s ease-in-out infinite;
-}
-
-.m2d-cloud--1 { animation: m2dDrift 46s linear infinite; }
-.m2d-cloud--2 { animation: m2dDrift 62s linear infinite reverse; }
-.m2d-cloud--3 { animation: m2dDrift 54s linear infinite; }
-
-.m2d-lego {
-  animation: m2dClimbPulse 3.6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.m2d-trophy {
-  animation: m2dTrophyFloat 3s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes m2dTwinkle {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@keyframes m2dDrift {
-  0% { transform: translate(120px, 120px); }
-  50% { transform: translate(190px, 120px); }
-  100% { transform: translate(120px, 120px); }
-}
-
-@keyframes m2dClimbPulse {
-  0%, 100% { transform: translate(656px, 444px) rotate(-14deg) translateY(0); }
-  50% { transform: translate(656px, 444px) rotate(-14deg) translateY(-4px); }
-}
-
-@keyframes m2dTrophyFloat {
-  0%, 100% { transform: translate(888px, 136px) translateY(0); }
-  50% { transform: translate(888px, 136px) translateY(-5px); }
+  background: radial-gradient(ellipse at 65% 45%, transparent 45%, rgba(6, 9, 15, 0.42) 100%);
 }
 
 /* Open-sky HUD */
@@ -2555,13 +2447,6 @@ body[data-track="flutter"] .project-card::before,
 
   .topbar-user {
     display: none;
-  }
-
-  .m2d-svg {
-    /* Shift mountain focal area (climber + rope + summit trophy) cleanly into mobile viewport */
-    width: 175%;
-    left: -52%;
-    height: 100%;
   }
 
   .m2d-hud {
