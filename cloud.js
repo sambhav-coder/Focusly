@@ -318,40 +318,84 @@
     return { configured: true, signedIn: !!session, email: session && session.user.email };
   };
 
-  Cloud.loadLessonNotes = async function (track) {
+  Cloud.loadLessonRecords = async function (track) {
     await Cloud.ready;
-    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', notes: {} };
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', records: {} };
     const { data: { session } } = await client.auth.getSession();
-    if (!session) return { ok: false, reason: 'auth-required', notes: {} };
+    if (!session) return { ok: false, reason: 'auth-required', records: {} };
 
     const { data, error } = await db()
       .from('lessons')
-      .select('lesson_id, notes, updated_at')
+      .select('lesson_id, status, notes, completed_at, updated_at')
       .eq('user_id', session.user.id)
       .eq('track', track || 'dsa');
 
-    if (error) return { ok: false, reason: error.message, notes: {} };
-    const map = {};
+    if (error) return { ok: false, reason: error.message, records: {} };
+    const records = {};
     (data || []).forEach(r => {
-      if (r.notes) map[r.lesson_id] = r.notes;
+      records[r.lesson_id] = {
+        status: r.status || 'not_started',
+        notes: r.notes || '',
+        completed_at: r.completed_at || null,
+        updated_at: r.updated_at || null
+      };
     });
-    return { ok: true, notes: map };
+    return { ok: true, records };
   };
 
-  Cloud.saveLessonNote = async function (track, lessonId, notesText) {
+  Cloud.loadLessonNotes = async function (track) {
+    const res = await Cloud.loadLessonRecords(track);
+    if (!res.ok) return { ok: false, reason: res.reason, notes: {} };
+    const notes = {};
+    Object.keys(res.records).forEach(k => {
+      if (res.records[k].notes) notes[k] = res.records[k].notes;
+    });
+    return { ok: true, notes };
+  };
+
+  Cloud.setLessonStatus = async function (track, lessonId, status) {
     await Cloud.ready;
     if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
     const { data: { session } } = await client.auth.getSession();
     if (!session) return { ok: false, reason: 'auth-required' };
 
+    const allowed = ['not_started', 'in_progress', 'completed'];
+    const safeStatus = allowed.indexOf(status) >= 0 ? status : 'not_started';
     const now = new Date().toISOString();
+
     const { error } = await db()
       .from('lessons')
       .upsert({
         user_id: session.user.id,
         track: track || 'dsa',
         lesson_id: String(lessonId),
-        status: 'in_progress',
+        status: safeStatus,
+        completed_at: safeStatus === 'completed' ? now : null,
+        updated_at: now
+      }, { onConflict: 'user_id,lesson_id' });
+
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, status: safeStatus, updatedAt: now };
+  };
+
+  Cloud.saveLessonNote = async function (track, lessonId, notesText, existingStatus) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const now = new Date().toISOString();
+    const safeStatus = ['not_started', 'in_progress', 'completed'].indexOf(existingStatus) >= 0
+      ? existingStatus
+      : 'not_started';
+
+    const { error } = await db()
+      .from('lessons')
+      .upsert({
+        user_id: session.user.id,
+        track: track || 'dsa',
+        lesson_id: String(lessonId),
+        status: safeStatus,
         notes: String(notesText || ''),
         updated_at: now
       }, { onConflict: 'user_id,lesson_id' });
@@ -360,8 +404,56 @@
     return { ok: true, updatedAt: now };
   };
 
-  Cloud.deleteLessonNote = async function (track, lessonId) {
-    return Cloud.saveLessonNote(track, lessonId, '');
+  Cloud.deleteLessonNote = async function (track, lessonId, existingStatus) {
+    return Cloud.saveLessonNote(track, lessonId, '', existingStatus);
+  };
+
+  Cloud.loadActivity = async function () {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', events: [] };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required', events: [] };
+
+    const { data, error } = await db()
+      .from('user_settings')
+      .select('ui_state')
+      .eq('user_id', session.user.id)
+      .maybeSingle();
+
+    if (error) return { ok: false, reason: error.message, events: [] };
+    const list = (data && data.ui_state && Array.isArray(data.ui_state.recent_activity))
+      ? data.ui_state.recent_activity
+      : [];
+    return { ok: true, events: list };
+  };
+
+  Cloud.logActivity = async function (evt) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false };
+
+    const uid = session.user.id;
+    const { data } = await db().from('user_settings').select('ui_state').eq('user_id', uid).maybeSingle();
+    const uiState = (data && data.ui_state && typeof data.ui_state === 'object') ? { ...data.ui_state } : {};
+    const list = Array.isArray(uiState.recent_activity) ? uiState.recent_activity.slice(0, 39) : [];
+    list.unshift({
+      type: evt.type,
+      label: evt.label,
+      moduleName: evt.moduleName || '',
+      itemId: evt.itemId || '',
+      moduleSlug: evt.moduleSlug || '',
+      at: new Date().toISOString()
+    });
+    uiState.recent_activity = list;
+
+    const { error } = await db().from('user_settings').upsert({
+      user_id: uid,
+      ui_state: uiState,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+
+    return error ? { ok: false, reason: error.message } : { ok: true };
   };
 
   window.FocuslyCloud = Cloud;

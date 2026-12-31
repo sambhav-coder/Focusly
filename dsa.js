@@ -11,8 +11,8 @@
   const DSA = {};
   let catalogPromise = null;
   let cachedCatalog = null;
-  let notesCache = {};
-  let notesLoaded = false;
+  let recordsCache = {};
+  let recordsLoaded = false;
   let ytApiPromise = null;
   let activeYtPlayer = null;
   let segmentMonitor = null;
@@ -109,16 +109,153 @@
     return catalogPromise;
   }
 
-  async function ensureNotesLoaded() {
-    if (notesLoaded) return notesCache;
-    if (window.FocuslyCloud && FocuslyCloud.loadLessonNotes) {
-      const res = await FocuslyCloud.loadLessonNotes('dsa');
+  async function ensureRecordsLoaded(force) {
+    if (recordsLoaded && !force) return recordsCache;
+    if (window.FocuslyCloud && FocuslyCloud.loadLessonRecords) {
+      const res = await FocuslyCloud.loadLessonRecords('dsa');
       if (res && res.ok) {
-        notesCache = res.notes || {};
-        notesLoaded = true;
+        recordsCache = res.records || {};
+        recordsLoaded = true;
       }
     }
-    return notesCache;
+    return recordsCache;
+  }
+
+  function statusOf(records, itemId) {
+    const rec = records && records[itemId];
+    return (rec && rec.status) ? rec.status : 'not_started';
+  }
+
+  function computeAnalytics(catalog, records) {
+    const modules = buildModuleIndex(catalog);
+    const eligibleTypes = { theory: true, question: true };
+    let totalEligible = 0, completedItems = 0, inProgressItems = 0, notStartedItems = 0;
+    let totalQuestions = 0, completedQuestions = 0, attemptedQuestions = 0, notStartedQuestions = 0;
+    let totalTheory = 0, studiedTheory = 0;
+    let completedModules = 0, inProgressModules = 0;
+
+    const moduleStats = modules.map(function (m) {
+      let mTotal = 0, mDone = 0, mProg = 0;
+      const subStats = [];
+
+      const subs = Array.from(m.subsections.values()).sort(function (a, b) {
+        if (a.order === 0) return 1;
+        if (b.order === 0) return -1;
+        return a.order - b.order;
+      });
+
+      subs.forEach(function (sub) {
+        let sTotal = 0, sDone = 0, sProg = 0;
+        sub.items.forEach(function (it) {
+          if (!eligibleTypes[it.item_type]) return;
+          const st = statusOf(records, it.id);
+          sTotal++;
+          mTotal++;
+          totalEligible++;
+
+          if (it.item_type === 'question') {
+            totalQuestions++;
+            if (st === 'completed') completedQuestions++;
+            else if (st === 'in_progress') attemptedQuestions++;
+            else notStartedQuestions++;
+          } else if (it.item_type === 'theory') {
+            totalTheory++;
+            if (st === 'completed') studiedTheory++;
+          }
+
+          if (st === 'completed') { sDone++; mDone++; completedItems++; }
+          else if (st === 'in_progress') { sProg++; mProg++; inProgressItems++; }
+          else notStartedItems++;
+        });
+        if (sTotal > 0) {
+          subStats.push({
+            order: sub.order,
+            name: sub.name,
+            moduleSlug: m.slug,
+            moduleName: m.name,
+            total: sTotal,
+            completed: sDone,
+            inProgress: sProg,
+            notStarted: sTotal - sDone - sProg,
+            pct: Math.round((sDone / sTotal) * 100)
+          });
+        }
+      });
+
+      if (mTotal > 0 && mDone === mTotal) completedModules++;
+      else if (mDone > 0 || mProg > 0) inProgressModules++;
+
+      return {
+        order: m.order,
+        name: m.name,
+        slug: m.slug,
+        accent: m.accent,
+        total: mTotal,
+        completed: mDone,
+        inProgress: mProg,
+        notStarted: mTotal - mDone - mProg,
+        pct: mTotal > 0 ? Math.round((mDone / mTotal) * 100) : 0,
+        subsections: subStats
+      };
+    });
+
+    return {
+      totalEligible: totalEligible,
+      completedItems: completedItems,
+      inProgressItems: inProgressItems,
+      notStartedItems: notStartedItems,
+      overallPct: totalEligible > 0 ? Math.round((completedItems / totalEligible) * 100) : 0,
+      totalQuestions: totalQuestions,
+      completedQuestions: completedQuestions,
+      attemptedQuestions: attemptedQuestions,
+      notStartedQuestions: notStartedQuestions,
+      totalTheory: totalTheory,
+      studiedTheory: studiedTheory,
+      totalModules: moduleStats.length,
+      completedModules: completedModules,
+      inProgressModules: inProgressModules,
+      modules: moduleStats
+    };
+  }
+
+  async function setItemStatus(item, nextStatus) {
+    const prevRec = recordsCache[item.id] ? { ...recordsCache[item.id] } : { status: 'not_started', notes: '' };
+    const prevStatus = prevRec.status || 'not_started';
+    if (prevStatus === nextStatus) return { ok: true };
+
+    // Optimistic update
+    recordsCache[item.id] = {
+      status: nextStatus,
+      notes: prevRec.notes || '',
+      completed_at: nextStatus === 'completed' ? new Date().toISOString() : null,
+      updated_at: new Date().toISOString()
+    };
+
+    if (window.FocuslyCloud && FocuslyCloud.setLessonStatus) {
+      const res = await FocuslyCloud.setLessonStatus('dsa', item.id, nextStatus);
+      if (!res || !res.ok) {
+        // Rollback on failure
+        recordsCache[item.id] = prevRec;
+        return res || { ok: false, reason: 'save-failed' };
+      }
+
+      // Log genuine progress event
+      if (FocuslyCloud.logActivity) {
+        const modSlug = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        let evtType = 'marked_attempted';
+        let label = 'Marked "' + item.item_title + '" as Attempted';
+        if (nextStatus === 'completed') {
+          evtType = item.item_type === 'theory' ? 'theory_completed' : 'question_completed';
+          label = 'Completed "' + item.item_title + '"';
+        } else if (prevStatus === 'completed') {
+          evtType = 'completion_undone';
+          label = 'Undid completion for "' + item.item_title + '"';
+        }
+        FocuslyCloud.logActivity({ type: evtType, label: label, moduleName: item.module_name, itemId: item.id, moduleSlug: modSlug });
+      }
+      return { ok: true };
+    }
+    return { ok: false, reason: 'cloud-unavailable' };
   }
 
   function buildModuleIndex(catalog) {
@@ -189,12 +326,16 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Striver A2Z DSA Roadmap…</p></section>';
     try {
-      const catalog = await loadCatalog();
+      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
       const modules = buildModuleIndex(catalog);
+      const analytics = computeAnalytics(catalog, records);
+      const statsBySlug = {};
+      analytics.modules.forEach(function (ms) { statsBySlug[ms.slug] = ms; });
 
       const cardsHtml = modules.map(function (m, idx) {
         const subCount = Array.from(m.subsections.values()).filter(function (s) { return s.order > 0; }).length;
         const isLast = idx === modules.length - 1;
+        const ms = statsBySlug[m.slug] || { completed: 0, total: 0, pct: 0 };
         return '' +
           '<div class="dsa-node-wrap">' +
           '  <button type="button" class="dsa-module-card" data-module-slug="' + esc(m.slug) + '" style="--mod-accent:' + esc(m.accent) + '">' +
@@ -203,6 +344,10 @@
           '      <span class="dsa-module-subs">' + subCount + ' ' + (subCount === 1 ? 'subsection' : 'subsections') + '</span>' +
           '    </div>' +
           '    <h2 class="dsa-module-title">' + esc(m.name) + '</h2>' +
+          '    <div class="dsa-mod-prog">' +
+          '      <div class="dsa-mod-prog-bar"><span style="width:' + ms.pct + '%;background:' + esc(m.accent) + '"></span></div>' +
+          '      <span class="dsa-mod-prog-txt">' + ms.completed + ' / ' + ms.total + ' (' + ms.pct + '%)</span>' +
+          '    </div>' +
           '    <div class="dsa-module-meta">' +
           (m.counts.theory ? '<span class="dsa-chip dsa-chip--theory">' + m.counts.theory + ' theory</span>' : '') +
           (m.counts.question ? '<span class="dsa-chip dsa-chip--question">' + m.counts.question + ' questions</span>' : '') +
@@ -218,9 +363,9 @@
         '  <header class="dsa-header">' +
         '    <div>' +
         '      <button type="button" class="dsa-back-btn" id="dsa-back-mountain">← Back to Mountain</button>' +
-        '      <span class="dsa-eyebrow">STRIVER\'S A2Z DSA SHEET · 20 MODULES · 511 ITEMS</span>' +
+        '      <span class="dsa-eyebrow">STRIVER\'S A2Z DSA SHEET · 20 MODULES · ' + analytics.completedItems + ' / ' + analytics.totalEligible + ' COMPLETED (' + analytics.overallPct + '%)</span>' +
         '      <h1 class="dsa-title">DSA with Java Roadmap</h1>' +
-        '      <p class="dsa-subtitle">Select any module to explore its subsections, theory lectures, TakeUForward practice problems, and personal notes.</p>' +
+        '      <p class="dsa-subtitle">Select any module to explore its subsections, theory lectures, TakeUForward practice problems, and personal notes. (495 eligible learning items = 453 questions + 42 theory; 16 module contests excluded from %).</p>' +
         '    </div>' +
         '  </header>' +
         '  <div class="dsa-roadmap-grid">' + cardsHtml + '</div>' +
@@ -247,10 +392,13 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading module…</p></section>';
     try {
-      const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
+      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
       const modules = buildModuleIndex(catalog);
       const mod = modules.find(function (m) { return m.slug === moduleSlug; }) || modules[0];
       if (!mod) throw new Error('Module not found.');
+
+      const itemById = {};
+      (catalog.items || []).forEach(function (it) { itemById[it.id] = it; });
 
       const subsections = Array.from(mod.subsections.values()).sort(function (a, b) {
         if (a.order === 0) return 1;
@@ -258,76 +406,132 @@
         return a.order - b.order;
       });
 
-      const sectionsHtml = subsections.map(function (sub) {
-        const rowsHtml = sub.items.sort(function (a, b) { return a.item_order - b.item_order; }).map(function (it) {
-          const isQuestion = it.item_type === 'question';
-          const hasVideos = it.resources && it.resources.videos && it.resources.videos.length > 0;
-          const platforms = (it.resources && it.resources.platforms) || [];
-          const hasNote = !!(notes[it.id]);
+      function paintModuleView() {
+        const analytics = computeAnalytics(catalog, recordsCache);
+        const modStat = analytics.modules.find(function (ms) { return ms.slug === mod.slug; }) || { completed: 0, total: 0, pct: 0 };
 
-          const titleEl = isQuestion
-            ? '<a class="dsa-item-link" href="' + esc(it.official_source_url) + '" target="_blank" rel="noopener noreferrer" title="Practice on TakeUForward">' + esc(it.item_title) + '</a>'
-            : '<button type="button" class="dsa-item-link dsa-item-link--btn" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
+        const sectionsHtml = subsections.map(function (sub) {
+          let subDone = 0, subEligible = 0;
+          sub.items.forEach(function (it) {
+            if (it.item_type === 'theory' || it.item_type === 'question') {
+              subEligible++;
+              if (statusOf(recordsCache, it.id) === 'completed') subDone++;
+            }
+          });
+          const subPct = subEligible > 0 ? Math.round((subDone / subEligible) * 100) : 0;
 
-          const platformBtns = platforms.map(function (p) {
-            return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + esc(p.platform) + '" aria-label="Open on ' + esc(p.platform) + '">' +
-              platformIconSvg(p.platform) +
-              '</a>';
+          const rowsHtml = sub.items.sort(function (a, b) { return a.item_order - b.item_order; }).map(function (it) {
+            const isQuestion = it.item_type === 'question';
+            const isEligible = it.item_type === 'question' || it.item_type === 'theory';
+            const hasVideos = it.resources && it.resources.videos && it.resources.videos.length > 0;
+            const platforms = (it.resources && it.resources.platforms) || [];
+            const rec = recordsCache[it.id] || {};
+            const st = rec.status || 'not_started';
+            const hasNote = !!(rec.notes);
+
+            const checkBtn = isEligible
+              ? '<button type="button" class="dsa-check-btn' + (st === 'completed' ? ' is-done' : '') + '" data-toggle-complete="' + esc(it.id) + '" title="' + (st === 'completed' ? 'Undo completion' : 'Mark completed') + '" aria-label="' + (st === 'completed' ? 'Undo completion' : 'Mark completed') + '">' +
+                (st === 'completed' ? '✓' : '') +
+                '</button>'
+              : '';
+
+            const attemptBtn = isEligible && st !== 'completed'
+              ? '<button type="button" class="dsa-attempt-btn' + (st === 'in_progress' ? ' is-attempted' : '') + '" data-toggle-attempt="' + esc(it.id) + '" title="' + (st === 'in_progress' ? 'Marked as Attempted' : 'Mark as Attempted') + '">' +
+                (st === 'in_progress' ? 'Attempted' : 'Attempt') +
+                '</button>'
+              : '';
+
+            const titleEl = isQuestion
+              ? '<a class="dsa-item-link' + (st === 'completed' ? ' is-done' : '') + '" href="' + esc(it.official_source_url) + '" target="_blank" rel="noopener noreferrer" title="Practice on TakeUForward">' + esc(it.item_title) + '</a>'
+              : '<button type="button" class="dsa-item-link dsa-item-link--btn' + (st === 'completed' ? ' is-done' : '') + '" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
+
+            const platformBtns = platforms.map(function (p) {
+              return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + esc(p.platform) + '" aria-label="Open on ' + esc(p.platform) + '">' +
+                platformIconSvg(p.platform) +
+                '</a>';
+            }).join('');
+
+            const ytBtn = hasVideos
+              ? '<button type="button" class="dsa-yt-btn" data-open-room="' + esc(it.id) + '" title="Watch video inside Focusly (' + it.resources.videos.length + ')" aria-label="Watch video inside Focusly">' +
+                youtubeIconSvg() +
+                '</button>'
+              : '';
+
+            const roomBtn = '<button type="button" class="dsa-room-btn' + (hasNote ? ' has-note' : '') + '" data-open-room="' + esc(it.id) + '" title="Open Learning Room & Personal Notes">' +
+              (hasNote ? 'Notes •' : 'Room') +
+              '</button>';
+
+            return '' +
+              '<li class="dsa-item-row">' +
+              '  <div class="dsa-item-main">' +
+              checkBtn +
+              '    <span class="dsa-type-badge dsa-type-badge--' + esc(it.item_type) + '">' + esc(it.item_type.toUpperCase()) + '</span>' +
+              titleEl +
+              '  </div>' +
+              '  <div class="dsa-item-actions">' +
+              attemptBtn +
+              platformBtns +
+              ytBtn +
+              roomBtn +
+              '  </div>' +
+              '</li>';
           }).join('');
 
-          const ytBtn = hasVideos
-            ? '<button type="button" class="dsa-yt-btn" data-open-room="' + esc(it.id) + '" title="Watch video inside Focusly (' + it.resources.videos.length + ')" aria-label="Watch video inside Focusly">' +
-              youtubeIconSvg() +
-              '</button>'
-            : '';
-
-          const roomBtn = '<button type="button" class="dsa-room-btn' + (hasNote ? ' has-note' : '') + '" data-open-room="' + esc(it.id) + '" title="Open Learning Room & Personal Notes">' +
-            (hasNote ? 'Notes •' : 'Room') +
-            '</button>';
-
           return '' +
-            '<li class="dsa-item-row">' +
-            '  <div class="dsa-item-main">' +
-            '    <span class="dsa-type-badge dsa-type-badge--' + esc(it.item_type) + '">' + esc(it.item_type.toUpperCase()) + '</span>' +
-            titleEl +
-            '  </div>' +
-            '  <div class="dsa-item-actions">' +
-            platformBtns +
-            ytBtn +
-            roomBtn +
-            '  </div>' +
-            '</li>';
+            '<section class="dsa-subsection" style="--mod-accent:' + esc(mod.accent) + '">' +
+            '  <header class="dsa-sub-head">' +
+            '    <h2>' + (sub.order > 0 ? esc(mod.order + '.' + sub.order + ' ') : '') + esc(sub.name) + '</h2>' +
+            '    <span class="dsa-sub-count">' + (subEligible > 0 ? (subDone + ' / ' + subEligible + ' (' + subPct + '%)') : (sub.items.length + ' items')) + '</span>' +
+            '  </header>' +
+            '  <ul class="dsa-item-list">' + rowsHtml + '</ul>' +
+            '</section>';
         }).join('');
 
-        return '' +
-          '<section class="dsa-subsection" style="--mod-accent:' + esc(mod.accent) + '">' +
-          '  <header class="dsa-sub-head">' +
-          '    <h2>' + (sub.order > 0 ? esc(mod.order + '.' + sub.order + ' ') : '') + esc(sub.name) + '</h2>' +
-          '    <span class="dsa-sub-count">' + sub.items.length + ' items</span>' +
+        container.innerHTML =
+          '<section class="dsa-shell dsa-module-page" aria-label="' + esc(mod.name) + '">' +
+          '  <header class="dsa-header">' +
+          '    <button type="button" class="dsa-back-btn" id="dsa-back-roadmap">← All 20 Modules</button>' +
+          '    <span class="dsa-eyebrow" style="color:' + esc(mod.accent) + '">MODULE ' + String(mod.order).padStart(2, '0') + ' · ' + modStat.completed + ' / ' + modStat.total + ' COMPLETED (' + modStat.pct + '%)</span>' +
+          '    <h1 class="dsa-title">' + esc(mod.name) + '</h1>' +
+          '    <p class="dsa-subtitle">Click a question title to practice on TakeUForward, mark items as Attempted or Completed explicitly, or open the Learning Room for videos &amp; personal notes.</p>' +
           '  </header>' +
-          '  <ul class="dsa-item-list">' + rowsHtml + '</ul>' +
+          '  <div class="dsa-subsections">' + sectionsHtml + '</div>' +
           '</section>';
-      }).join('');
 
-      container.innerHTML =
-        '<section class="dsa-shell dsa-module-page" aria-label="' + esc(mod.name) + '">' +
-        '  <header class="dsa-header">' +
-        '    <button type="button" class="dsa-back-btn" id="dsa-back-roadmap">← All 20 Modules</button>' +
-        '    <span class="dsa-eyebrow" style="color:' + esc(mod.accent) + '">MODULE ' + String(mod.order).padStart(2, '0') + '</span>' +
-        '    <h1 class="dsa-title">' + esc(mod.name) + '</h1>' +
-        '    <p class="dsa-subtitle">Click a question title to practice on TakeUForward, a platform logo to open LeetCode/GFG/Code360, or the YouTube / Room button to study inside Focusly.</p>' +
-        '  </header>' +
-        '  <div class="dsa-subsections">' + sectionsHtml + '</div>' +
-        '</section>';
+        container.querySelector('#dsa-back-roadmap').addEventListener('click', function () {
+          navTo('/dsa');
+        });
+      }
 
-      container.querySelector('#dsa-back-roadmap').addEventListener('click', function () {
-        navTo('/dsa');
-      });
+      paintModuleView();
 
-      container.addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-open-room]');
-        if (!btn) return;
-        navTo('/dsa/room/' + btn.getAttribute('data-open-room'));
+      container.addEventListener('click', async function (e) {
+        const roomBtn = e.target.closest('[data-open-room]');
+        if (roomBtn) {
+          navTo('/dsa/room/' + roomBtn.getAttribute('data-open-room'));
+          return;
+        }
+        const compBtn = e.target.closest('[data-toggle-complete]');
+        if (compBtn) {
+          const id = compBtn.getAttribute('data-toggle-complete');
+          const it = itemById[id];
+          if (!it) return;
+          const cur = statusOf(recordsCache, id);
+          const next = cur === 'completed' ? 'not_started' : 'completed';
+          const res = await setItemStatus(it, next);
+          if (res && res.ok) paintModuleView();
+          return;
+        }
+        const attBtn = e.target.closest('[data-toggle-attempt]');
+        if (attBtn) {
+          const id = attBtn.getAttribute('data-toggle-attempt');
+          const it = itemById[id];
+          if (!it) return;
+          const cur = statusOf(recordsCache, id);
+          const next = cur === 'in_progress' ? 'not_started' : 'in_progress';
+          const res = await setItemStatus(it, next);
+          if (res && res.ok) paintModuleView();
+        }
       });
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
@@ -341,7 +545,7 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Opening Learning Room…</p></section>';
     try {
-      const [catalog, notes] = await Promise.all([loadCatalog(), ensureNotesLoaded()]);
+      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
       const item = (catalog.items || []).find(function (i) { return i.id === itemId; });
       if (!item) throw new Error('Learning item not found: ' + itemId);
 
@@ -351,6 +555,16 @@
       let activeVideoIdx = 0;
       let isFullscreen = false;
       let saveTimer = null;
+
+      if (window.FocuslyCloud && FocuslyCloud.logActivity) {
+        FocuslyCloud.logActivity({
+          type: 'item_opened',
+          label: 'Opened "' + item.item_title + '"',
+          moduleName: item.module_name,
+          itemId: item.id,
+          moduleSlug: modSlug
+        });
+      }
 
       function segmentMetaHtml(v) {
         const seg = parseSegment(v);
@@ -412,6 +626,25 @@
           platformIconSvg(p.platform) + '<span>' + esc(p.platform) + '</span></a>';
       }).join('');
 
+      const initialRec = records[item.id] || {};
+      const initialNote = initialRec.notes || '';
+      const currentStatus = initialRec.status || 'not_started';
+      const isEligible = item.item_type === 'question' || item.item_type === 'theory';
+
+      const progressControlsHtml = isEligible
+        ? '<div class="dsa-room-progress" id="dsa-room-progress">' +
+          '  <span class="dsa-status-pill dsa-status-pill--' + esc(currentStatus) + '" id="dsa-room-status-pill">' +
+          (currentStatus === 'completed' ? 'Completed ✓' : (currentStatus === 'in_progress' ? 'Attempted' : 'Not Started')) +
+          '  </span>' +
+          '  <button type="button" class="btn btn--mini" id="dsa-room-mark-attempt">' +
+          (currentStatus === 'in_progress' ? 'Clear Attempted' : 'Mark as Attempted') +
+          '  </button>' +
+          '  <button type="button" class="btn btn--mini btn--primary" id="dsa-room-mark-complete">' +
+          (currentStatus === 'completed' ? 'Undo Completion' : 'Mark Completed ✓') +
+          '  </button>' +
+          '</div>'
+        : '';
+
       const infoCardHtml =
         '<div class="dsa-info-card">' +
         '  <div class="dsa-info-top">' +
@@ -432,9 +665,8 @@
         '    </a>' +
         platformLinksHtml +
         '  </div>' +
+        progressControlsHtml +
         '</div>';
-
-      const initialNote = notes[item.id] || '';
       const notesHtml =
         '<aside class="dsa-notes-card" aria-label="Personal Notes">' +
         '  <div class="dsa-notes-head">' +
@@ -646,7 +878,43 @@
         });
       }
 
-      // Personal Notes Persistence (focusly.lessons via FocuslyCloud)
+      // Explicit Progress Controls in Learning Room
+      const roomPill = container.querySelector('#dsa-room-status-pill');
+      const roomAttemptBtn = container.querySelector('#dsa-room-mark-attempt');
+      const roomCompleteBtn = container.querySelector('#dsa-room-mark-complete');
+
+      function syncRoomProgressUI(st) {
+        if (roomPill) {
+          roomPill.className = 'dsa-status-pill dsa-status-pill--' + st;
+          roomPill.textContent = st === 'completed' ? 'Completed ✓' : (st === 'in_progress' ? 'Attempted' : 'Not Started');
+        }
+        if (roomAttemptBtn) {
+          roomAttemptBtn.textContent = st === 'in_progress' ? 'Clear Attempted' : 'Mark as Attempted';
+        }
+        if (roomCompleteBtn) {
+          roomCompleteBtn.textContent = st === 'completed' ? 'Undo Completion' : 'Mark Completed ✓';
+        }
+      }
+
+      if (roomAttemptBtn) {
+        roomAttemptBtn.addEventListener('click', async function () {
+          const cur = statusOf(recordsCache, item.id);
+          const next = cur === 'in_progress' ? 'not_started' : 'in_progress';
+          const res = await setItemStatus(item, next);
+          if (res && res.ok) syncRoomProgressUI(next);
+        });
+      }
+
+      if (roomCompleteBtn) {
+        roomCompleteBtn.addEventListener('click', async function () {
+          const cur = statusOf(recordsCache, item.id);
+          const next = cur === 'completed' ? 'not_started' : 'completed';
+          const res = await setItemStatus(item, next);
+          if (res && res.ok) syncRoomProgressUI(next);
+        });
+      }
+
+      // Personal Notes Persistence (focusly.lessons via FocuslyCloud — preserves item status!)
       const textarea = container.querySelector('#dsa-notes-textarea');
       const statusEl = container.querySelector('#dsa-notes-status');
       const saveBtn = container.querySelector('#dsa-notes-save');
@@ -655,10 +923,26 @@
       async function persistNotes(text) {
         if (statusEl) statusEl.textContent = 'Saving…';
         if (window.FocuslyCloud && FocuslyCloud.saveLessonNote) {
-          const res = await FocuslyCloud.saveLessonNote('dsa', item.id, text);
+          const curStatus = statusOf(recordsCache, item.id);
+          const hadNote = !!(recordsCache[item.id] && recordsCache[item.id].notes);
+          const res = await FocuslyCloud.saveLessonNote('dsa', item.id, text, curStatus);
           if (res && res.ok) {
-            notesCache[item.id] = text;
+            recordsCache[item.id] = {
+              status: curStatus,
+              notes: text,
+              completed_at: (recordsCache[item.id] && recordsCache[item.id].completed_at) || null,
+              updated_at: res.updatedAt
+            };
             if (statusEl) statusEl.textContent = text ? 'Saved to Supabase ✓' : 'Notes cleared';
+            if (text && FocuslyCloud.logActivity) {
+              FocuslyCloud.logActivity({
+                type: hadNote ? 'notes_updated' : 'notes_created',
+                label: (hadNote ? 'Updated notes for "' : 'Created notes for "') + item.item_title + '"',
+                moduleName: item.module_name,
+                itemId: item.id,
+                moduleSlug: modSlug
+              });
+            }
             return;
           }
           if (statusEl) statusEl.textContent = 'Save failed: ' + (res && res.reason ? res.reason : 'error');
@@ -688,9 +972,10 @@
           textarea.value = '';
           if (statusEl) statusEl.textContent = 'Deleting…';
           if (window.FocuslyCloud && FocuslyCloud.deleteLessonNote) {
-            const res = await FocuslyCloud.deleteLessonNote('dsa', item.id);
+            const curStatus = statusOf(recordsCache, item.id);
+            const res = await FocuslyCloud.deleteLessonNote('dsa', item.id, curStatus);
             if (res && res.ok) {
-              delete notesCache[item.id];
+              if (recordsCache[item.id]) recordsCache[item.id].notes = '';
               if (statusEl) statusEl.textContent = 'Deleted from Supabase';
               return;
             }
@@ -705,10 +990,13 @@
 
   DSA.clearNotesCache = function () {
     cleanupPlayer();
-    notesCache = {};
-    notesLoaded = false;
+    recordsCache = {};
+    recordsLoaded = false;
   };
 
+  DSA.loadCatalog = loadCatalog;
+  DSA.ensureRecordsLoaded = ensureRecordsLoaded;
+  DSA.computeAnalytics = computeAnalytics;
   DSA.cleanupPlayer = cleanupPlayer;
   DSA._parseSegment = parseSegment;
   DSA._formatTime = formatTime;

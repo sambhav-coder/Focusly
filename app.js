@@ -646,6 +646,12 @@
     const main = $('main-content');
     syncTopbar();
 
+    if (currentPath === '/profile' && window.FocuslyProfile) {
+      destroyMountain();
+      document.title = 'Focusly — Profile & Analytics';
+      FocuslyProfile.render(main, s.user);
+      return;
+    }
     if (currentPath.indexOf('/dsa/room/') === 0 && window.FocuslyDSA) {
       destroyMountain();
       const itemId = decodeURIComponent(currentPath.slice('/dsa/room/'.length));
@@ -697,6 +703,7 @@
     const nav = $('topbar');
     nav && nav.addEventListener('click', e => {
       if (e.target.closest('#nav-logout')) { logout(); return; }
+      if (e.target.closest('#nav-profile')) { goPath('/profile'); return; }
       if (e.target.closest('#nav-home')) { goPath('/dashboard'); return; }
       if (e.target.closest('#nav-challenges')) {
         if (currentPath !== '/dashboard') {
@@ -725,7 +732,7 @@
     const session = await sessionPromise;
     if (session && session.user) {
       await completeAuthSession(session);
-      if (initialPath.indexOf('/dsa') === 0) {
+      if (initialPath === '/profile' || initialPath.indexOf('/dsa') === 0) {
         goPath(initialPath, true);
       }
       return;
