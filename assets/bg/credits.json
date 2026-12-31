@@ -1,0 +1,112 @@
+[
+  {
+    "collection": "dsa",
+    "slug": "keyboard",
+    "file": "assets/bg/dsa/keyboard.jpg",
+    "title": "Keychron K8 Non-Backlight Wireless Mechanical Keyboard (closeup).jpg",
+    "artist": "Triple-green",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Keychron_K8_Non-Backlight_Wireless_Mechanical_Keyboard_(closeup).jpg"
+  },
+  {
+    "collection": "dsa",
+    "slug": "server-room",
+    "file": "assets/bg/dsa/server-room.jpg",
+    "title": "COMPUTER ROOM DISCHARGE.JPG",
+    "artist": "Keith4048",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:COMPUTER_ROOM_DISCHARGE.JPG"
+  },
+  {
+    "collection": "dsa",
+    "slug": "math-board",
+    "file": "assets/bg/dsa/math-board.jpg",
+    "title": "CMAP - Centre de Mathématiques Appliquées de l'Ecole polytechnique.jpg",
+    "artist": "Jérémy Barande",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CMAP_-_Centre_de_Math%C3%A9matiques_Appliqu%C3%A9es_de_l%27Ecole_polytechnique.jpg"
+  },
+  {
+    "collection": "dsa",
+    "slug": "library-study",
+    "file": "assets/bg/dsa/library-study.jpg",
+    "title": "North Korea-Pyongyang-Grand People's Study House-Books-01.jpg",
+    "artist": "Attribution to (Stephan) at Flickr and http://nk.subnetwork.org/",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Korea-Pyongyang-Grand_People%27s_Study_House-Books-01.jpg"
+  },
+  {
+    "collection": "dsa",
+    "slug": "night-code",
+    "file": "assets/bg/dsa/night-code.jpg",
+    "title": "Prince of Wales Theatre - Coventry Street, London - Mamma Mia! - Christmas lights (6438793215).jpg",
+    "artist": "Elliott Brown from Birmingham, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prince_of_Wales_Theatre_-_Coventry_Street,_London_-_Mamma_Mia!_-_Christmas_lights_(6438793215).jpg"
+  },
+  {
+    "collection": "flutter",
+    "slug": "devices",
+    "file": "assets/bg/flutter/devices.jpg",
+    "title": "Cuddling with multiple devices.jpg",
+    "artist": "Jeremy Keith",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuddling_with_multiple_devices.jpg"
+  },
+  {
+    "collection": "journey",
+    "slug": "summit-flag",
+    "file": "assets/bg/journey/summit-flag.jpg",
+    "title": "Carstensz Pyramid.jpg",
+    "artist": "Mário Simoes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carstensz_Pyramid.jpg"
+  },
+  {
+    "collection": "journey",
+    "slug": "sunrise-peak",
+    "file": "assets/bg/journey/sunrise-peak.jpg",
+    "title": "Sunrise at Munsiyari - I (14547053363).jpg",
+    "artist": "Abhijit Kar Gupta from Kolkata, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Munsiyari_-_I_(14547053363).jpg"
+  },
+  {
+    "collection": "journey",
+    "slug": "star-trail",
+    "file": "assets/bg/journey/star-trail.jpg",
+    "title": "La Silla's Starry Night.jpg",
+    "artist": "Nico Housen, European Southern Observatory",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Silla%27s_Starry_Night.jpg"
+  },
+  {
+    "collection": "journey",
+    "slug": "path-forest",
+    "file": "assets/bg/journey/path-forest.jpg",
+    "title": "Light Through The Fog (59596778).jpeg",
+    "artist": "Donnie Nunley",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_Through_The_Fog_(59596778).jpeg"
+  },
+  {
+    "collection": "journey",
+    "slug": "climbers",
+    "file": "assets/bg/journey/climbers.jpg",
+    "title": "Early Mountain Climbers (6997816173).jpg",
+    "artist": "Mount Rainier National Park from Ashford, WA, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Early_Mountain_Climbers_(6997816173).jpg"
+  }
+]

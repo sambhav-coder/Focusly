@@ -386,14 +386,14 @@ const FOCUSLY_DATA = {
       {
         day: 10,
         title: 'Insertion Sort & Cycle Sort (Amazon/Google Qs)',
-        kunalTopic: 'Insertion Sort + Cycle Sort Interview Questions',
+        kunalTopic: 'Insertion Sort Algorithm - Theory + Code (companion video: Cycle Sort — youtube.com/watch?v=JfinxytTYFQ)',
         duration: '~1 hr 30 min',
         videoType: 'youtube',
-        videoId: 'JfinxytTYFO',
+        videoId: 'By_5-RRqVeE',
         timeline: [
-          { time: '00:00', label: 'Insertion Sort (Also watch By_5-RRqVeE)' },
-          { time: '15:00', label: 'Cycle Sort Pattern: Numbers in Range [1, N] or [0, N]' },
-          { time: '45:00', label: 'Find All Duplicates & First Missing Positive' }
+          { time: '00:00', label: 'Insertion Sort theory, code & complexity' },
+          { time: '30:40', label: 'Next: Cycle Sort pattern (youtube.com/watch?v=JfinxytTYFQ)' },
+          { time: '45:00', label: 'Cycle Sort: numbers in range [1, N] → Find Duplicate & First Missing Positive' }
         ],
         tasks: [
           {
@@ -830,7 +830,8 @@ const FOCUSLY_DATA = {
         timestamps: [
           { sec: 6366, time: '01:46:06', label: 'for, while, do-while Loops & break/continue' },
           { sec: 7849, time: '02:10:49', label: 'Functions, Named Parameters & Records' },
-          { sec: 26386, time: '07:19:46', label: 'Bonus: Dart 3 Records & Pattern Matching' }
+          { sec: 26386, time: '07:19:46', label: '(Bonus) Creating Records' },
+          { sec: 26637, time: '07:23:57', label: '(Bonus) Patterns & Pattern Matching' }
         ],
         updates: [
           'Dart 3 introduces Records `(int, String)` so functions can return multiple values cleanly without creating dummy wrapper classes!'
@@ -892,7 +893,9 @@ const FOCUSLY_DATA = {
           { sec: 15303, time: '04:15:03', label: 'Polymorphism, Abstraction, Encapsulation' },
           { sec: 15974, time: '04:26:14', label: 'Mixins & Dart 3 Class Modifiers (sealed/final/base)' },
           { sec: 16848, time: '04:40:48', label: 'Lists & Higher-Order Methods' },
-          { sec: 19384, time: '05:23:04', label: 'Sets, Maps & Enums' }
+          { sec: 19384, time: '05:23:04', label: 'Sets' },
+          { sec: 19539, time: '05:25:39', label: 'Maps' },
+          { sec: 21032, time: '05:50:32', label: 'Enums' }
         ],
         updates: [
           'Dart 3 `sealed class` is huge for Flutter state management (Loading, Success, Error) because `switch` enforces exhaustiveness at compile time!'
@@ -1013,9 +1016,10 @@ const FOCUSLY_DATA = {
         videoId: 'CzRQ9mnmh44',
         startSec: 41400,
         timestamps: [
-          { sec: 41400, time: '11:30:00', label: 'StatelessWidget vs StatefulWidget Lifecycle' },
-          { sec: 43200, time: '12:00:00', label: 'TextEditingController, setState() & dispose()' },
-          { sec: 45600, time: '12:40:00', label: 'Cupertino vs Material Design in Flutter' }
+          { sec: 42707, time: '11:51:47', label: 'StatefulWidget' },
+          { sec: 44831, time: '12:27:11', label: 'setState' },
+          { sec: 46754, time: '12:59:14', label: 'initState and dispose' },
+          { sec: 46925, time: '13:02:05', label: 'Recap & Widgets LifeCycle' }
         ],
         updates: [
           'Always call `textEditingController.dispose()` inside `@override void dispose()` to prevent memory leaks!'
@@ -1037,15 +1041,18 @@ const FOCUSLY_DATA = {
       },
       {
         day: 9,
-        title: 'Weather App UI: Cards, BackdropFilter & Horizontal Lists',
-        rivaanSection: '20-Hr Course: 13:09:53 → 15:10:00',
-        duration: '2 hr 00 min',
+        title: 'Weather App UI: Cards, BackdropFilter & Layout Widgets',
+        rivaanSection: '20-Hr Course: 13:09:53 → 14:35:02',
+        duration: '1 hr 25 min',
         videoId: 'CzRQ9mnmh44',
         startSec: 47393,
         timestamps: [
           { sec: 47393, time: '13:09:53', label: 'Weather App Demo & Project Setup' },
-          { sec: 48408, time: '13:26:48', label: 'Card, ClipRRect, BackdropFilter & Blur' },
-          { sec: 51000, time: '14:10:00', label: 'ListView.builder & Reusable Info Cards' }
+          { sec: 48862, time: '13:34:22', label: 'Card Widget' },
+          { sec: 49535, time: '13:45:35', label: 'ClipRRect Widget' },
+          { sec: 49621, time: '13:47:01', label: 'Backdrop and ImageFilter Widget' },
+          { sec: 50294, time: '13:58:14', label: 'Row Widget' },
+          { sec: 51907, time: '14:25:07', label: 'Passing Arguments' }
         ],
         updates: [
           'Use `ListView.builder` instead of `Row` inside `SingleChildScrollView` for long lists — it lazily renders only visible items.'
@@ -1053,8 +1060,8 @@ const FOCUSLY_DATA = {
         tasks: [
           {
             id: 'fl-d9-t1',
-            title: 'Watch 13:09:53 to 15:10:00',
-            desc: 'Build the glassmorphic Weather App UI.',
+            title: 'Watch 13:09:53 to 14:35:02',
+            desc: 'Build the glassmorphic Weather App UI (Card, ClipRRect, BackdropFilter, Row).',
             difficulty: 'Medium'
           },
           {
@@ -1068,14 +1075,17 @@ const FOCUSLY_DATA = {
       {
         day: 10,
         title: 'Weather App API: HTTP, JSON Parsing & FutureBuilder',
-        rivaanSection: '20-Hr Course: 15:10:00 → 17:38:40',
-        duration: '2 hr 28 min',
+        rivaanSection: '20-Hr Course: 14:35:02 → 16:32:15',
+        duration: '1 hr 57 min',
         videoId: 'CzRQ9mnmh44',
-        startSec: 54600,
+        startSec: 52502,
         timestamps: [
-          { sec: 54600, time: '15:10:00', label: 'http Package & OpenWeatherMap API' },
-          { sec: 57600, time: '16:00:00', label: 'FutureBuilder, Loading & Error States' },
-          { sec: 60600, time: '16:50:00', label: 'Date Formatting with intl Package' }
+          { sec: 52502, time: '14:35:02', label: 'http plugin in Flutter' },
+          { sec: 52692, time: '14:38:12', label: 'OpenMapWeather API' },
+          { sec: 53285, time: '14:48:05', label: 'Extracting Data from API' },
+          { sec: 54415, time: '15:06:55', label: 'FutureBuilder Widget' },
+          { sec: 56382, time: '15:39:42', label: 'ListView.builder Widget' },
+          { sec: 57023, time: '15:50:23', label: 'Date Formatting using intl' }
         ],
         updates: [
           'Never hardcode API keys in public GitHub repos! Use `--dart-define=WEATHER_API_KEY=...` or `.env` with `.gitignore`.'
@@ -1083,7 +1093,7 @@ const FOCUSLY_DATA = {
         tasks: [
           {
             id: 'fl-d10-t1',
-            title: 'Watch 15:10:00 to 17:38:40',
+            title: 'Watch 14:35:02 to 16:32:15',
             desc: 'Connect live OpenWeatherMap API and handle loading/error states.',
             difficulty: 'Medium'
           },
@@ -1098,13 +1108,18 @@ const FOCUSLY_DATA = {
       {
         day: 11,
         title: 'Shop App: Assets, Dummy Data & Product Grid/List',
-        rivaanSection: '20-Hr Course: 17:38:40 → 18:37:33',
-        duration: '59 min',
+        rivaanSection: '20-Hr Course: 16:32:15 → 18:09:51',
+        duration: '1 hr 38 min',
         videoId: 'CzRQ9mnmh44',
-        startSec: 63520,
+        startSec: 59535,
         timestamps: [
-          { sec: 63520, time: '17:38:40', label: 'Images, pubspec.yaml Assets & Dummy Data' },
-          { sec: 65391, time: '18:09:51', label: 'Displaying Products List & Filter Chips' }
+          { sec: 59535, time: '16:32:15', label: 'Shop App Demo' },
+          { sec: 59612, time: '16:33:32', label: 'Shop App Project Setup (Fonts, Theme, ColorScheme)' },
+          { sec: 60743, time: '16:52:23', label: 'Header (SafeArea Widget)' },
+          { sec: 61166, time: '16:59:26', label: 'Expanded Widget' },
+          { sec: 62056, time: '17:14:16', label: 'Chip Widget' },
+          { sec: 63520, time: '17:38:40', label: 'Images and Dummy Data' },
+          { sec: 63912, time: '17:45:12', label: 'Displaying Products List on Home Page (Image Widget)' }
         ],
         updates: [
           'Use `Theme.of(context).colorScheme.primary` (Material 3) and `FilterChip` for category filtering.'
@@ -1112,7 +1127,7 @@ const FOCUSLY_DATA = {
         tasks: [
           {
             id: 'fl-d11-t1',
-            title: 'Watch 17:38:40 to 18:37:33',
+            title: 'Watch 16:32:15 to 18:09:51',
             desc: 'Configure `pubspec.yaml` assets and build the Shop Home screen.',
             difficulty: 'Medium'
           },
@@ -1127,14 +1142,16 @@ const FOCUSLY_DATA = {
       {
         day: 12,
         title: 'Shop App: Product Details, Navigation & BottomNavBar',
-        rivaanSection: '20-Hr Course: 18:37:33 → 19:11:59',
-        duration: '34 min',
+        rivaanSection: '20-Hr Course: 18:09:51 → 19:11:59',
+        duration: '1 hr 02 min',
         videoId: 'CzRQ9mnmh44',
-        startSec: 67053,
+        startSec: 65391,
         timestamps: [
-          { sec: 67053, time: '18:37:33', label: 'Designing Product Details Page' },
-          { sec: 67700, time: '18:48:20', label: 'Navigator.push & Route Arguments' },
-          { sec: 68950, time: '19:09:10', label: 'BottomNavigationBar & IndexedStack' }
+          { sec: 65391, time: '18:09:51', label: 'Designing Product Details Page (Spacer and Flex Widget)' },
+          { sec: 67053, time: '18:37:33', label: 'Navigation & Routing' },
+          { sec: 67700, time: '18:48:20', label: 'How Navigator Works Behind The Scenes? (And State Management)' },
+          { sec: 68399, time: '18:59:59', label: 'BottomNavigationBar Widget' },
+          { sec: 68950, time: '19:09:10', label: 'IndexedStack Widget' }
         ],
         updates: [
           '⚠️ FLUTTER 3.12–3.29+ UPDATE: `WillPopScope` is DEPRECATED! Use `PopScope(canPop: ..., onPopInvokedWithResult: (didPop, result) { ... })` for back-button interception.',
@@ -1143,7 +1160,7 @@ const FOCUSLY_DATA = {
         tasks: [
           {
             id: 'fl-d12-t1',
-            title: 'Watch 18:37:33 to 19:11:59',
+            title: 'Watch 18:09:51 to 19:11:59',
             desc: 'Implement Product Details page and tab navigation with `IndexedStack`.',
             difficulty: 'Medium'
           },
@@ -1163,9 +1180,10 @@ const FOCUSLY_DATA = {
         videoId: 'CzRQ9mnmh44',
         startSec: 69119,
         timestamps: [
-          { sec: 69119, time: '19:11:59', label: 'Designing Cart Page & Provider Setup' },
-          { sec: 71480, time: '19:51:20', label: 'ChangeNotifierProvider & context.watch/read' },
-          { sec: 72018, time: '20:00:18', label: 'AlertDialog & Provider Extension Methods' }
+          { sec: 69119, time: '19:11:59', label: 'Designing Cart Page (ListTile Widget)' },
+          { sec: 69758, time: '19:22:38', label: 'State Management with Provider, SnackBar' },
+          { sec: 71480, time: '19:51:20', label: 'Dialogs in Flutter' },
+          { sec: 72018, time: '20:00:18', label: 'Provider Extension Methods on BuildContext & Recap' }
         ],
         updates: [
           'Learn `Provider` here because many legacy codebases use it, then on Day 15 you will upgrade to **Riverpod 2** (which Rivaan recommends for modern production apps).'
@@ -1187,13 +1205,18 @@ const FOCUSLY_DATA = {
       },
       {
         day: 14,
-        title: 'Week 2 Build Day: Clean Architecture & Local Storage',
-        rivaanSection: 'Consolidation + SharedPreferences / SQLite',
-        duration: '2 hr Build',
+        title: 'Responsive UI, InheritedWidget & Build Day',
+        rivaanSection: '20-Hr Course: 20:09:55 → 20:46:53 (Course Finale)',
+        duration: '37 min video + 2 hr build',
         videoId: 'CzRQ9mnmh44',
-        startSec: 69119,
+        startSec: 72595,
         timestamps: [
-          { sec: 69119, time: '19:11:59', label: 'Review State Management Patterns' }
+          { sec: 72595, time: '20:09:55', label: 'Flutter Responsive UI (MediaQuery)' },
+          { sec: 73995, time: '20:33:15', label: 'InheritedWidget vs InheritedModel' },
+          { sec: 74103, time: '20:35:03', label: 'Responsive UI in Flutter (LayoutBuilder Widget)' },
+          { sec: 74521, time: '20:42:01', label: 'MediaQuery vs LayoutBuilder' },
+          { sec: 74724, time: '20:45:24', label: 'Challenge: Make Weather App Responsive' },
+          { sec: 74813, time: '20:46:53', label: 'Conclusion' }
         ],
         updates: [
           'Internships expect clean folder structure: `lib/features/<feature>/{data,domain,presentation}` or `models/`, `services/`, `providers/`, `screens/`, `widgets/`.'
@@ -1216,14 +1239,23 @@ const FOCUSLY_DATA = {
       {
         day: 15,
         title: 'Modern State Management: Riverpod 2 + Generator',
-        rivaanSection: 'Rivaan Ranawat: Flutter Riverpod 2 Tutorial',
-        duration: '1 hr 30 min',
-        videoId: 'wCRy6bZIHEo',
+        rivaanSection: 'Rivaan Ranawat — Flutter Riverpod 2 Tutorial for Beginners (1 hr 54 min)',
+        duration: '1 hr 54 min',
+        videoId: 'pwflXIA-6YQ',
         startSec: 0,
         timestamps: [
-          { sec: 0, time: '00:00:00', label: 'Why Riverpod over Provider?' },
-          { sec: 1200, time: '00:20:00', label: 'Provider, StateNotifierProvider & FutureProvider' },
-          { sec: 2700, time: '00:45:00', label: 'Riverpod Generator (@riverpod)' }
+          { sec: 0, time: '00:00:00', label: 'Introduction & Why should we use Riverpod?' },
+          { sec: 81, time: '00:01:21', label: 'ProviderScope' },
+          { sec: 187, time: '00:03:07', label: 'Provider' },
+          { sec: 415, time: '00:06:55', label: 'Reading Providers using ConsumerWidget' },
+          { sec: 821, time: '00:13:41', label: 'ref.watch vs ref.read' },
+          { sec: 1100, time: '00:18:20', label: 'StateProvider' },
+          { sec: 1525, time: '00:25:25', label: 'StateNotifier & StateNotifierProvider' },
+          { sec: 3221, time: '00:53:41', label: 'FutureProvider' },
+          { sec: 3563, time: '00:59:23', label: 'AsyncValue' },
+          { sec: 4432, time: '01:13:52', label: 'StreamProvider' },
+          { sec: 6325, time: '01:45:25', label: 'Riverpod Generator + Annotation' },
+          { sec: 6862, time: '01:54:22', label: 'Conclusion' }
         ],
         updates: [
           'Riverpod 2.x/3.x with `AsyncNotifier` & `@riverpod` code generation is the #1 most requested state management skill in Indian Flutter internships (alongside Bloc).'

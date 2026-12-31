@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "climber",
+    "file": "assets/intro/climber.jpg",
+    "title": "Chimborazo climbers on top.jpg",
+    "artist": "ProfessorX",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chimborazo_climbers_on_top.jpg"
+  },
+  {
+    "slug": "study",
+    "file": "assets/intro/study.jpg",
+    "title": "Unitomo Students 1.jpg",
+    "artist": "CraigLHodges",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Unitomo_Students_1.jpg"
+  },
+  {
+    "slug": "code",
+    "file": "assets/intro/code.jpg",
+    "title": "Informatics General programmer at terminal.jpg",
+    "artist": "Jonathan Schilling",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Informatics_General_programmer_at_terminal.jpg"
+  },
+  {
+    "slug": "sunrise",
+    "file": "assets/intro/sunrise.jpg",
+    "title": "Sunrise over mountains in Denali National Park.jpg",
+    "artist": "Frank K. from Anchorage, Alaska, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_over_mountains_in_Denali_National_Park.jpg"
+  },
+  {
+    "slug": "night",
+    "file": "assets/intro/night.jpg",
+    "title": "Rise of the Milky Way.jpg",
+    "artist": "Y. Beletsky/ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rise_of_the_Milky_Way.jpg"
+  },
+  {
+    "slug": "trail",
+    "file": "assets/intro/trail.jpg",
+    "title": "Cox Creek Trail Hiking Path - panoramio.jpg",
+    "artist": "Shane Smith",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cox_Creek_Trail_Hiking_Path_-_panoramio.jpg"
+  }
+]
