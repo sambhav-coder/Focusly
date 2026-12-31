@@ -1859,8 +1859,15 @@ body[data-track="flutter"] .project-card::before,
 }
 
 /* Compact 440px Translucent Glass Registration Card */
+.modal-root:has(.reg) {
+  padding: 16px !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
 .modal:has(.reg) {
-  width: min(440px, calc(100vw - 28px)) !important;
+  width: min(440px, 100%) !important;
+  box-sizing: border-box !important;
   padding: 20px 22px !important;
   border-radius: 18px !important;
 }
@@ -2136,8 +2143,18 @@ body[data-track="flutter"] .project-card::before,
 
 .auth-pw-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.auth-pw-grid > .field {
+  min-width: 0;
+}
+
+.modal:has(.reg) .field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .modal:has(.reg) .field input[type="password"] {
