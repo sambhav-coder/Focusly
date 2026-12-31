@@ -1811,3 +1811,105 @@ body[data-track="flutter"] .project-card::before,
   background: rgba(10, 8, 24, 0.68) !important;
   border-color: rgba(196, 181, 253, 0.28) !important;
 }
+
+/* ============================================================================
+   FINAL VISUAL REFINEMENT — SAFE AREA + COMPACT 440PX GLASS REGISTRATION
+   ========================================================================== */
+body.intro-active .reg-bg-stage .intro-bg {
+  top: 28vh;
+  height: 72vh;
+  transition: top 0.6s var(--ease), height 0.6s var(--ease);
+}
+
+.reg-bg-stage .intro-bg {
+  transition: top 0.6s var(--ease), height 0.6s var(--ease);
+}
+
+.reg-bg-stage .intro-slide {
+  background-position: center center !important;
+}
+
+.intro-overlay {
+  padding-top: clamp(16px, 3.5vh, 34px) !important;
+}
+
+.intro-overlay .intro-content {
+  gap: 8px !important;
+}
+
+.intro-overlay .brain-mark--intro .brain-svg {
+  width: 48px !important;
+  height: 48px !important;
+}
+
+/* Compact 440px Translucent Glass Registration Card */
+.modal:has(.reg) {
+  width: min(440px, calc(100vw - 28px)) !important;
+  padding: 20px 22px !important;
+  border-radius: 18px !important;
+}
+
+.modal-root:has(.reg) .modal::before {
+  margin-bottom: 6px !important;
+  font-size: 0.65rem !important;
+}
+
+.modal:has(.reg) .reg {
+  gap: 12px !important;
+}
+
+.modal:has(.reg) .reg__head {
+  gap: 4px !important;
+  padding-bottom: 10px !important;
+}
+
+.modal:has(.reg) .reg__title {
+  font-size: 1.55rem !important;
+}
+
+.modal:has(.reg) .reg__head .muted {
+  font-size: 0.78rem !important;
+}
+
+.modal:has(.reg) .field {
+  gap: 4px !important;
+}
+
+.modal:has(.reg) .field input[type="text"],
+.modal:has(.reg) .field input[type="email"] {
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  font-size: 0.88rem !important;
+}
+
+.modal:has(.reg) .goal-cards {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+
+.modal:has(.reg) .goal-card {
+  min-height: 88px !important;
+  padding: 10px 12px !important;
+  gap: 4px !important;
+}
+
+.modal:has(.reg) .goal-card b {
+  font-size: 0.85rem !important;
+}
+
+.modal:has(.reg) .goal-card > span:not([class]) {
+  font-size: 0.72rem !important;
+  line-height: 1.35 !important;
+}
+
+.modal:has(.reg) .reg__foot .btn {
+  min-width: 140px !important;
+  padding: 9px 16px !important;
+  font-size: 0.85rem !important;
+}
+
+@media (max-width: 480px) {
+  .modal:has(.reg) .goal-cards {
+    grid-template-columns: 1fr !important;
+  }
+}

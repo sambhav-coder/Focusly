@@ -184,9 +184,12 @@
       return;
     }
 
-    // Wait briefly for Yellowtail script font so typography never swaps mid-intro
-    if (D.fonts && D.fonts.load) {
-      await Promise.race([D.fonts.load('400 72px "Yellowtail"'), sleep(750)]);
+    // Wait for Yellowtail script font to be 100% loaded before showing intro (prevents any font swap)
+    if (D.fonts) {
+      await Promise.race([
+        Promise.all([D.fonts.ready, D.fonts.load('400 72px "Yellowtail"')]),
+        sleep(1200)
+      ]);
     }
 
     ensureSharedBg();
@@ -197,12 +200,32 @@
     overlay.classList.add('is-live');
     D.body.classList.add('intro-active');
 
+    // Character-by-character typing animation for "Focusly"
+    const typedEl = $('intro-typed');
+    const word = 'Focusly';
+    let typeTimer = null;
+    if (typedEl) {
+      if (REDUCED) {
+        typedEl.textContent = word;
+      } else {
+        typedEl.textContent = '';
+        let ci = 0;
+        typeTimer = setInterval(() => {
+          if (introAborted) { clearInterval(typeTimer); return; }
+          ci++;
+          typedEl.textContent = word.slice(0, ci);
+          if (ci >= word.length) clearInterval(typeTimer);
+        }, 135);
+      }
+    }
+
     let resolveFn;
     const done = new Promise(r => { resolveFn = r; });
 
     const finish = () => {
       if (introAborted) return;
       introAborted = true;
+      if (typeTimer) clearInterval(typeTimer);
       overlay.classList.add('is-done');
       D.body.classList.remove('intro-active');
       setTimeout(() => {
