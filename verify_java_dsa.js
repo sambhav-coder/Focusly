@@ -9,7 +9,24 @@ const audit = JSON.parse(fs.readFileSync(path.join(__dirname, 'docs/java-dsa-aud
 // Mock browser globals + isolated FocuslyCloud for behavioral testing
 const mockCloudStore = { dsa: {}, dsa_java: {} };
 global.window = global;
-global.document = { createElement: () => ({}) };
+global.window.location = { origin: 'http://localhost:8080', search: '' };
+function makeMockEl() {
+  return {
+    innerHTML: '',
+    hidden: false,
+    textContent: '',
+    value: '',
+    className: '',
+    classList: { toggle: () => {}, add: () => {}, remove: () => {} },
+    setAttribute: () => {},
+    getAttribute: () => '',
+    addEventListener: () => {},
+    replaceWith: () => {},
+    querySelector: () => makeMockEl(),
+    querySelectorAll: () => []
+  };
+}
+global.document = { createElement: () => makeMockEl() };
 global.fetch = async (url) => {
   if (url.includes('dsa-java-catalog.json')) return { ok: true, json: async () => javaCat };
   return { ok: true, json: async () => dsaCat };
@@ -93,6 +110,25 @@ async function check(name, fn) {
     assert.strictEqual(javaRecs['java-m04-r6'].status, 'in_progress');
     assert.strictEqual(cppRecs['java-m04-r6'], undefined);
     assert.strictEqual(javaRecs['a2z-81'], undefined);
+  });
+
+  await check('DSA.renderRoadmap, renderModule, and renderLearningRoom (C++ & Java) execute without ReferenceError', async () => {
+    const container = makeMockEl();
+    await DSA.renderRoadmap(container);
+    assert(container.innerHTML.includes('Beginner Problems'), 'Roadmap did not render modules');
+    assert(!container.innerHTML.includes('dsa-error'), `Roadmap rendered error: ${container.innerHTML}`);
+
+    await DSA.renderModule(container, 'binary-search');
+    assert(container.innerHTML.includes('Search X in sorted array'), 'Module did not render items');
+    assert(!container.innerHTML.includes('dsa-error'), `Module rendered error: ${container.innerHTML}`);
+
+    await DSA.renderLearningRoom(container, 'a2z-81');
+    assert(container.innerHTML.includes('dsa-tab-cpp') && container.innerHTML.includes('dsa-tab-java'), 'C++ room missing selector');
+    assert(!container.innerHTML.includes('dsa-error'), `C++ room rendered error: ${container.innerHTML}`);
+
+    await DSA.renderLearningRoom(container, 'a2z-81?lang=java');
+    assert(container.innerHTML.includes('Java Study Notes'), 'Java room did not render');
+    assert(!container.innerHTML.includes('dsa-error'), `Java room rendered error: ${container.innerHTML}`);
   });
 
   console.log(`ALL ${passed} JAVA DSA BEHAVIORAL CHECKS PASSED`);

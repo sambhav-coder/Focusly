@@ -377,7 +377,7 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Striver A2Z DSA Roadmap…</p></section>';
     try {
-      const [catalog, _records, javaCatalog] = await Promise.all([loadCatalog(), ensureRecordsLoaded(), loadJavaCatalog()]);
+      const [catalog, records, javaCatalog] = await Promise.all([loadCatalog(), ensureRecordsLoaded(), loadJavaCatalog()]);
       const modules = buildModuleIndex(catalog);
       const analytics = computeAnalytics(catalog, records);
       const statsBySlug = {};
