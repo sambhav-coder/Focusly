@@ -58,14 +58,6 @@
             "video_id": "Wr_P53PRBMU",
             "topic_association": "Beginner Problems / Fundamentals of Programming",
             "verification_status": "present_in_tuf_source"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Introduction to Programming - Types of Languages, Memory Management",
-            "url": "https://www.youtube.com/watch?v=wn49bJOYAZM",
-            "video_id": "wn49bJOYAZM",
-            "topic_association": "Beginner Problems / Programming and What Are Computers?",
-            "verification_status": "verified_oembed"
           }
         ]
       }
@@ -219,15 +211,6 @@
             "video_id": "4j76dXjfuVc",
             "topic_association": "Beginner Problems / Fundamentals of Programming",
             "verification_status": "present_in_tuf_source"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "First Java Program - Input/Output, Debugging and Datatypes",
-            "url": "https://www.youtube.com/watch?v=TAtrPoaJ7gc",
-            "video_id": "TAtrPoaJ7gc",
-            "topic_association": "Beginner Problems / Programming Languages and Choosing a Path",
-            "verification_status": "verified_oembed",
-            "segment_status": "pending_verification"
           }
         ]
       }
@@ -1335,14 +1318,6 @@
         "platforms": [],
         "videos": [
           {
-            "instructor": "Kunal Kushwaha",
-            "title": "Introduction to Arrays and ArrayList in Java",
-            "url": "https://www.youtube.com/watch?v=n60Dn0UsbEk",
-            "video_id": "n60Dn0UsbEk",
-            "topic_association": "Beginner Problems / Basic Arrays",
-            "verification_status": "verified_oembed"
-          },
-          {
             "instructor": "Love Babbar",
             "title": "Lecture 9: Introduction to Arrays in C++",
             "url": "https://www.youtube.com/watch?v=sNrLlmOIn-c",
@@ -1400,16 +1375,7 @@
       "language": "java",
       "resources": {
         "platforms": [],
-        "videos": [
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Strings and StringBuilder in Java",
-            "url": "https://www.youtube.com/watch?v=zL1DPZ0Ovlo",
-            "video_id": "zL1DPZ0Ovlo",
-            "topic_association": "Beginner Problems / Basic String",
-            "verification_status": "verified_oembed"
-          }
-        ]
+        "videos": []
       }
     },
     {
@@ -2784,14 +2750,6 @@
             "segment_status": "verified_youtube_chapters"
           },
           {
-            "instructor": "Kunal Kushwaha",
-            "title": "Selection Sort Algorithm - Theory + Code",
-            "url": "https://www.youtube.com/watch?v=Nd4SCCIHFWk",
-            "video_id": "Nd4SCCIHFWk",
-            "topic_association": "Sorting / Selection Sort",
-            "verification_status": "verified_oembed"
-          },
-          {
             "instructor": "Love Babbar",
             "title": "Lecture16: Selection Sort [Theory + Code] || C++ Placement Series",
             "url": "https://www.youtube.com/watch?v=UdO2NeHB46c",
@@ -2840,14 +2798,6 @@
             "startSeconds": 1055,
             "endSeconds": 1864,
             "segment_status": "verified_youtube_chapters"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Bubble Sort Algorithm - Theory + Code",
-            "url": "https://www.youtube.com/watch?v=F5MZyqRp_IM",
-            "video_id": "F5MZyqRp_IM",
-            "topic_association": "Sorting / Bubble Sort",
-            "verification_status": "verified_oembed"
           }
         ]
       },
@@ -2890,14 +2840,6 @@
             "startSeconds": 1864,
             "endSeconds": 2542,
             "segment_status": "verified_youtube_chapters"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Insertion Sort Algorithm - Theory + Code",
-            "url": "https://www.youtube.com/watch?v=By_5-RRqVeE",
-            "video_id": "By_5-RRqVeE",
-            "topic_association": "Sorting / Insertion Sorting",
-            "verification_status": "verified_oembed"
           }
         ]
       },
@@ -2937,14 +2879,6 @@
             "video_id": "ogjf7ORKfd8",
             "topic_association": "Sorting / Algorithms",
             "verification_status": "present_in_tuf_source"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Merge Sort Using Recursion (Theory + Complexity + Code)",
-            "url": "https://www.youtube.com/watch?v=iKGAgWdgoRk",
-            "video_id": "iKGAgWdgoRk",
-            "topic_association": "Sorting / Merge Sorting",
-            "verification_status": "verified_oembed"
           },
           {
             "instructor": "Love Babbar",
@@ -2992,14 +2926,6 @@
             "video_id": "WIrA4YexLRQ",
             "topic_association": "Sorting / Algorithms",
             "verification_status": "present_in_tuf_source"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Quick Sort Using Recursion (Theory + Complexity + Code)",
-            "url": "https://www.youtube.com/watch?v=Z8svOqamag8",
-            "video_id": "Z8svOqamag8",
-            "topic_association": "Sorting / Quick Sorting",
-            "verification_status": "verified_oembed"
           }
         ]
       },
@@ -4639,14 +4565,6 @@
             "video_id": "MHf6awe89xw",
             "topic_association": "Binary Search / Fundamentals",
             "verification_status": "present_in_tuf_source"
-          },
-          {
-            "instructor": "Kunal Kushwaha",
-            "title": "Binary Search Algorithm - Theory + Code",
-            "url": "https://www.youtube.com/watch?v=f6UU7V3szVw",
-            "video_id": "f6UU7V3szVw",
-            "topic_association": "Binary Search / Search X in sorted array",
-            "verification_status": "verified_oembed"
           }
         ]
       },
@@ -17985,16 +17903,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "Smart Programming",
-            "title": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
-            "url": "https://www.youtube.com/watch?v=SSe8mZymGGY",
-            "video_id": "SSe8mZymGGY",
-            "topic_association": "Strings (Advanced Algo) / Medium Problems",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Reverse every word in a string - DSA Practice | takeUforward",
@@ -18024,16 +17933,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "ShashCode (Shashwat Tiwari)",
-            "title": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
-            "url": "https://www.youtube.com/watch?v=FB6wSdPjVGw",
-            "video_id": "FB6wSdPjVGw",
-            "topic_association": "Strings (Advanced Algo) / Medium Problems",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Minimum number of bracket reversals to make an expression balanced - DSA Practice | takeUforward",
@@ -18063,16 +17963,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "Web Dev Mastery (Suman Malakar)",
-            "title": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
-            "url": "https://www.youtube.com/watch?v=7LzragBjiDU",
-            "video_id": "7LzragBjiDU",
-            "topic_association": "Strings (Advanced Algo) / Medium Problems",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Count and say - DSA Practice | takeUforward",
@@ -18095,16 +17986,7 @@
       "language": "java",
       "resources": {
         "platforms": [],
-        "videos": [
-          {
-            "instructor": "ShashCode (Shashwat Tiwari)",
-            "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
-            "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
-            "video_id": "_Rya-4PiHhU",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       }
     },
     {
@@ -18131,16 +18013,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "ShashCode (Shashwat Tiwari)",
-            "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
-            "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
-            "video_id": "_Rya-4PiHhU",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Rabin Karp Algorithm - DSA Practice | takeUforward",
@@ -18170,16 +18043,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "Web Fusion with Bharadwaj",
-            "title": "28. Z-Algorithm (Java)",
-            "url": "https://www.youtube.com/watch?v=RtaBjJaD6-s",
-            "video_id": "RtaBjJaD6-s",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Z function - DSA Practice | takeUforward",
@@ -18209,16 +18073,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "ShashCode (Shashwat Tiwari)",
-            "title": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
-            "url": "https://www.youtube.com/watch?v=xDlueq2XUEY",
-            "video_id": "xDlueq2XUEY",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "KMP Algorithm or LPS array - DSA Practice | takeUforward",
@@ -18248,16 +18103,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "Prepflix",
-            "title": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
-            "url": "https://www.youtube.com/watch?v=Q4hCB2H7_pA",
-            "video_id": "Q4hCB2H7_pA",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Shortest Palindrome - DSA Practice | takeUforward",
@@ -18287,16 +18133,7 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": [
-          {
-            "instructor": "Coding with Tamilarasan",
-            "title": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
-            "url": "https://www.youtube.com/watch?v=fiC09B8Als4",
-            "video_id": "fiC09B8Als4",
-            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
-            "verification_status": "verified_java_code_in_video"
-          }
-        ]
+        "videos": []
       },
       "destination_type": "problem_page",
       "destination_title": "Longest happy prefix - DSA Practice | takeUforward",

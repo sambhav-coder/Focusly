@@ -6124,6 +6124,468 @@
         "mappingStatus": "EXACT_MATCH"
       },
       "backup_resource": null
+    },
+    {
+      "id": "java-m19-r1",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Medium Problems",
+      "concept_title": "Reverse every word in a string (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-984"
+      ],
+      "mapped_dsa_titles": [
+        "Reverse every word in a string"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Smart Programming",
+        "title": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
+        "url": "https://www.youtube.com/watch?v=SSe8mZymGGY",
+        "videoId": "SSe8mZymGGY",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
+        "verifiedChannel": "Smart Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r2",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Medium Problems",
+      "concept_title": "Minimum number of bracket reversals to make an expression balanced (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-983"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum number of bracket reversals to make an expression balanced"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "ShashCode (Shashwat Tiwari)",
+        "title": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
+        "url": "https://www.youtube.com/watch?v=FB6wSdPjVGw",
+        "videoId": "FB6wSdPjVGw",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
+        "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r3",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Medium Problems",
+      "concept_title": "Count and say (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-982"
+      ],
+      "mapped_dsa_titles": [
+        "Count and say"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Web Dev Mastery (Suman Malakar)",
+        "title": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
+        "url": "https://www.youtube.com/watch?v=7LzragBjiDU",
+        "videoId": "7LzragBjiDU",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
+        "verifiedChannel": "Web Dev Mastery (Suman Malakar)",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r4",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "Hashing In Strings | Theory (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-2399"
+      ],
+      "mapped_dsa_titles": [
+        "Hashing In Strings | Theory"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "ShashCode (Shashwat Tiwari)",
+        "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+        "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+        "videoId": "_Rya-4PiHhU",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+        "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r5",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "Rabin Karp Algorithm (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-979"
+      ],
+      "mapped_dsa_titles": [
+        "Rabin Karp Algorithm"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "ShashCode (Shashwat Tiwari)",
+        "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+        "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+        "videoId": "_Rya-4PiHhU",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+        "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r6",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "Z function (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-981"
+      ],
+      "mapped_dsa_titles": [
+        "Z function"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Web Fusion with Bharadwaj",
+        "title": "28. Z-Algorithm (Java)",
+        "url": "https://www.youtube.com/watch?v=RtaBjJaD6-s",
+        "videoId": "RtaBjJaD6-s",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "28. Z-Algorithm (Java)",
+        "verifiedChannel": "Web Fusion with Bharadwaj",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r7",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "KMP Algorithm or LPS array (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-977"
+      ],
+      "mapped_dsa_titles": [
+        "KMP Algorithm or LPS array"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "ShashCode (Shashwat Tiwari)",
+        "title": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
+        "url": "https://www.youtube.com/watch?v=xDlueq2XUEY",
+        "videoId": "xDlueq2XUEY",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
+        "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r8",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "Shortest Palindrome (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-980"
+      ],
+      "mapped_dsa_titles": [
+        "Shortest Palindrome"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Prepflix",
+        "title": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
+        "url": "https://www.youtube.com/watch?v=Q4hCB2H7_pA",
+        "videoId": "Q4hCB2H7_pA",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
+        "verifiedChannel": "Prepflix",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m19-r9",
+      "source_sheet": "Verified Java Audit (Module 19)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+      "excel_subsection": "Advanced Problems (Less asked)",
+      "concept_title": "Longest happy prefix (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-978"
+      ],
+      "mapped_dsa_titles": [
+        "Longest happy prefix"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Coding with Tamilarasan",
+        "title": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
+        "url": "https://www.youtube.com/watch?v=fiC09B8Als4",
+        "videoId": "fiC09B8Als4",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
+        "verifiedChannel": "Coding with Tamilarasan",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m01-r1",
+      "source_sheet": "Verified Java Audit (Module 1)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 1 — LEARN THE BASICS",
+      "excel_subsection": "Concept Basics",
+      "concept_title": "Basic Arrays (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-1213"
+      ],
+      "mapped_dsa_titles": [
+        "Basic Arrays"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Kunal Kushwaha",
+        "title": "Introduction to Arrays and ArrayList in Java",
+        "url": "https://www.youtube.com/watch?v=n60Dn0UsbEk",
+        "videoId": "n60Dn0UsbEk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Introduction to Arrays and ArrayList in Java",
+        "verifiedChannel": "Kunal Kushwaha",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m01-r2",
+      "source_sheet": "Verified Java Audit (Module 1)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 1 — LEARN THE BASICS",
+      "excel_subsection": "Concept Basics",
+      "concept_title": "Basic String (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+      "mapped_dsa_ids": [
+        "a2z-1204"
+      ],
+      "mapped_dsa_titles": [
+        "Basic String"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Kunal Kushwaha",
+        "title": "Strings and StringBuilder in Java",
+        "url": "https://www.youtube.com/watch?v=zL1DPZ0Ovlo",
+        "videoId": "zL1DPZ0Ovlo",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": null,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Strings and StringBuilder in Java",
+        "verifiedChannel": "Kunal Kushwaha",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
     }
   ],
   "by_dsa_item_id": {
@@ -12479,6 +12941,48 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "Verified and mapped"
         }
+      },
+      {
+        "id": "java-m19-r1",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Medium Problems",
+        "concept_title": "Reverse every word in a string (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-984"
+        ],
+        "mapped_dsa_titles": [
+          "Reverse every word in a string"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Smart Programming",
+          "title": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
+          "url": "https://www.youtube.com/watch?v=SSe8mZymGGY",
+          "videoId": "SSe8mZymGGY",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
+          "verifiedChannel": "Smart Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
       }
     ],
     "a2z-638": [
@@ -12699,6 +13203,48 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "No verified direct video URL found"
         }
+      },
+      {
+        "id": "java-m19-r8",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "Shortest Palindrome (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-980"
+        ],
+        "mapped_dsa_titles": [
+          "Shortest Palindrome"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Prepflix",
+          "title": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
+          "url": "https://www.youtube.com/watch?v=Q4hCB2H7_pA",
+          "videoId": "Q4hCB2H7_pA",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
+          "verifiedChannel": "Prepflix",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
       }
     ],
     "a2z-993": [
@@ -20762,6 +21308,48 @@
           "isDuplicateAcrossRows": false,
           "mappingStatus": "Verified and mapped"
         }
+      },
+      {
+        "id": "java-m19-r5",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "Rabin Karp Algorithm (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-979"
+        ],
+        "mapped_dsa_titles": [
+          "Rabin Karp Algorithm"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "ShashCode (Shashwat Tiwari)",
+          "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+          "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+          "videoId": "_Rya-4PiHhU",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+          "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
       }
     ],
     "a2z-977": [
@@ -20820,6 +21408,48 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "Verified and mapped"
         }
+      },
+      {
+        "id": "java-m19-r7",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "KMP Algorithm or LPS array (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-977"
+        ],
+        "mapped_dsa_titles": [
+          "KMP Algorithm or LPS array"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "ShashCode (Shashwat Tiwari)",
+          "title": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
+          "url": "https://www.youtube.com/watch?v=xDlueq2XUEY",
+          "videoId": "xDlueq2XUEY",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
+          "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
       }
     ],
     "a2z-17132": [
@@ -20942,6 +21572,314 @@
           "verifiedUrl": true,
           "verifiedTitle": "Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13",
           "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-983": [
+      {
+        "id": "java-m19-r2",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Medium Problems",
+        "concept_title": "Minimum number of bracket reversals to make an expression balanced (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-983"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum number of bracket reversals to make an expression balanced"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "ShashCode (Shashwat Tiwari)",
+          "title": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
+          "url": "https://www.youtube.com/watch?v=FB6wSdPjVGw",
+          "videoId": "FB6wSdPjVGw",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
+          "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-982": [
+      {
+        "id": "java-m19-r3",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Medium Problems",
+        "concept_title": "Count and say (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-982"
+        ],
+        "mapped_dsa_titles": [
+          "Count and say"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Web Dev Mastery (Suman Malakar)",
+          "title": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
+          "url": "https://www.youtube.com/watch?v=7LzragBjiDU",
+          "videoId": "7LzragBjiDU",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
+          "verifiedChannel": "Web Dev Mastery (Suman Malakar)",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-2399": [
+      {
+        "id": "java-m19-r4",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "Hashing In Strings | Theory (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-2399"
+        ],
+        "mapped_dsa_titles": [
+          "Hashing In Strings | Theory"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "ShashCode (Shashwat Tiwari)",
+          "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+          "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+          "videoId": "_Rya-4PiHhU",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+          "verifiedChannel": "ShashCode (Shashwat Tiwari)",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-981": [
+      {
+        "id": "java-m19-r6",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "Z function (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-981"
+        ],
+        "mapped_dsa_titles": [
+          "Z function"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Web Fusion with Bharadwaj",
+          "title": "28. Z-Algorithm (Java)",
+          "url": "https://www.youtube.com/watch?v=RtaBjJaD6-s",
+          "videoId": "RtaBjJaD6-s",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "28. Z-Algorithm (Java)",
+          "verifiedChannel": "Web Fusion with Bharadwaj",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-978": [
+      {
+        "id": "java-m19-r9",
+        "source_sheet": "Verified Java Audit (Module 19)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 19 — STRINGS (ADVANCED ALGO)",
+        "excel_subsection": "Advanced Problems (Less asked)",
+        "concept_title": "Longest happy prefix (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-978"
+        ],
+        "mapped_dsa_titles": [
+          "Longest happy prefix"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Coding with Tamilarasan",
+          "title": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
+          "url": "https://www.youtube.com/watch?v=fiC09B8Als4",
+          "videoId": "fiC09B8Als4",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
+          "verifiedChannel": "Coding with Tamilarasan",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-1213": [
+      {
+        "id": "java-m01-r1",
+        "source_sheet": "Verified Java Audit (Module 1)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 1 — LEARN THE BASICS",
+        "excel_subsection": "Concept Basics",
+        "concept_title": "Basic Arrays (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-1213"
+        ],
+        "mapped_dsa_titles": [
+          "Basic Arrays"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Kunal Kushwaha",
+          "title": "Introduction to Arrays and ArrayList in Java",
+          "url": "https://www.youtube.com/watch?v=n60Dn0UsbEk",
+          "videoId": "n60Dn0UsbEk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Introduction to Arrays and ArrayList in Java",
+          "verifiedChannel": "Kunal Kushwaha",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-1204": [
+      {
+        "id": "java-m01-r2",
+        "source_sheet": "Verified Java Audit (Module 1)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 1 — LEARN THE BASICS",
+        "excel_subsection": "Concept Basics",
+        "concept_title": "Basic String (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Moved from Striver A2Z catalog into dedicated Java DSA track.",
+        "mapped_dsa_ids": [
+          "a2z-1204"
+        ],
+        "mapped_dsa_titles": [
+          "Basic String"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Kunal Kushwaha",
+          "title": "Strings and StringBuilder in Java",
+          "url": "https://www.youtube.com/watch?v=zL1DPZ0Ovlo",
+          "videoId": "zL1DPZ0Ovlo",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": null,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Strings and StringBuilder in Java",
+          "verifiedChannel": "Kunal Kushwaha",
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,

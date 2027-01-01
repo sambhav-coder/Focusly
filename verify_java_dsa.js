@@ -74,7 +74,7 @@ async function check(name, fn) {
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
-    assert.strictEqual(jc.items.length, 110);
+    assert.strictEqual(jc.items.length, 121);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -296,7 +296,8 @@ async function check(name, fn) {
     await DSA.renderModule(container, 'heaps');
     assert(container.innerHTML.includes('dsa-plat-btn--profound-academy') && container.innerHTML.includes('dsa-plat-btn--code360'));
 
-    // Module 19 Strings (Advanced Algo) verified Java videos (9/9)
+    // Track separation: Striver A2Z (dsa-catalog.json) must not hold Java-only videos; Module 19 lives in Java catalog
+    const javaCat = await DSA.loadJavaCatalog();
     const m19Videos = {
       'a2z-984': 'SSe8mZymGGY',
       'a2z-983': 'FB6wSdPjVGw',
@@ -310,11 +311,16 @@ async function check(name, fn) {
     };
     for (const [id, vid] of Object.entries(m19Videos)) {
       const it = c.items.find(i => i.id === id);
-      assert(it && it.resources.videos.length === 1, 'Missing video on ' + id);
-      assert.strictEqual(it.resources.videos[0].video_id, vid);
+      assert(it, 'Missing Module 19 item ' + id);
+      assert.strictEqual(it.resources.videos.length, 0, 'Striver A2Z slot must stay empty for ' + id);
+      const jList = javaCat.by_dsa_item_id[id] || [];
+      assert(jList.length >= 1, 'Missing Java entry for ' + id);
+      assert(jList.some(e => e.primary_resource && e.primary_resource.videoId === vid), 'Missing Java video ' + vid + ' on ' + id);
     }
     await DSA.renderLearningRoom(container, 'a2z-984');
-    assert(container.innerHTML.includes('Reverse Words in a String'));
+    assert(container.innerHTML.includes('NO EMBEDDED LECTURE AVAILABLE'));
+    await DSA.renderLearningRoom(container, 'a2z-984?lang=java');
+    assert(container.innerHTML.includes('Reverse every word in a string (Java)'));
 
     // Module 16 Traversal Techniques GFG multi-link popover
     const m529 = c.items.find(i => i.id === 'a2z-529');

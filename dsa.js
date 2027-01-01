@@ -1010,7 +1010,14 @@
       }
 
       const modSlug = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const videos = (item.resources && item.resources.videos) || [];
+      const rawVideos = (item.resources && item.resources.videos) || [];
+      const videos = rawVideos.filter(function (v) {
+        return v && v.track !== 'dsa_java' && v.verification_status !== 'verified_java_code_in_video';
+      }).sort(function (a, b) {
+        const aStriver = /striver|take u forward|raj vikramaditya/i.test(a.instructor || '') ? 0 : 1;
+        const bStriver = /striver|take u forward|raj vikramaditya/i.test(b.instructor || '') ? 0 : 1;
+        return aStriver - bStriver;
+      });
       const platforms = (item.resources && item.resources.platforms) || [];
       let activeVideoIdx = 0;
       let isFullscreen = false;
