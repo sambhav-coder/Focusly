@@ -2760,6 +2760,19 @@ body[data-track="flutter"] .project-card::before,
 .dsa-plat-btn--code360 { color: #fb923c; }
 .dsa-plat-btn--algomaster { color: #38bdf8; }
 .dsa-plat-btn--profound-academy { color: #a78bfa; }
+.dsa-plat-btn--oneby7 { color: #22d3ee; }
+.dsa-plat-btn--labeled {
+  width: auto;
+  padding: 0 9px;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dsa-plat-label {
+  color: var(--fx-white, #F8FAFC);
+}
 .dsa-yt-btn { color: #f87171; }
 
 .dsa-plat-btn:hover,
@@ -3058,6 +3071,7 @@ body[data-track="flutter"] .project-card::before,
   .dsa-item-actions {
     width: 100%;
     justify-content: flex-end;
+    flex-wrap: wrap;
   }
 }
 

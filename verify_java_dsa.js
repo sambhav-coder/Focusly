@@ -183,6 +183,20 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
 
+    // Module 14 BST Minimum and Maximum in BST
+    const m14 = c.items.find(i => i.id === 'a2z-19365');
+    assert.strictEqual(m14.official_source_url, 'https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst');
+    assert.strictEqual(m14.resources.platforms.length, 2);
+    assert.strictEqual(m14.resources.platforms[0].url, 'https://oneby7.com/dsa/practice/minimum-and-maximum-in-bst');
+    assert.strictEqual(m14.resources.platforms[0].label, 'Minimum and Maximum in BST');
+    assert.strictEqual(m14.resources.platforms[1].url, 'https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1');
+    assert.strictEqual(m14.resources.platforms[1].label, 'Minimum in BST');
+    const container = makeMockEl();
+    await DSA.renderModule(container, 'binary-search-trees');
+    assert(container.innerHTML.includes('dsa-plat-btn--oneby7') && container.innerHTML.includes('Minimum and Maximum in BST'));
+    assert(container.innerHTML.includes('dsa-plat-btn--geeksforgeeks') && container.innerHTML.includes('Minimum in BST'));
+    assert(!container.innerHTML.includes('find-the-node-with-maximum-value-in-a-binary-search-tree'));
+
     // Module 15 Heap alternative platforms
     assert.strictEqual(c.items.find(i => i.id === 'a2z-19361').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-574').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/heap-sort/1');
@@ -191,7 +205,6 @@ async function check(name, fn) {
     const m573 = c.items.find(i => i.id === 'a2z-573');
     assert.strictEqual(m573.resources.platforms[0].url, 'https://profound.academy/algorithms-data-structures/heapify-the-heap-FI4M5hUU9TO5mmALPP1j');
     assert.strictEqual(m573.resources.platforms[0].relation, 'closely_related_alternative');
-    const container = makeMockEl();
     await DSA.renderModule(container, 'heaps');
     assert(container.innerHTML.includes('dsa-plat-btn--profound-academy') && container.innerHTML.includes('dsa-plat-btn--code360'));
 

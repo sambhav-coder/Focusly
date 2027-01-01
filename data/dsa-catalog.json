@@ -12565,7 +12565,24 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/minimum-and-maximum-in-bst",
+            "label": "Minimum and Maximum in BST",
+            "note": "Minimum and Maximum in BST — combined problem on OneBy7",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+            "label": "Minimum in BST",
+            "note": "Minimum in BST (minimum-only) on GeeksforGeeks",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
