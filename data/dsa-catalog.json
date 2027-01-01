@@ -16055,7 +16055,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": [
           {
             "instructor": "Striver (take U forward)",
@@ -16244,7 +16251,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": [
           {
             "instructor": "Striver (take U forward)",
@@ -16432,7 +16446,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/rod-cutting0840/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": [
           {
             "instructor": "Striver (take U forward)",

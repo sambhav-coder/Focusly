@@ -177,6 +177,11 @@ async function check(name, fn) {
 
     const m653 = c.items.find(i => i.id === 'a2z-653');
     assert.deepStrictEqual(m653.resources.platforms.map(p => p.platform), ['AlgoMaster']);
+
+    // Module 17.6 GFG links
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-323').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1');
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
     const container = makeMockEl();
     await DSA.renderModule(container, 'maths');
     assert(container.innerHTML.includes('https://takeuforward.org/practice/dsa/print-all-primes-till-n'), 'Missing TUF link on a2z-653');
