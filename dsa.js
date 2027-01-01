@@ -374,6 +374,9 @@
     if (platform === 'AlgoMaster') {
       return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 20h3.5l1.6-3.8h5.8L16.5 20H20L12 3z"/><path d="M9.8 13L12 7.8 14.2 13H9.8z"/></svg>';
     }
+    if (platform === 'Profound Academy') {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M6 10.5v5.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5.5"/></svg>';
+    }
     return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>';
   }
 
@@ -519,8 +522,9 @@
                   '<div class="dsa-plat-popover" hidden>' + popLinks + '</div>' +
                   '</span>';
               }
-              const tip = p.platform === 'AlgoMaster' ? 'Practice on AlgoMaster' : ('Open on ' + p.platform);
-              return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+              const slugCls = p.platform.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+              const tip = p.note || (p.platform === 'AlgoMaster' ? 'Practice on AlgoMaster' : ('Open on ' + p.platform));
+              return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(slugCls) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
                 platformIconSvg(p.platform) +
                 '</a>';
             }).join('');

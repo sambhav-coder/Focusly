@@ -13057,7 +13057,16 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "Profound Academy",
+            "url": "https://profound.academy/algorithms-data-structures/heapify-the-heap-FI4M5hUU9TO5mmALPP1j",
+            "relation": "closely_related_alternative",
+            "note": "Practice on Profound Academy (Min-Heap repair alternative; sign-in may be required)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -13080,7 +13089,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "Code360",
+            "url": "https://www.naukri.com/code360/problems/build-min-heap_1171167",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -13133,7 +13149,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/max-heap-implementation/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -13216,7 +13239,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/heap-sort/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -13299,7 +13329,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

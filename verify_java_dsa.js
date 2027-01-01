@@ -183,8 +183,19 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
 
-    // Module 16 Traversal Techniques GFG multi-link popover
+    // Module 15 Heap alternative platforms
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-19361').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1');
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-574').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/heap-sort/1');
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-575').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/max-heap-implementation/1');
+    assert.strictEqual(c.items.find(i => i.id === 'a2z-570').resources.platforms[0].url, 'https://www.naukri.com/code360/problems/build-min-heap_1171167');
+    const m573 = c.items.find(i => i.id === 'a2z-573');
+    assert.strictEqual(m573.resources.platforms[0].url, 'https://profound.academy/algorithms-data-structures/heapify-the-heap-FI4M5hUU9TO5mmALPP1j');
+    assert.strictEqual(m573.resources.platforms[0].relation, 'closely_related_alternative');
     const container = makeMockEl();
+    await DSA.renderModule(container, 'heaps');
+    assert(container.innerHTML.includes('dsa-plat-btn--profound-academy') && container.innerHTML.includes('dsa-plat-btn--code360'));
+
+    // Module 16 Traversal Techniques GFG multi-link popover
     const m529 = c.items.find(i => i.id === 'a2z-529');
     assert.strictEqual(m529.resources.platforms[0].links.length, 2);
     await DSA.renderModule(container, 'graphs');
