@@ -20,13 +20,16 @@
   let loaded = false;
   let activeYtPlayer = null;
   let segmentMonitor = null;
+  let examTimer = null;
   let ytApiPromise = null;
   let pdfJsPromise = null;
+  let jsPdfPromise = null;
   let activePdfToken = 0;
 
   function cleanupPlayer() {
     activePdfToken++;
     if (segmentMonitor) { clearInterval(segmentMonitor); segmentMonitor = null; }
+    if (examTimer) { clearInterval(examTimer); examTimer = null; }
     if (activeYtPlayer) { try { activeYtPlayer.destroy(); } catch (_) {} activeYtPlayer = null; }
   }
 
@@ -69,6 +72,24 @@
       document.head.appendChild(s);
     });
     return pdfJsPromise;
+  }
+
+  function ensureJsPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    if (jsPdfPromise) return jsPdfPromise;
+    jsPdfPromise = new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined' || !document.createElement) return reject(new Error('No browser DOM'));
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.jspdf && window.jspdf.jsPDF) resolve(window.jspdf.jsPDF);
+        else reject(new Error('jsPDF failed to initialize'));
+      };
+      s.onerror = function () { reject(new Error('Failed to load jsPDF')); };
+      document.head.appendChild(s);
+    });
+    return jsPdfPromise;
   }
 
   async function mountSharedYouTubePlayer(hostId, opts) {
@@ -887,6 +908,151 @@
   /* ==============================================================
      6. MODULE-END ASSESSMENT (/flutter/assessment/<slug>)
      ============================================================== */
+  const EXAM_Q_SECONDS = 120;
+  const EXAM_MARKS_CORRECT = 4;
+  const EXAM_MARKS_WRONG = -1;
+
+  function normalizeTextAns(val) {
+    return String(val == null ? '' : val).trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function evaluateQuestion(q, given) {
+    if (q.type === 'multi_select') {
+      const sel = Array.isArray(given) ? given.map(function (x) { return String(x).trim(); }).filter(Boolean) : [];
+      const expectedList = Array.isArray(q.answers) ? q.answers.map(function (x) { return String(x).trim(); }) : [String(q.answer || '').trim()];
+      if (!sel.length) {
+        return { status: 'unanswered', marks: 0, expectedText: expectedList.join(', ') };
+      }
+      const selSet = Array.from(new Set(sel)).sort();
+      const expSet = Array.from(new Set(expectedList)).sort();
+      const ok = selSet.length === expSet.length && selSet.every(function (v, i) { return v === expSet[i]; });
+      return {
+        status: ok ? 'correct' : 'incorrect',
+        marks: ok ? EXAM_MARKS_CORRECT : EXAM_MARKS_WRONG,
+        expectedText: expectedList.join(', ')
+      };
+    }
+
+    if (q.type === 'fill_blank') {
+      const normGiven = normalizeTextAns(given);
+      const acceptable = Array.isArray(q.acceptable) && q.acceptable.length ? q.acceptable : [q.answer];
+      const expectedText = String(q.answer || acceptable[0] || '');
+      if (!normGiven) {
+        return { status: 'unanswered', marks: 0, expectedText: expectedText };
+      }
+      const ok = acceptable.some(function (a) { return normalizeTextAns(a) === normGiven; });
+      return {
+        status: ok ? 'correct' : 'incorrect',
+        marks: ok ? EXAM_MARKS_CORRECT : EXAM_MARKS_WRONG,
+        expectedText: expectedText
+      };
+    }
+
+    const chosen = String(given == null ? '' : given).trim();
+    const expected = String(q.answer == null ? '' : q.answer).trim();
+    if (!chosen) {
+      return { status: 'unanswered', marks: 0, expectedText: expected };
+    }
+    const ok = chosen === expected;
+    return {
+      status: ok ? 'correct' : 'incorrect',
+      marks: ok ? EXAM_MARKS_CORRECT : EXAM_MARKS_WRONG,
+      expectedText: expected
+    };
+  }
+
+  function scoreAttempt(questions, evaluatedMap) {
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+    let timedOutCount = 0;
+    let marks = 0;
+    const conceptStats = {};
+    const weakConcepts = [];
+
+    questions.forEach(function (q) {
+      const ev = evaluatedMap && evaluatedMap[q.id];
+      const concept = q.concept || 'General';
+      if (!conceptStats[concept]) conceptStats[concept] = { total: 0, correct: 0, marks: 0 };
+      conceptStats[concept].total++;
+
+      if (!ev || ev.status === 'unanswered' || ev.status === 'timeout') {
+        unanswered++;
+        if (ev && ev.timedOut) timedOutCount++;
+        if (weakConcepts.indexOf(concept) < 0) weakConcepts.push(concept);
+      } else if (ev.status === 'correct') {
+        correct++;
+        marks += EXAM_MARKS_CORRECT;
+        conceptStats[concept].correct++;
+        conceptStats[concept].marks += EXAM_MARKS_CORRECT;
+      } else {
+        incorrect++;
+        marks += EXAM_MARKS_WRONG;
+        conceptStats[concept].marks += EXAM_MARKS_WRONG;
+        if (weakConcepts.indexOf(concept) < 0) weakConcepts.push(concept);
+      }
+    });
+
+    const maxMarks = questions.length * EXAM_MARKS_CORRECT;
+    const pct = maxMarks > 0 ? Math.max(0, Math.round((marks / maxMarks) * 100)) : 0;
+    const passed = marks >= Math.ceil(maxMarks * 0.7);
+    return {
+      correct,
+      incorrect,
+      unanswered,
+      timedOutCount,
+      marks,
+      maxMarks,
+      pct,
+      passed,
+      conceptStats,
+      weakConcepts
+    };
+  }
+
+  function formatPromptParts(prompt) {
+    const raw = String(prompt || '');
+    const codeMatch = raw.match(/```(?:dart|yaml|json)?\n([\s\S]*?)```/);
+    if (codeMatch) {
+      const before = raw.slice(0, codeMatch.index).trim();
+      const after = raw.slice(codeMatch.index + codeMatch[0].length).trim();
+      return { text: [before, after].filter(Boolean).join('\n'), code: codeMatch[1].trim() };
+    }
+    if (raw.indexOf('\n') !== -1 && (raw.indexOf(';') !== -1 || raw.indexOf('{') !== -1 || raw.indexOf('=>') !== -1)) {
+      const lines = raw.split('\n');
+      const firstText = lines[0];
+      const restCode = lines.slice(1).join('\n').trim();
+      if (restCode.length > 10) return { text: firstText, code: restCode };
+    }
+    return { text: raw, code: '' };
+  }
+
+  function getExamStorageKey(slug) {
+    const user = window.FocuslyStore && window.FocuslyStore.getState ? window.FocuslyStore.getState().user : null;
+    const uid = (user && user.id) ? user.id : 'guest';
+    return 'focusly_exam_' + uid + '_' + slug;
+  }
+
+  function buildPieSvg(correct, incorrect, unanswered) {
+    const total = Math.max(1, correct + incorrect + unanswered);
+    const r = 44;
+    const c = 2 * Math.PI * r;
+    const segs = [
+      { val: correct, color: '#22C55E' },
+      { val: incorrect, color: '#EF4444' },
+      { val: unanswered, color: '#64748B' }
+    ];
+    let offset = 0;
+    const circles = segs.map(function (s) {
+      if (!s.val) return '';
+      const dash = (s.val / total) * c;
+      const str = '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="14" stroke-dasharray="' + dash.toFixed(2) + ' ' + c.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 56 56)" />';
+      offset += dash;
+      return str;
+    }).join('');
+    return '<svg viewBox="0 0 112 112" class="fl-res-pie" aria-label="Score distribution chart"><circle cx="56" cy="56" r="' + r + '" fill="none" stroke="rgba(248,250,252,0.08)" stroke-width="14" />' + circles + '<text x="56" y="61" text-anchor="middle" fill="#F8FAFC" font-size="16" font-weight="700">' + correct + '/' + total + '</text></svg>';
+  }
+
   FL.renderAssessment = async function (container, slug) {
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Assessment…</p></section>';
@@ -897,83 +1063,538 @@
       if (!mod || !bank) throw new Error('Assessment not found.');
 
       const existing = (data.state.quizzes && data.state.quizzes[slug]) || { passed: false, bestScore: null, attempts: [], weakConcepts: [] };
-      const answers = {};
+      const storageKey = getExamStorageKey(slug);
+      const userObj = (window.FocuslyStore && window.FocuslyStore.getState && window.FocuslyStore.getState().user) || {};
+      const studentName = userObj.name || userObj.email || 'Focusly Learner';
 
-      const qsHtml = bank.questions.map(function (q, idx) {
-        const inputHtml = q.type === 'fill_blank'
-          ? '<input type="text" class="fl-assess-input" data-qid="' + esc(q.id) + '" placeholder="Type your answer…" />'
-          : '<div class="fl-assess-opts">' + q.options.map(function (opt) {
-              return '<label class="fl-assess-opt"><input type="radio" name="q_' + esc(q.id) + '" value="' + esc(opt) + '" data-qid="' + esc(q.id) + '" /><span>' + esc(opt) + '</span></label>';
-            }).join('') + '</div>';
-        return '<article class="dsa-info-card fl-assess-q"><span class="dsa-eyebrow">Q' + (idx + 1) + ' · ' + esc(q.type.toUpperCase()) + ' · ' + esc(q.concept) + '</span><p class="fl-q-prompt">' + esc(q.prompt) + '</p>' + inputHtml + '<div class="fl-q-feedback" id="fb-' + esc(q.id) + '" hidden></div></article>';
-      }).join('');
+      let savedExam = null;
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) savedExam = JSON.parse(raw);
+      } catch (_) {}
 
-      container.innerHTML =
-        '<section class="dsa-shell">' +
-        '  <div class="dsa-room-breadcrumb"><button type="button" class="dsa-back-btn" id="fl-as-back">← Back to ' + esc(mod.name) + '</button></div>' +
-        '  <header class="dsa-header"><span class="dsa-eyebrow">PASSING SCORE: ' + bank.passingScore + '% · ATTEMPTS: ' + (existing.attempts ? existing.attempts.length : 0) + '</span><h1 class="dsa-title">' + esc(bank.title) + '</h1></header>' +
-        '  <div class="dsa-subsections">' + qsHtml + '</div>' +
-        '  <div class="fl-assess-footer"><button type="button" class="btn btn--primary" id="fl-as-submit">Submit Assessment</button><div id="fl-as-result" class="fl-as-result" hidden></div></div>' +
-        '</section>';
+      let examState = null;
 
-      container.querySelector('#fl-as-back').addEventListener('click', function () { navTo('/flutter/module/' + slug); });
-      container.addEventListener('input', function (e) {
-        const qid = e.target.getAttribute('data-qid');
-        if (qid) answers[qid] = e.target.value;
-      });
-      container.addEventListener('change', function (e) {
-        const qid = e.target.getAttribute('data-qid');
-        if (qid) answers[qid] = e.target.value;
-      });
+      function persistExam() {
+        if (!examState) return;
+        try { localStorage.setItem(storageKey, JSON.stringify(examState)); } catch (_) {}
+      }
 
-      container.querySelector('#fl-as-submit').addEventListener('click', async function () {
-        let correct = 0;
-        const weak = [];
+      function clearExamStorage() {
+        try { localStorage.removeItem(storageKey); } catch (_) {}
+      }
+
+      function createFreshExam() {
+        const firstQ = bank.questions[0];
+        const st = {
+          questionIdx: 0,
+          startedAtMap: {},
+          selectedMap: {},
+          evaluatedMap: {},
+          phase: 'active'
+        };
+        if (firstQ) st.startedAtMap[firstQ.id] = Date.now();
+        return st;
+      }
+
+      function syncExpiredTimers() {
+        if (!examState) return;
+        const now = Date.now();
         bank.questions.forEach(function (q) {
-          const given = String(answers[q.id] || '').trim().toLowerCase();
-          const expected = String(q.answer).trim().toLowerCase();
-          const ok = given === expected;
-          if (ok) correct++;
-          else if (weak.indexOf(q.concept) < 0) weak.push(q.concept);
+          if (examState.evaluatedMap[q.id]) return;
+          const startedAt = examState.startedAtMap[q.id];
+          if (startedAt && (now - startedAt) >= EXAM_Q_SECONDS * 1000) {
+            const ev = evaluateQuestion(q, null);
+            examState.evaluatedMap[q.id] = {
+              status: 'timeout',
+              marks: 0,
+              timedOut: true,
+              expectedText: ev.expectedText,
+              given: null,
+              explanation: q.explanation
+            };
+          }
+        });
+      }
 
-          const fb = container.querySelector('#fb-' + q.id);
-          if (fb) {
-            fb.hidden = false;
-            fb.className = 'fl-q-feedback ' + (ok ? 'is-ok' : 'is-bad');
-            fb.innerHTML = '<b>' + (ok ? 'Correct ✓' : 'Incorrect ✗ — Answer: ' + esc(q.answer)) + '</b><p>' + esc(q.explanation) + '</p>';
+      function renderInstructions() {
+        cleanupPlayer();
+        const attemptCount = existing.attempts ? existing.attempts.length : 0;
+        const hasResume = savedExam && savedExam.phase === 'active' && savedExam.evaluatedMap;
+        container.innerHTML =
+          '<section class="fl-exam-shell">' +
+          '  <div class="fl-exam-topbar">' +
+          '    <button type="button" class="dsa-back-btn" id="fl-ex-back">← Back to ' + esc(mod.name) + '</button>' +
+          '    <span class="fl-exam-badge">Module Assessment · Attempt #' + (attemptCount + 1) + '</span>' +
+          '  </div>' +
+          '  <div class="fl-exam-intro-card">' +
+          '    <span class="dsa-eyebrow">FOCUSLY EXAMINATION MODE</span>' +
+          '    <h1 class="fl-exam-title">' + esc(bank.title) + '</h1>' +
+          '    <p class="fl-exam-sub">Candidate: <strong>' + esc(studentName) + '</strong>' + (existing.bestScore != null ? ' · Best Score: <strong>' + existing.bestScore + '%</strong>' : '') + '</p>' +
+          '    <div class="fl-exam-rules-grid">' +
+          '      <div class="fl-exam-rule"><span>Questions</span><strong>' + bank.questions.length + ' Mixed</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Time Limit</span><strong>2:00 / Question</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Marking</span><strong>+4 / -1 / 0</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Pass Target</span><strong>28 / 40 (70%)</strong></div>' +
+          '    </div>' +
+          '    <ul class="fl-exam-notes">' +
+          '      <li>Each question gives <b>+4 marks</b> for a correct answer, <b>-1 mark</b> for an incorrect answer, and <b>0 marks</b> if unanswered or timed out.</li>' +
+          '      <li>One question is shown at a time. Once you click <b>Check &amp; Lock Answer</b> or the 2:00 timer expires, the question is locked.</li>' +
+          '      <li>Multi-select questions use all-or-nothing scoring. Fill-in-the-blank answers ignore case and extra spaces.</li>' +
+          '    </ul>' +
+          '    <div class="fl-exam-intro-actions">' +
+          (hasResume ? '<button type="button" class="btn btn--primary" id="fl-ex-resume">Resume Active Attempt</button>' : '') +
+          '      <button type="button" class="btn ' + (hasResume ? 'btn--ghost' : 'btn--primary') + '" id="fl-ex-start">' + (hasResume ? 'Start Fresh Attempt' : 'Start Assessment') + '</button>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>';
+
+        container.querySelector('#fl-ex-back').addEventListener('click', function () { navTo('/flutter/module/' + slug); });
+        if (hasResume) {
+          container.querySelector('#fl-ex-resume').addEventListener('click', function () {
+            examState = savedExam;
+            syncExpiredTimers();
+            persistExam();
+            renderQuestionStage();
+          });
+        }
+        container.querySelector('#fl-ex-start').addEventListener('click', function () {
+          examState = createFreshExam();
+          persistExam();
+          renderQuestionStage();
+        });
+      }
+
+      function renderQuestionStage() {
+        cleanupPlayer();
+        syncExpiredTimers();
+        if (examState.phase === 'confirm') {
+          renderConfirmSummary();
+          return;
+        }
+
+        const idx = Math.max(0, Math.min(bank.questions.length - 1, examState.questionIdx || 0));
+        examState.questionIdx = idx;
+        const q = bank.questions[idx];
+        if (!examState.startedAtMap[q.id]) {
+          examState.startedAtMap[q.id] = Date.now();
+        }
+        persistExam();
+
+        const ev = examState.evaluatedMap[q.id] || null;
+        const isLocked = Boolean(ev);
+        const parts = formatPromptParts(q.prompt);
+        const summaryNow = scoreAttempt(bank.questions, examState.evaluatedMap);
+
+        const navHtml = bank.questions.map(function (item, i) {
+          const itemEv = examState.evaluatedMap[item.id];
+          let cls = 'fl-nav-pill is-unanswered';
+          if (itemEv) {
+            if (itemEv.status === 'correct') cls = 'fl-nav-pill is-correct';
+            else if (itemEv.status === 'incorrect') cls = 'fl-nav-pill is-incorrect';
+            else cls = 'fl-nav-pill is-timeout';
+          }
+          if (i === idx) cls += ' is-current';
+          return '<button type="button" class="' + cls + '" data-nav-idx="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>';
+        }).join('');
+
+        let inputHtml = '';
+        const savedSel = examState.selectedMap[q.id];
+        if (q.type === 'fill_blank') {
+          inputHtml =
+            '<div class="fl-exam-fill-wrap">' +
+            '  <input type="text" class="fl-assess-input" id="fl-ex-fill" value="' + esc(savedSel || '') + '" placeholder="Type your answer…" ' + (isLocked ? 'disabled' : '') + ' />' +
+            '</div>';
+        } else if (q.type === 'multi_select') {
+          const selArr = Array.isArray(savedSel) ? savedSel : [];
+          inputHtml = '<div class="fl-exam-opts">' + q.options.map(function (opt) {
+            const checked = selArr.indexOf(opt) !== -1;
+            let optCls = 'fl-exam-opt';
+            if (isLocked) {
+              const isExp = Array.isArray(q.answers) && q.answers.indexOf(opt) !== -1;
+              if (isExp) optCls += ' is-opt-correct';
+              else if (checked) optCls += ' is-opt-wrong';
+            } else if (checked) {
+              optCls += ' is-opt-selected';
+            }
+            return '<label class="' + optCls + '"><input type="checkbox" value="' + esc(opt) + '" ' + (checked ? 'checked' : '') + ' ' + (isLocked ? 'disabled' : '') + ' /><span>' + esc(opt) + '</span></label>';
+          }).join('') + '</div>';
+        } else {
+          inputHtml = '<div class="fl-exam-opts">' + q.options.map(function (opt) {
+            const checked = savedSel === opt;
+            let optCls = 'fl-exam-opt';
+            if (isLocked) {
+              if (opt === q.answer) optCls += ' is-opt-correct';
+              else if (checked) optCls += ' is-opt-wrong';
+            } else if (checked) {
+              optCls += ' is-opt-selected';
+            }
+            return '<label class="' + optCls + '"><input type="radio" name="fl_q_opt" value="' + esc(opt) + '" ' + (checked ? 'checked' : '') + ' ' + (isLocked ? 'disabled' : '') + ' /><span>' + esc(opt) + '</span></label>';
+          }).join('') + '</div>';
+        }
+
+        let fbHtml = '';
+        if (ev) {
+          const fbCls = ev.status === 'correct' ? 'is-ok' : (ev.status === 'timeout' ? 'is-timeout' : 'is-bad');
+          const fbHead = ev.status === 'correct'
+            ? 'Correct (+4 marks)'
+            : (ev.status === 'timeout'
+              ? 'Time Expired (0 marks) — Answer: ' + esc(ev.expectedText)
+              : 'Incorrect (-1 mark) — Answer: ' + esc(ev.expectedText));
+          fbHtml = '<div class="fl-q-feedback ' + fbCls + '"><b>' + fbHead + '</b><p>' + esc(q.explanation) + '</p></div>';
+        }
+
+        const remainingSec = isLocked ? 0 : Math.max(0, EXAM_Q_SECONDS - Math.floor((Date.now() - examState.startedAtMap[q.id]) / 1000));
+
+        container.innerHTML =
+          '<section class="fl-exam-shell">' +
+          '  <header class="fl-exam-topbar">' +
+          '    <div class="fl-exam-top-left">' +
+          '      <button type="button" class="dsa-back-btn" id="fl-ex-exit">Exit</button>' +
+          '      <span class="fl-exam-mod-title">' + esc(mod.name) + '</span>' +
+          '    </div>' +
+          '    <div class="fl-exam-top-center">' +
+          '      <span class="fl-exam-timer' + (!isLocked && remainingSec < 30 ? ' is-low' : '') + '" id="fl-ex-timer">' + (isLocked ? 'LOCKED' : formatTime(remainingSec)) + '</span>' +
+          '      <span class="fl-exam-score-pill">Score: ' + summaryNow.marks + ' / ' + summaryNow.maxMarks + '</span>' +
+          '    </div>' +
+          '    <button type="button" class="btn btn--primary fl-exam-finish-btn" id="fl-ex-finish">Review &amp; Submit</button>' +
+          '  </header>' +
+          '  <div class="fl-exam-nav-strip">' + navHtml + '</div>' +
+          '  <article class="fl-exam-card">' +
+          '    <div class="fl-exam-q-head">' +
+          '      <span class="dsa-eyebrow">Q' + (idx + 1) + ' / ' + bank.questions.length + ' · ' + esc(q.type.replace('_', ' ').toUpperCase()) + ' · ' + esc(q.concept) + '</span>' +
+          '      <span class="fl-exam-marking-tag">+4 / -1 / 0</span>' +
+          '    </div>' +
+          '    <div class="fl-exam-q-body">' +
+          '      <p class="fl-q-prompt">' + esc(parts.text) + '</p>' +
+          (parts.code ? '<pre class="fl-exam-code"><code>' + esc(parts.code) + '</code></pre>' : '') +
+          inputHtml +
+          fbHtml +
+          '    </div>' +
+          '    <footer class="fl-exam-footer">' +
+          '      <button type="button" class="btn btn--ghost" id="fl-ex-prev" ' + (idx === 0 ? 'disabled' : '') + '>← Previous</button>' +
+          '      <div class="fl-exam-footer-mid">' +
+          (!isLocked ? '<button type="button" class="btn btn--primary" id="fl-ex-check">Check &amp; Lock Answer</button>' : '<span class="fl-exam-locked-tag">Answer Locked</span>') +
+          '      </div>' +
+          '      <button type="button" class="btn btn--ghost" id="fl-ex-next">' + (idx === bank.questions.length - 1 ? 'Summary →' : 'Next →') + '</button>' +
+          '    </footer>' +
+          '  </article>' +
+          '</section>';
+
+        container.querySelector('#fl-ex-exit').addEventListener('click', function () { navTo('/flutter/module/' + slug); });
+        container.querySelector('#fl-ex-finish').addEventListener('click', function () {
+          examState.phase = 'confirm';
+          persistExam();
+          renderConfirmSummary();
+        });
+        container.querySelectorAll('[data-nav-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            examState.questionIdx = Number(btn.getAttribute('data-nav-idx'));
+            persistExam();
+            renderQuestionStage();
+          });
+        });
+        container.querySelector('#fl-ex-prev').addEventListener('click', function () {
+          if (idx > 0) { examState.questionIdx = idx - 1; persistExam(); renderQuestionStage(); }
+        });
+        container.querySelector('#fl-ex-next').addEventListener('click', function () {
+          if (idx < bank.questions.length - 1) {
+            examState.questionIdx = idx + 1;
+            persistExam();
+            renderQuestionStage();
+          } else {
+            examState.phase = 'confirm';
+            persistExam();
+            renderConfirmSummary();
           }
         });
 
-        const score = Math.round((correct / bank.questions.length) * 100);
-        const passed = score >= bank.passingScore;
+        if (!isLocked) {
+          if (q.type === 'fill_blank') {
+            const inp = container.querySelector('#fl-ex-fill');
+            inp.addEventListener('input', function () {
+              examState.selectedMap[q.id] = inp.value;
+              persistExam();
+            });
+            inp.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') { e.preventDefault(); lockCurrentAnswer(); }
+            });
+          } else if (q.type === 'multi_select') {
+            container.querySelectorAll('.fl-exam-opt input[type="checkbox"]').forEach(function (cb) {
+              cb.addEventListener('change', function () {
+                const picked = [];
+                container.querySelectorAll('.fl-exam-opt input[type="checkbox"]:checked').forEach(function (c) { picked.push(c.value); });
+                examState.selectedMap[q.id] = picked;
+                persistExam();
+              });
+            });
+          } else {
+            container.querySelectorAll('.fl-exam-opt input[type="radio"]').forEach(function (rb) {
+              rb.addEventListener('change', function () {
+                examState.selectedMap[q.id] = rb.value;
+                persistExam();
+                container.querySelectorAll('.fl-exam-opt').forEach(function (lbl) { lbl.classList.remove('is-opt-selected'); });
+                if (rb.parentElement) rb.parentElement.classList.add('is-opt-selected');
+              });
+            });
+          }
+
+          const checkBtn = container.querySelector('#fl-ex-check');
+          if (checkBtn) checkBtn.addEventListener('click', lockCurrentAnswer);
+
+          examTimer = setInterval(function () {
+            const rem = Math.max(0, EXAM_Q_SECONDS - Math.floor((Date.now() - examState.startedAtMap[q.id]) / 1000));
+            const tEl = container.querySelector('#fl-ex-timer');
+            if (tEl) {
+              tEl.textContent = formatTime(rem);
+              tEl.classList.toggle('is-low', rem < 30);
+            }
+            if (rem <= 0) {
+              clearInterval(examTimer);
+              examTimer = null;
+              const evRes = evaluateQuestion(q, null);
+              examState.evaluatedMap[q.id] = {
+                status: 'timeout',
+                marks: 0,
+                timedOut: true,
+                expectedText: evRes.expectedText,
+                given: null,
+                explanation: q.explanation
+              };
+              const nextOpen = bank.questions.findIndex(function (nq, ni) { return ni > idx && !examState.evaluatedMap[nq.id]; });
+              if (nextOpen !== -1) {
+                examState.questionIdx = nextOpen;
+                persistExam();
+                renderQuestionStage();
+              } else {
+                const anyOpen = bank.questions.findIndex(function (nq) { return !examState.evaluatedMap[nq.id]; });
+                if (anyOpen !== -1) {
+                  examState.questionIdx = anyOpen;
+                  persistExam();
+                  renderQuestionStage();
+                } else {
+                  examState.phase = 'confirm';
+                  persistExam();
+                  renderConfirmSummary();
+                }
+              }
+            }
+          }, 500);
+        }
+
+        function lockCurrentAnswer() {
+          const sel = examState.selectedMap[q.id];
+          const res = evaluateQuestion(q, sel);
+          if (res.status === 'unanswered') return;
+          examState.evaluatedMap[q.id] = {
+            status: res.status,
+            marks: res.marks,
+            timedOut: false,
+            expectedText: res.expectedText,
+            given: sel,
+            explanation: q.explanation
+          };
+          persistExam();
+          renderQuestionStage();
+        }
+      }
+
+      function renderConfirmSummary() {
+        cleanupPlayer();
+        syncExpiredTimers();
+        const s = scoreAttempt(bank.questions, examState.evaluatedMap);
+        container.innerHTML =
+          '<section class="fl-exam-shell">' +
+          '  <div class="fl-exam-intro-card">' +
+          '    <span class="dsa-eyebrow">FINAL SUBMISSION CHECK</span>' +
+          '    <h1 class="fl-exam-title">Ready to Submit ' + esc(mod.name) + '?</h1>' +
+          '    <div class="fl-exam-rules-grid">' +
+          '      <div class="fl-exam-rule"><span>Correct (+4)</span><strong class="is-green">' + s.correct + '</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Incorrect (-1)</span><strong class="is-red">' + s.incorrect + '</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Unanswered / Timeout (0)</span><strong>' + s.unanswered + '</strong></div>' +
+          '      <div class="fl-exam-rule"><span>Projected Score</span><strong>' + s.marks + ' / ' + s.maxMarks + '</strong></div>' +
+          '    </div>' +
+          '    <p class="fl-exam-sub">Unanswered questions carry 0 marks. Once submitted, this attempt will be recorded to your profile.</p>' +
+          '    <div class="fl-exam-intro-actions">' +
+          '      <button type="button" class="btn btn--ghost" id="fl-ex-return">Return to Questions</button>' +
+          '      <button type="button" class="btn btn--primary" id="fl-ex-final-submit">Confirm &amp; Submit Assessment</button>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>';
+
+        container.querySelector('#fl-ex-return').addEventListener('click', function () {
+          examState.phase = 'active';
+          persistExam();
+          renderQuestionStage();
+        });
+        container.querySelector('#fl-ex-final-submit').addEventListener('click', finalizeSubmission);
+      }
+
+      async function finalizeSubmission() {
+        const finalSummary = scoreAttempt(bank.questions, examState.evaluatedMap);
+        const attemptAt = new Date().toISOString();
         const attempts = (existing.attempts || []).slice();
-        attempts.unshift({ score, passed, at: new Date().toISOString() });
-        const bestScore = existing.bestScore != null ? Math.max(existing.bestScore, score) : score;
+        const attemptNumber = attempts.length + 1;
+        attempts.unshift({
+          attemptNumber,
+          score: finalSummary.pct,
+          marks: finalSummary.marks,
+          maxMarks: finalSummary.maxMarks,
+          correct: finalSummary.correct,
+          incorrect: finalSummary.incorrect,
+          unanswered: finalSummary.unanswered,
+          passed: finalSummary.passed,
+          at: attemptAt
+        });
+        const bestScore = existing.bestScore != null ? Math.max(existing.bestScore, finalSummary.pct) : finalSummary.pct;
 
         stateCache.quizzes[slug] = {
-          passed: existing.passed || passed,
+          passed: existing.passed || finalSummary.passed,
           bestScore,
-          latestScore: score,
+          latestScore: finalSummary.pct,
+          latestMarks: finalSummary.marks,
+          maxMarks: finalSummary.maxMarks,
           attempts: attempts.slice(0, 15),
-          weakConcepts: weak
+          weakConcepts: finalSummary.weakConcepts
         };
+
+        clearExamStorage();
 
         if (window.FocuslyCloud && FocuslyCloud.saveFlutterState) {
           await FocuslyCloud.saveFlutterState({ quizzes: stateCache.quizzes });
           if (FocuslyCloud.logActivity) {
             FocuslyCloud.logActivity({
-              type: passed ? 'flutter_assessment_passed' : 'flutter_assessment_attempted',
-              label: (passed ? 'Passed ' : 'Attempted ') + bank.title + ' (' + score + '%)',
-              moduleName: mod.name, moduleSlug: slug
+              type: finalSummary.passed ? 'flutter_assessment_passed' : 'flutter_assessment_attempted',
+              label: (finalSummary.passed ? 'Passed ' : 'Attempted ') + bank.title + ' (' + finalSummary.marks + '/' + finalSummary.maxMarks + ', ' + finalSummary.pct + '%)',
+              moduleName: mod.name,
+              moduleSlug: slug
             });
           }
         }
 
-        const resBox = container.querySelector('#fl-as-result');
-        resBox.hidden = false;
-        resBox.innerHTML = '<h3>Score: ' + score + '% (' + correct + '/' + bank.questions.length + ') — ' + (passed ? 'PASSED ✓' : 'Retry Available') + '</h3>' +
-          (weak.length ? '<p>Focus revision on: <b>' + esc(weak.join(', ')) + '</b></p>' : '<p>All concepts mastered! Next module unlocked when all module topics are completed.</p>');
-      });
+        renderResultPage(finalSummary, attemptNumber, attemptAt);
+      }
+
+      function renderResultPage(summary, attemptNumber, attemptAt) {
+        cleanupPlayer();
+        const dateLabel = new Date(attemptAt).toLocaleString();
+        const conceptRows = Object.keys(summary.conceptStats).map(function (cname) {
+          const st = summary.conceptStats[cname];
+          const cpct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          return '<div class="fl-res-concept-row"><div class="fl-res-concept-meta"><span>' + esc(cname) + '</span><span>' + st.correct + '/' + st.total + ' (' + cpct + '%)</span></div><div class="fl-res-bar"><div class="fl-res-bar-fill ' + (cpct >= 70 ? 'is-pass' : 'is-fail') + '" style="width:' + cpct + '%"></div></div></div>';
+        }).join('');
+
+        const reviewRows = bank.questions.map(function (q, i) {
+          const ev = examState.evaluatedMap[q.id];
+          const status = ev ? ev.status : 'unanswered';
+          const badge = status === 'correct' ? '+4 Correct' : (status === 'incorrect' ? '-1 Incorrect' : (status === 'timeout' ? '0 Timeout' : '0 Unanswered'));
+          const cls = status === 'correct' ? 'is-ok' : (status === 'incorrect' ? 'is-bad' : 'is-timeout');
+          return '<div class="fl-res-review-item ' + cls + '"><div class="fl-res-review-head"><span>Q' + (i + 1) + ' · ' + esc(q.concept) + '</span><strong>' + badge + '</strong></div><p>' + esc(formatPromptParts(q.prompt).text) + '</p><p class="fl-res-ans">Answer: <b>' + esc(ev ? ev.expectedText : (q.answer || (q.answers || []).join(', '))) + '</b></p><p class="fl-res-exp">' + esc(q.explanation) + '</p></div>';
+        }).join('');
+
+        container.innerHTML =
+          '<section class="dsa-shell fl-res-shell">' +
+          '  <div class="dsa-room-breadcrumb"><button type="button" class="dsa-back-btn" id="fl-res-back">← Back to ' + esc(mod.name) + '</button><button type="button" class="btn btn--primary" id="fl-res-pdf">Download Result PDF</button></div>' +
+          '  <header class="fl-res-hero ' + (summary.passed ? 'is-pass' : 'is-fail') + '">' +
+          '    <div>' +
+          '      <span class="fl-res-status-pill">' + (summary.passed ? 'PASSED ✓' : 'NEEDS REVISION') + '</span>' +
+          '      <h1 class="fl-res-title">' + esc(bank.title) + '</h1>' +
+          '      <p class="fl-res-meta">Candidate: <b>' + esc(studentName) + '</b> · Attempt #' + attemptNumber + ' · ' + esc(dateLabel) + '</p>' +
+          '    </div>' +
+          '    <div class="fl-res-score-box">' +
+          '      <div class="fl-res-big-score">' + summary.marks + '<span> / ' + summary.maxMarks + '</span></div>' +
+          '      <div class="fl-res-pct">' + summary.pct + '% · Pass Target: 28/40 (70%)</div>' +
+          '    </div>' +
+          '  </header>' +
+          '  <div class="fl-res-grid">' +
+          '    <div class="dsa-info-card fl-res-chart-card">' +
+          '      <h3>Score Breakdown</h3>' +
+          '      <div class="fl-res-pie-wrap">' +
+          buildPieSvg(summary.correct, summary.incorrect, summary.unanswered) +
+          '        <ul class="fl-res-legend">' +
+          '          <li><span class="dot is-green"></span>Correct (+4): <b>' + summary.correct + '</b></li>' +
+          '          <li><span class="dot is-red"></span>Incorrect (-1): <b>' + summary.incorrect + '</b></li>' +
+          '          <li><span class="dot is-slate"></span>Unanswered / Timeout (0): <b>' + summary.unanswered + '</b></li>' +
+          '        </ul>' +
+          '      </div>' +
+          '      <div class="fl-res-threshold-bar"><div class="fl-res-threshold-fill" style="width:' + summary.pct + '%"></div><span class="fl-res-threshold-mark" style="left:70%" title="70% Pass Threshold"></span></div>' +
+          '    </div>' +
+          '    <div class="dsa-info-card fl-res-chart-card">' +
+          '      <h3>Concept-Wise Performance</h3>' +
+          conceptRows +
+          (summary.weakConcepts.length ? '<p class="fl-res-weak">Revise: <b>' + esc(summary.weakConcepts.join(', ')) + '</b></p>' : '<p class="fl-res-weak">All concepts mastered!</p>') +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="dsa-info-card fl-res-review-card">' +
+          '    <div class="fl-res-review-top"><h3>Question-by-Question Review</h3><button type="button" class="btn btn--ghost" id="fl-res-retake">Retake Assessment</button></div>' +
+          '    <div class="fl-res-review-list">' + reviewRows + '</div>' +
+          '  </div>' +
+          '</section>';
+
+        container.querySelector('#fl-res-back').addEventListener('click', function () { navTo('/flutter/module/' + slug); });
+        container.querySelector('#fl-res-retake').addEventListener('click', function () {
+          examState = createFreshExam();
+          persistExam();
+          renderQuestionStage();
+        });
+        container.querySelector('#fl-res-pdf').addEventListener('click', async function () {
+          const btn = container.querySelector('#fl-res-pdf');
+          btn.disabled = true;
+          btn.textContent = 'Generating PDF…';
+          try {
+            const jsPDF = await ensureJsPdf();
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            doc.setFillColor(11, 15, 20);
+            doc.rect(0, 0, 595, 96, 'F');
+            doc.setTextColor(248, 250, 252);
+            doc.setFontSize(20);
+            doc.text('FOCUSLY · Assessment Result Report', 40, 42);
+            doc.setFontSize(11);
+            doc.setTextColor(147, 197, 253);
+            doc.text(bank.title + ' · ' + mod.name, 40, 66);
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFontSize(12);
+            doc.text('Candidate: ' + studentName, 40, 128);
+            doc.text('Attempt #' + attemptNumber + ' · Date: ' + dateLabel, 40, 148);
+            doc.setFontSize(15);
+            doc.text('Score: ' + summary.marks + ' / ' + summary.maxMarks + ' (' + summary.pct + '%) — ' + (summary.passed ? 'PASSED' : 'NEEDS REVISION'), 40, 178);
+            doc.setFontSize(11);
+            doc.text('Correct (+4): ' + summary.correct + '   |   Incorrect (-1): ' + summary.incorrect + '   |   Unanswered/Timeout (0): ' + summary.unanswered, 40, 202);
+
+            let y = 236;
+            doc.setFontSize(13);
+            doc.text('Concept Breakdown', 40, y);
+            y += 20;
+            doc.setFontSize(10);
+            Object.keys(summary.conceptStats).forEach(function (cname) {
+              const st = summary.conceptStats[cname];
+              const cpct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+              doc.text('- ' + cname + ': ' + st.correct + '/' + st.total + ' (' + cpct + '%)', 48, y);
+              y += 16;
+            });
+
+            if (summary.weakConcepts.length) {
+              y += 10;
+              doc.setFontSize(12);
+              doc.text('Recommended Revision Topics:', 40, y);
+              y += 18;
+              doc.setFontSize(10);
+              const lines = doc.splitTextToSize(summary.weakConcepts.join(', '), 500);
+              doc.text(lines, 48, y);
+            }
+
+            doc.save('focusly-' + slug + '-result.pdf');
+          } catch (pdfErr) {
+            alert('Could not generate PDF: ' + pdfErr.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Download Result PDF';
+          }
+        });
+      }
+
+      renderInstructions();
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
     }
@@ -989,5 +1610,7 @@
   FL.loadCatalog = loadCatalog;
   FL.ensureLoaded = ensureLoaded;
   FL.computeAnalytics = computeAnalytics;
+  FL.evaluateQuestion = evaluateQuestion;
+  FL.scoreAttempt = scoreAttempt;
   window.FocuslyFlutter = FL;
 }());
