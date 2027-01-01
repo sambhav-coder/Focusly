@@ -231,10 +231,10 @@ def find_matches(wb_row, dsa_items):
 
     # Curated semantic keyword rules for high-precision mapping
     rules = [
-        ("java architecture", [1], ["programming", "what are computers", "think like a programmer"], "Partial Match", "High", "Covers Java setup & architecture; Focusly M01 covers general programming fundamentals."),
-        ("input/output", [1], ["input", "output", "if else", "loop", "function"], "Strong Conceptual Match", "High", "Maps Java I/O, conditionals, loops & methods to M01 Language Basics."),
-        ("collections framework", [1], ["collection", "array", "map", "think like a programmer"], "Partial Match", "Medium", "Java Collections Framework (ArrayList, HashMap, Queue) has no dedicated C++ STL item in M01; mapped to foundational programming."),
-        ("time & space complexity", [1], ["time", "complexity", "big-o"], "Exact Match", "High", "Maps directly to Time & Space Complexity in M01."),
+        ("java architecture", [1], ["learn java"], "Exact Match", "High", "Maps directly to Learn Java in M01 Language Basics."),
+        ("input/output", [1], ["learn java"], "Exact Match", "High", "Maps Java I/O, conditionals, loops & methods to Learn Java in M01 Language Basics."),
+        ("collections framework", [1], ["java collections"], "Exact Match", "High", "Maps directly to Java Collections in M01 Standard Libraries & Collections."),
+        ("time & space complexity", [1], ["dry runs, edge cases and debugging", "how to think like a programmer"], "Partial Match", "Medium", "Covers Big-O & recurrence analysis; Focusly M01 covers Dry Runs & Problem-Solving without a standalone Big-O item."),
         ("star & number patterns", [1], ["pattern"], "Exact Match", "High", "Maps directly to all Pattern items in M01."),
         ("count digits", [1], ["count", "reverse", "palindrome", "prime", "divisor"], "Exact Match", "High", "Maps directly to Basic Maths problems in M01."),
         ("gcd / hcf", [1], ["gcd", "hcf", "lcm"], "Exact Match", "High", "Maps directly to GCD/HCF items in M01."),
@@ -255,7 +255,7 @@ def find_matches(wb_row, dsa_items):
         ("sort 0s, 1s, 2s", [3], ["sort an array of 0", "rearrange array elements"], "Exact Match", "High", "Maps to Dutch National Flag & Rearrange items."),
         ("majority element", [3], ["majority element-i"], "Exact Match", "High", "Maps to Majority Element in M03 Arrays."),
         ("kadane", [3], ["kadane"], "Exact Match", "High", "Maps to Kadane's Algorithm."),
-        ("buy and sell stock i", [3], ["best time to buy", "stock"], "Strong Conceptual Match", "High", "Maps Stock I to Arrays/DP Stock concepts."),
+        ("buy and sell stock i", [17], ["best time to buy and sell stock"], "Exact Match", "High", "Maps directly to Best time to buy and sell stock (M17 DP on stocks)."),
         ("2d array problems", [3, 5], ["matrix", "spiral", "search in a 2d"], "Strong Conceptual Match", "High", "Maps 2D matrix traversal/search."),
         ("rotate matrix", [3], ["rotate matrix", "spiral"], "Exact Match", "High", "Maps directly to Rotate Matrix & Spiral Matrix."),
         ("3-sum", [3], ["3 sum", "4 sum"], "Exact Match", "High", "Maps to 3-Sum & 4-Sum in M03 Arrays Hard."),
@@ -360,6 +360,7 @@ def main():
     wb_rows = extract_workbook_rows()
     dsa = json.load(open(DSA_PATH, encoding="utf-8"))
     dsa_items = dsa["items"]
+    yt_verify = json.load(open("scratch_yt_verify.json", encoding="utf-8")) if os.path.exists("scratch_yt_verify.json") else {}
 
     java_items = []
     by_dsa_item_id = {}
@@ -368,10 +369,15 @@ def main():
     primary_total = 0
     backup_total = 0
     unique_videos = {}
-    unmapped_videos = []
+    unique_playlists = {}
+    unique_creator_refs = {}
+    unmapped_or_unverified = []
+    verified_playlists_list = []
+    unavailable_videos = []
+    supplementary_entries = []
     serial = 0
 
-    for idx, row in enumerate(wb_rows, start=1):
+    for row in wb_rows:
         java_id = f"java-{row['sheet'].split()[0].lower()}-r{row['row']}"
         status, conf, expl, matched_items = find_matches(row, dsa_items)
         concept_counts[status] = concept_counts.get(status, 0) + 1
@@ -384,60 +390,80 @@ def main():
         if backup:
             backup_total += 1
 
-        # Audit primary & backup resources
         for res in [r for r in [primary, backup] if r]:
-            ukey = res["videoId"] or res["playlistId"] or (res["creator"] + "::" + res["title"])
-            is_dup = ukey in unique_videos
-            if not is_dup:
-                unique_videos[ukey] = {
-                    "key": ukey,
-                    "title": res["title"],
-                    "creator": res["creator"],
-                    "url": res["url"] or "Not Provided",
-                    "hasDirectVideoId": res["hasDirectVideoId"],
-                    "concepts": []
-                }
-            unique_videos[ukey]["concepts"].append(row["concept"])
+            vid = res.get("videoId")
+            pid = res.get("playlistId")
+            is_supp = (vid in ("rZ41y93P2Qo", "Q7v239y-Tik"))
 
-            if status == "Unmapped — No Relevant Existing Java Concept":
-                res["mappingStatus"] = "Not mapped to any Java concept"
-            elif not res["hasDirectVideoId"]:
-                res["mappingStatus"] = "Mapped, but video URL requires verification"
-            elif status == "Partial Match":
-                res["mappingStatus"] = "Video identified, but concept mapping is uncertain" if conf == "Low" else "Verified and mapped"
+            if vid:
+                vinfo = yt_verify.get(vid, {})
+                res["verifiedUrl"] = bool(vinfo.get("ok"))
+                res["verifiedTitle"] = vinfo.get("title", "")
+                res["verifiedChannel"] = vinfo.get("author", "")
+                res["isAvailable"] = bool(vinfo.get("ok"))
+                res["isSupplementary"] = is_supp
+                is_dup = vid in unique_videos
+                if not is_dup:
+                    unique_videos[vid] = {"videoId": vid, "title": res["verifiedTitle"] or res["title"], "channel": res["verifiedChannel"], "ok": res["isAvailable"], "concepts": []}
+                unique_videos[vid]["concepts"].append(row["concept"])
+                res["isDuplicateAcrossRows"] = is_dup
+
+                if not res["isAvailable"]:
+                    res["mappingStatus"] = "Unavailable or deleted video"
+                    unavailable_videos.append({"id": java_id, "role": res["role"], "videoId": vid, "concept": row["concept"]})
+                elif is_supp:
+                    res["mappingStatus"] = "Supplementary video"
+                    supplementary_entries.append({"id": java_id, "role": res["role"], "videoId": vid, "title": res["verifiedTitle"], "creator": res["creator"], "concept": row["concept"]})
+                else:
+                    res["mappingStatus"] = "Verified and mapped"
+
+            elif pid:
+                pinfo = yt_verify.get("pl:" + pid, {})
+                res["verifiedPlaylist"] = bool(pinfo.get("ok"))
+                res["verifiedTitle"] = pinfo.get("title", "")
+                res["verifiedChannel"] = pinfo.get("author", "")
+                res["isAvailable"] = bool(pinfo.get("ok"))
+                is_dup = pid in unique_playlists
+                if not is_dup:
+                    unique_playlists[pid] = {"playlistId": pid, "title": res["verifiedTitle"] or res["title"], "channel": res["verifiedChannel"], "ok": res["isAvailable"], "concepts": []}
+                unique_playlists[pid]["concepts"].append(row["concept"])
+                res["isDuplicateAcrossRows"] = is_dup
+                res["mappingStatus"] = "Verified playlist"
+                verified_playlists_list.append({
+                    "id": java_id,
+                    "role": res["role"],
+                    "playlistId": pid,
+                    "url": res["url"],
+                    "verifiedTitle": res["verifiedTitle"],
+                    "verifiedChannel": res["verifiedChannel"],
+                    "excel_module": row["module"],
+                    "excel_concept": row["concept"]
+                })
             else:
-                res["mappingStatus"] = "Verified and mapped"
-
-            res["isDuplicateAcrossRows"] = is_dup
-
-            if res["mappingStatus"] != "Verified and mapped":
+                ckey = res["creator"] + "::" + res["title"]
+                is_dup = ckey in unique_creator_refs
+                if not is_dup:
+                    unique_creator_refs[ckey] = {"creator": res["creator"], "title": res["title"], "concepts": []}
+                unique_creator_refs[ckey]["concepts"].append(row["concept"])
+                res["isDuplicateAcrossRows"] = is_dup
+                res["mappingStatus"] = "No verified direct video URL found"
                 serial += 1
-                reason = (
-                    "Playlist URL only — no single-video ID provided in workbook."
-                    if res["resourceType"] == "playlist"
-                    else (
-                        "Backup creator/lecture note without a direct YouTube video URL/ID."
-                        if not res["hasDirectVideoId"]
-                        else "Partial/uncertain concept overlap with existing Striver item."
-                    )
-                )
-                rec = (
-                    "Retain as playlist reference (pending single-video timestamp verification)"
-                    if res["resourceType"] == "playlist"
-                    else ("Search for direct YouTube video ID before enabling in-app player" if not res["hasDirectVideoId"] else "Retain as supplementary Java resource")
-                )
-                unmapped_videos.append({
+                unmapped_or_unverified.append({
                     "serial": serial,
+                    "resource_id": java_id + "-" + res["role"],
                     "role": res["role"],
                     "title": res["title"],
                     "creator": res["creator"],
-                    "url_or_id": res["videoId"] or res["url"] or "Not Provided",
+                    "original_url_or_id": res["url"] or "Not Provided",
+                    "verified_url": "Not Found",
                     "excel_module": row["module"],
                     "excel_subsection": row["subsection"],
-                    "excel_concept": row["concept"],
-                    "mapping_status": res["mappingStatus"],
-                    "reason": reason,
-                    "recommendation": rec
+                    "java_concept": row["concept"],
+                    "focusly_mapping": [m["item_title"] for m in matched_items],
+                    "status": "Creator/lecture reference without verified URL",
+                    "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+                    "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+                    "source_row": row["row"]
                 })
 
         entry = {
@@ -457,17 +483,14 @@ def main():
             "backup_resource": backup
         }
         java_items.append(entry)
-
         for m in matched_items:
             by_dsa_item_id.setdefault(m["id"], []).append(entry)
 
-    # Reconcile unique video counts
-    u_vals = list(unique_videos.values())
-    verified_unique = sum(1 for u in u_vals if u["hasDirectVideoId"])
-    unverified_unique = sum(1 for u in u_vals if not u["hasDirectVideoId"])
+    duplicate_videos = [v for v in unique_videos.values() if len(v["concepts"]) > 1]
+    duplicate_playlists = [p for p in unique_playlists.values() if len(p["concepts"]) > 1]
 
     catalog_out = {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "source": "Striver_A2Z_DSA_Pure_Java_v7.xlsx",
         "summary": {
             "excel_modules": 18,
@@ -486,12 +509,22 @@ def main():
             "total_primary_resources": primary_total,
             "total_backup_resources": backup_total,
             "total_resource_entries": primary_total + backup_total,
-            "total_unique_videos_or_refs": len(u_vals),
-            "total_verified_unique_videos": verified_unique,
-            "total_unverified_url_unique": unverified_unique,
-            "total_unmapped_or_unverified_entries": len(unmapped_videos)
+            "total_unique_video_ids": len(unique_videos),
+            "total_verified_direct_videos": sum(1 for v in unique_videos.values() if v["ok"]),
+            "total_unique_playlists": len(unique_playlists),
+            "total_verified_playlists": sum(1 for p in unique_playlists.values() if p["ok"]),
+            "total_unique_creator_refs": len(unique_creator_refs),
+            "total_creator_only_entries_without_url": len(unmapped_or_unverified),
+            "total_supplementary_video_entries": len(supplementary_entries),
+            "total_unavailable_videos": len(unavailable_videos),
+            "total_duplicate_video_ids": len(duplicate_videos),
+            "total_duplicate_playlist_ids": len(duplicate_playlists)
         },
-        "unmapped_or_unverified_videos": unmapped_videos
+        "verified_playlists": verified_playlists_list,
+        "supplementary_videos": supplementary_entries,
+        "unavailable_videos": unavailable_videos,
+        "duplicate_videos": duplicate_videos,
+        "creator_only_without_verified_url": unmapped_or_unverified
     }
 
     with open(OUT_CATALOG, "w", encoding="utf-8") as f:
@@ -502,7 +535,7 @@ def main():
     print("Wrote", OUT_CATALOG, "and", OUT_AUDIT)
     print("Concept counts:", concept_counts)
     print("Mapped DSA items:", len(by_dsa_item_id), "/ 511")
-    print("Video reconciliation:", audit_out["video_reconciliation"])
+    print("Video reconciliation:", json.dumps(audit_out["video_reconciliation"], indent=2))
 
 
 if __name__ == "__main__":

@@ -637,7 +637,27 @@
         const jNote = jRec.notes || '';
         const primary = jEntry && jEntry.primary_resource;
         const backup = jEntry && jEntry.backup_resource;
-        let activeRes = (primary && primary.hasDirectVideoId) ? primary : ((backup && backup.hasDirectVideoId) ? backup : null);
+        function classifyJavaResourceState(res) {
+          if (!res) return { kind: 'none', playable: false, label: 'None', cls: 'is-pending' };
+          if (res.isAvailable === false) {
+            return { kind: 'unavailable', playable: false, label: 'Video Unavailable on YouTube', cls: 'is-pending' };
+          }
+          if (res.hasDirectVideoId && res.videoId) {
+            const base = res.isSupplementary ? 'Supplementary Video' : 'Verified Video';
+            const ts = res.timestampGuide ? (' · ' + res.timestampGuide) : '';
+            return { kind: 'video', playable: true, label: base + ts, cls: 'is-verified' };
+          }
+          if (res.resourceType === 'playlist' && res.verifiedPlaylist && res.playlistId) {
+            return { kind: 'playlist', playable: true, label: 'Verified Playlist', cls: 'is-verified' };
+          }
+          return { kind: 'creator_ref', playable: false, label: 'Creator/Lecture Reference (No verified direct video URL found)', cls: 'is-pending' };
+        }
+
+        function isPlayableRes(res) {
+          return classifyJavaResourceState(res).playable;
+        }
+
+        let activeRes = isPlayableRes(primary) ? primary : (isPlayableRes(backup) ? backup : null);
         let jFullscreen = false;
         let jSaveTimer = null;
 
@@ -674,18 +694,17 @@
 
         function resourceCardHtml(res, label) {
           if (!res) return '';
-          const playable = res.hasDirectVideoId && res.videoId;
-          const statusTxt = playable
-            ? ('Verified Video · ' + (res.timestampGuide ? ('Timestamp: ' + esc(res.timestampGuide)) : 'Direct Watch Link'))
-            : (res.resourceType === 'playlist' ? 'Playlist Reference (Single-video timestamp pending verification)' : 'Creator Reference (No direct video URL provided)');
+          const st = classifyJavaResourceState(res);
+          const playLabel = st.kind === 'playlist' ? ('Play ' + label + ' Playlist') : ('Play ' + label + ' in Room');
+          const extLabel = st.kind === 'playlist' ? 'Open Playlist on YouTube ↗' : 'Open on YouTube ↗';
           return '' +
             '<div class="dsa-java-res-card">' +
-            '  <div class="dsa-java-res-top"><span class="dsa-eyebrow">' + esc(label) + '</span><span class="dsa-java-status-tag ' + (playable ? 'is-verified' : 'is-pending') + '">' + esc(statusTxt) + '</span></div>' +
+            '  <div class="dsa-java-res-top"><span class="dsa-eyebrow">' + esc(label) + '</span><span class="dsa-java-status-tag ' + st.cls + '">' + esc(st.label) + '</span></div>' +
             '  <strong>' + esc(res.creator) + '</strong>' +
-            '  <p class="dsa-java-res-title">' + esc(res.title) + '</p>' +
+            '  <p class="dsa-java-res-title">' + esc(res.verifiedTitle || res.title) + '</p>' +
             '  <div class="dsa-java-res-actions">' +
-            (playable ? '<button type="button" class="btn btn--mini btn--primary" data-play-java="' + esc(res.role) + '">Play ' + esc(label) + ' in Room</button>' : '') +
-            (res.url ? '<a class="btn btn--mini" href="' + esc(res.url) + '" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>' : '') +
+            (st.playable ? '<button type="button" class="btn btn--mini btn--primary" data-play-java="' + esc(res.role) + '">' + esc(playLabel) + '</button>' : '') +
+            (res.url ? '<a class="btn btn--mini" href="' + esc(res.url) + '" target="_blank" rel="noopener noreferrer">' + esc(extLabel) + '</a>' : '') +
             '  </div>' +
             '</div>';
         }
@@ -776,10 +795,17 @@
 
         function mountJavaVideo(res) {
           cleanupPlayer();
-          if (!res || !res.hasDirectVideoId || !res.videoId) return;
+          const st = classifyJavaResourceState(res);
+          if (!st.playable) return;
           ensureYouTubeAPI().then(function (YT) {
             const host = container.querySelector('#dsa-java-yt-host');
             if (!host) return;
+            if (st.kind === 'playlist') {
+              activeYtPlayer = new YT.Player('dsa-java-yt-host', {
+                playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, listType: 'playlist', list: res.playlistId, origin: window.location.origin }
+              });
+              return;
+            }
             activeYtPlayer = new YT.Player('dsa-java-yt-host', {
               videoId: res.videoId,
               playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, start: res.startSeconds || 0, origin: window.location.origin },
@@ -796,7 +822,7 @@
           btn.addEventListener('click', function () {
             const role = btn.getAttribute('data-play-java');
             const targetRes = role === 'backup' ? backup : primary;
-            if (targetRes && targetRes.hasDirectVideoId) {
+            if (isPlayableRes(targetRes)) {
               activeRes = targetRes;
               mountJavaVideo(targetRes);
             }

@@ -3,11 +3,11 @@
     "excel_modules": 18,
     "excel_subsections": 37,
     "excel_concepts": 106,
-    "mapped_dsa_items_count": 221,
+    "mapped_dsa_items_count": 220,
     "concept_mapping_counts": {
-      "Exact Match": 84,
+      "Exact Match": 88,
       "Strong Conceptual Match": 12,
-      "Partial Match": 10,
+      "Partial Match": 6,
       "Unmapped — No Relevant Existing Java Concept": 0
     }
   },
@@ -15,1038 +15,1766 @@
     "total_primary_resources": 106,
     "total_backup_resources": 106,
     "total_resource_entries": 212,
-    "total_unique_videos_or_refs": 133,
-    "total_verified_unique_videos": 95,
-    "total_unverified_url_unique": 38,
-    "total_unmapped_or_unverified_entries": 79
+    "total_unique_video_ids": 95,
+    "total_verified_direct_videos": 95,
+    "total_unique_playlists": 3,
+    "total_verified_playlists": 3,
+    "total_unique_creator_refs": 35,
+    "total_creator_only_entries_without_url": 68,
+    "total_supplementary_video_entries": 4,
+    "total_unavailable_videos": 0,
+    "total_duplicate_video_ids": 27,
+    "total_duplicate_playlist_ids": 1
   },
-  "unmapped_or_unverified_videos": [
+  "verified_playlists": [
+    {
+      "id": "java-m03-r20",
+      "role": "primary",
+      "playlistId": "PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
+      "url": "https://www.youtube.com/playlist?list=PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
+      "verifiedTitle": "Master Data Structures & Algorithms: DSA Bootcamp 2026",
+      "verifiedChannel": "Engineering Digest",
+      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
+      "excel_concept": "3-Sum, 4-Sum, Merge Intervals & Subarray Patterns"
+    },
+    {
+      "id": "java-m05-r12",
+      "role": "primary",
+      "playlistId": "PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
+      "url": "https://www.youtube.com/playlist?list=PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
+      "verifiedTitle": "Master Data Structures & Algorithms: DSA Bootcamp 2026",
+      "verifiedChannel": "Engineering Digest",
+      "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
+      "excel_concept": "Sort by Frequency, Roman/Integer & String Parsing"
+    },
+    {
+      "id": "java-m14-r10",
+      "role": "primary",
+      "playlistId": "PLUcsbZa0qzu0g_LceXxWu6ICc2o8SiAhJ",
+      "url": "https://www.youtube.com/playlist?list=PLUcsbZa0qzu0g_LceXxWu6ICc2o8SiAhJ",
+      "verifiedTitle": "Binary Tree + BST Full Playlist",
+      "verifiedChannel": "Anuj Kumar Sharma",
+      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
+      "excel_concept": "Delete Node in BST, Floor/Ceil & Largest BST"
+    },
+    {
+      "id": "java-m16-r16",
+      "role": "primary",
+      "playlistId": "PLUcsbZa0qzu1oHa_o1-U-ZMR_DgzWvFql",
+      "url": "https://www.youtube.com/playlist?list=PLUcsbZa0qzu1oHa_o1-U-ZMR_DgzWvFql",
+      "verifiedTitle": "Complete DP Playlist",
+      "verifiedChannel": "Anuj Kumar Sharma",
+      "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
+      "excel_concept": "Grid DP, LIS & Additional DP Variations"
+    }
+  ],
+  "supplementary_videos": [
+    {
+      "id": "java-m01-r7",
+      "role": "backup",
+      "videoId": "rZ41y93P2Qo",
+      "title": "Best Data Structures & Algorithms (DSA) Course - Clear Any FAANG Interview!",
+      "creator": "P1",
+      "concept": "Input/Output, Conditionals, Loops & Functions"
+    },
+    {
+      "id": "java-m03-r16",
+      "role": "backup",
+      "videoId": "Q7v239y-Tik",
+      "title": "Best time to Buy and Sell Stock ii || Leetcode - 122 | Stock Buy and Sell || DSA-One Course #15",
+      "creator": "P3",
+      "concept": "Best Time to Buy and Sell Stock I"
+    },
+    {
+      "id": "java-m12-r7",
+      "role": "backup",
+      "videoId": "Q7v239y-Tik",
+      "title": "Best time to Buy and Sell Stock ii || Leetcode - 122 | Stock Buy and Sell || DSA-One Course #15",
+      "creator": "P3",
+      "concept": "Activity Selection, N Meetings, Fractional Knapsack, Jobs & Jump Game"
+    },
+    {
+      "id": "java-m16-r14",
+      "role": "primary",
+      "videoId": "Q7v239y-Tik",
+      "title": "Best time to Buy and Sell Stock ii || Leetcode - 122 | Stock Buy and Sell || DSA-One Course #15",
+      "creator": "P3: Anuj Bhaiya (Java)",
+      "concept": "Best Time to Buy & Sell Stock II / Stock DP"
+    }
+  ],
+  "unavailable_videos": [],
+  "duplicate_videos": [
+    {
+      "videoId": "lmSpZ0bjCyQ",
+      "title": "Maths for Data Structures & Algorithms",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Count Digits, Reverse, Palindrome, Prime & Factors",
+        "GCD / HCF (Euclidean Algorithm) & LCM",
+        "Sieve of Eratosthenes, Prime Factors & Newton Sqrt"
+      ]
+    },
+    {
+      "videoId": "JfinxytTYFQ",
+      "title": "Cycle Sort - Amazon, Google, Microsoft Interview Questions",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Bonus: Cyclic Sort (O(N) Missing/Duplicate Pattern)",
+        "Find Missing Number & Duplicates (O(N) Cyclic Sort)"
+      ]
+    },
+    {
+      "videoId": "iKGAgWdgoRk",
+      "title": "Merge Sort Using Recursion (Theory + Complexity + Code)",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Merge Sort (Recursive + In-Place Approach)",
+        "Count Inversions & Reverse Pairs (Merge Sort Pattern)"
+      ]
+    },
+    {
+      "videoId": "YOiBIsSkNLo",
+      "title": "Lecture 27: Array Problem Solving Part-1 || DSA Series by Babbar",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "Remove Duplicates, Rotate Array & Move Zeros",
+        "Find Missing Number & Duplicates (O(N) Cyclic Sort)",
+        "Union of Sorted Arrays & Subarray Sum Problems"
+      ]
+    },
+    {
+      "videoId": "fzip9Aml6og",
+      "title": "Bitwise Operators + Number Systems - Maths for DSA",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Max Consecutive Ones & Single Number (XOR)",
+        "Bitwise Operators, Negative Binary & 17 Interview Qs"
+      ]
+    },
+    {
+      "videoId": "YNPgWjmztIg",
+      "title": "Lecture 30: Array Problem Solving Part-4 || DSA Series by Babbar",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "2-Sum Problem & Two-Pointer Sorted 2-Sum",
+        "Sort 0s, 1s, 2s & Rearrange Array Elements",
+        "3-Sum, 4-Sum, Merge Intervals & Subarray Patterns"
+      ]
+    },
+    {
+      "videoId": "Q7v239y-Tik",
+      "title": "Best time to Buy and Sell Stock ii || Leetcode - 122 | Stock Buy and Sell || DSA-One Course #15",
+      "channel": "Anuj Kumar Sharma",
+      "ok": true,
+      "concepts": [
+        "Best Time to Buy and Sell Stock I",
+        "Activity Selection, N Meetings, Fractional Knapsack, Jobs & Jump Game",
+        "Best Time to Buy & Sell Stock II / Stock DP"
+      ]
+    },
+    {
+      "videoId": "XE-f4jKCsak",
+      "title": "Lecture 33: Solving 2D Array Problems || DSA Series by Babbar",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "2D Array Problems (Set Matrix Zeroes & Search)",
+        "Search in Row-Col Sorted & Fully Sorted 2D Matrix"
+      ]
+    },
+    {
+      "videoId": "enI_KyGLYPo",
+      "title": "Binary Search in 2D Arrays",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "2D Array Problems (Set Matrix Zeroes & Search)",
+        "Search in Row-Col Sorted & Fully Sorted 2D Matrix"
+      ]
+    },
+    {
+      "videoId": "LfeH5aFeP7E",
+      "title": "Lecture 36: Binary Search in 1 Video || DSA Series by Babbar",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "Binary Search Algorithm & Order-Agnostic BS",
+        "First & Last Position + Count Occurrences"
+      ]
+    },
+    {
+      "videoId": "W9QJ8HaRvJQ",
+      "title": "Binary Search Interview Questions - Google, Facebook, Amazon",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Floor, Ceil, Lower Bound & Upper Bound",
+        "First & Last Position + Count Occurrences",
+        "Search in Rotated Sorted Array I, II & Rotation Count",
+        "Find Peak Element & Infinite Sorted Array",
+        "Binary Search on Answers Master Pattern",
+        "Painter's Partition & Split Array Largest Sum"
+      ]
+    },
+    {
+      "videoId": "_hvBbiMRoo0",
+      "title": "Lecture 14: Strings in Java || DSA Series by Babbar",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "Java Strings, String Pool, Immutability & StringBuilder",
+        "StringBuffer & Large String Formatting in Java",
+        "Reverse String & Two-Pointer String Problems",
+        "String Interview Questions (Anagrams, Rotation, Prefix)"
+      ]
+    },
+    {
+      "videoId": "V-sEwsca1ak",
+      "title": "Longest Palindromic Substring Manacher's Algorithm",
+      "channel": "Tushar Roy - Coding Made Simple",
+      "ok": true,
+      "concepts": [
+        "Longest Palindromic Substring",
+        "Manacher's Algorithm & Longest Palindromic Substring"
+      ]
+    },
+    {
+      "videoId": "70tx7KcMROc",
+      "title": "Linked List Interview Questions - Google, Facebook, Amazon, Microsoft",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Middle of LL & Reverse LL (Iterative + Recursive)",
+        "Detect Cycle, Cycle Length & Cycle Start (Cycle II)",
+        "Palindrome LL, Reorder LL & Merge Sort LL",
+        "Reverse Nodes in K-Group & Rotate Linked List"
+      ]
+    },
+    {
+      "videoId": "IO-OvoKSKt4",
+      "title": "Lecture 127: Starting QUEUE Series || Complete JAVA Placement Course 2026",
+      "channel": "CodeHelp - by Babbar",
+      "ok": true,
+      "concepts": [
+        "Stack, Queue, Deque, Dynamic & Circular Implementation",
+        "Queue Series & Queue Reversal / First K Elements"
+      ]
+    },
+    {
+      "videoId": "S9LUYztYLu4",
+      "title": "Stacks and Queues Interview Questions - Google, Facebook, Amazon, Microsoft",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Queue using Stacks & Valid Parentheses",
+        "Largest Rectangle in Histogram & Maximal Rectangle"
+      ]
+    },
+    {
+      "videoId": "tk38CTSAYsg",
+      "title": "Coding Interview Patterns - Sliding Window | 10 different problems in a single video",
+      "channel": "Nikhil Lohia",
+      "ok": true,
+      "concepts": [
+        "10 Sliding Window Problems in 1 Video (Fixed + Variable)",
+        "Longest Substring Without Repeating Characters (LC 3)",
+        "Two-Pointer Patterns & Minimum Window Substring"
+      ]
+    },
+    {
+      "videoId": "yAs3tONaf3s",
+      "title": "Find Kth Largest/Smallest Element in an Array | PriorityQueue in Java & C++ | DSA-One Course #33",
+      "channel": "Anuj Kumar Sharma",
+      "ok": true,
+      "concepts": [
+        "Kth Largest / Smallest Element using Java PriorityQueue",
+        "Merge K Sorted Lists, Connect Ropes & Median Stream"
+      ]
+    },
+    {
+      "videoId": "ofaNk7NerW8",
+      "title": "Greedy Algorithm for interviews | dsa | greedy | faang | java plus dsa | shashcode greedy",
+      "channel": "ShashCode",
+      "ok": true,
+      "concepts": [
+        "Minimum Platforms Required for Railway Station",
+        "Activity Selection, N Meetings, Fractional Knapsack, Jobs & Jump Game"
+      ]
+    },
+    {
+      "videoId": "4s1Tcvm00pA",
+      "title": "Binary Trees Tutorial - Introduction + Traversals + Code | Binary Search Trees (BST)",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Binary Tree Intro, Properties, Implementation & Traversals",
+        "BST Implementation, Insert, Search & Sorted Array to BST"
+      ]
+    },
+    {
+      "videoId": "9D-vP-jcc-Y",
+      "title": "Binary Tree Questions for Technical Interviews - Google, Facebook, Amazon, Microsoft",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "BFS Level Order, Zig-Zag, Right Side View & Symmetric Tree",
+        "Diameter, Max Depth, Balanced Tree & Invert Tree (DFS)",
+        "Lowest Common Ancestor (LCA) & Path Sum / Max Path Sum",
+        "Construct Tree (Pre+Inorder), Serialize/Deserialize & Flatten",
+        "Validate BST & Lowest Common Ancestor in BST"
+      ]
+    },
+    {
+      "videoId": "59fUtYYz7ZU",
+      "title": "Graph Data Structure | Tutorial for Graphs in Data Structures",
+      "channel": "Apna College",
+      "ok": true,
+      "concepts": [
+        "BFS Traversal & Shortest Path in Unweighted Graph",
+        "Graph Creation (4 Ways), DFS & Cycle Detection (Directed/Undirected)",
+        "Bellman-Ford Algorithm & Negative Weight Cycles",
+        "Kosaraju's SCC, Bridges & Articulation Points (Tarjan's)"
+      ]
+    },
+    {
+      "videoId": "p09b1IzQa_A",
+      "title": "Longest Common Subsequence LCS using Tabulation Method | Dynamic Programming | DSA-One Course #89",
+      "channel": "Anuj Kumar Sharma",
+      "ok": true,
+      "concepts": [
+        "Longest Common Subsequence (LCS - Memoization)",
+        "LCS Tabulation (Bottom-Up DP & Substring Variations)"
+      ]
+    },
+    {
+      "videoId": "m9zawMC6QAI",
+      "title": "Trie Data Structure | Java DSA Course",
+      "channel": "Apna College",
+      "ok": true,
+      "concepts": [
+        "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+        "Trie Delete & Prefix Search Implementation (Java)"
+      ]
+    },
+    {
+      "videoId": "AXjmTQ8LEoI",
+      "title": "Trie Data Structure",
+      "channel": "Tushar Roy - Coding Made Simple",
+      "ok": true,
+      "concepts": [
+        "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+        "Trie Delete & Prefix Search Implementation (Java)"
+      ]
+    },
+    {
+      "videoId": "swciWFPq3NE",
+      "title": "Karp-Rabin String Matching Algorithm | Substring Search Pattern",
+      "channel": "Kunal Kushwaha",
+      "ok": true,
+      "concepts": [
+        "Rabin-Karp String Matching Algorithm (Rolling Hash)",
+        "KMP Algorithm (Knuth-Morris-Pratt & LPS Prefix Array)"
+      ]
+    },
+    {
+      "videoId": "GTJr8OvyEVQ",
+      "title": "Knuth–Morris–Pratt(KMP) Pattern Matching(Substring search)",
+      "channel": "Tushar Roy - Coding Made Simple",
+      "ok": true,
+      "concepts": [
+        "Rabin-Karp String Matching Algorithm (Rolling Hash)",
+        "KMP Algorithm (Knuth-Morris-Pratt & LPS Prefix Array)"
+      ]
+    }
+  ],
+  "creator_only_without_verified_url": [
     {
       "serial": 1,
-      "role": "primary",
-      "title": "CodeHelp Java Lec 12 Methods + Kunal Basics",
-      "creator": "P2: CodeHelp Babbar (Java)",
-      "url_or_id": "JHx9WFdWhTk",
+      "resource_id": "java-m01-r8-backup",
+      "role": "backup",
+      "title": "P4: Engineering Digest JCF Playlist",
+      "creator": "P4",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
       "excel_subsection": "1.1 Things to Know in Java",
-      "excel_concept": "Input/Output, Conditionals, Loops & Functions",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
+      "java_concept": "Java Collections Framework (ArrayList, HashMap, Queue)",
+      "focusly_mapping": [
+        "Java Collections"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
       "serial": 2,
-      "role": "backup",
-      "title": "P1: Kunal Course Intro (rZ41y93P2Qo)",
-      "creator": "P1",
-      "url_or_id": "rZ41y93P2Qo",
-      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
-      "excel_subsection": "1.1 Things to Know in Java",
-      "excel_concept": "Input/Output, Conditionals, Loops & Functions",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 3,
-      "role": "backup",
-      "title": "P4: Engineering Digest JCF Playlist",
-      "creator": "P4",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
-      "excel_subsection": "1.1 Things to Know in Java",
-      "excel_concept": "Java Collections Framework (ArrayList, HashMap, Queue)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 4,
-      "role": "primary",
-      "title": "Time & Space Complexity COMPLETE (2h 28m)",
-      "creator": "P1: Kunal Kushwaha",
-      "url_or_id": "mV3wrLBbuuE",
-      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
-      "excel_subsection": "1.1 Things to Know in Java",
-      "excel_concept": "Time & Space Complexity (Big-O, Recurrence)",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 5,
-      "role": "backup",
-      "title": "P4: Engineering Digest Time Comp (54cYKItOkzI)",
-      "creator": "P4",
-      "url_or_id": "54cYKItOkzI",
-      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
-      "excel_subsection": "1.1 Things to Know in Java",
-      "excel_concept": "Time & Space Complexity (Big-O, Recurrence)",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 6,
+      "resource_id": "java-m01-r11-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 11 Patterns",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
       "excel_subsection": "1.2 Build-up Logical Thinking (Patterns)",
-      "excel_concept": "All 22+ Star & Number Patterns Trick",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "All 22+ Star & Number Patterns Trick",
+      "focusly_mapping": [
+        "Pattern 1",
+        "Pattern 2",
+        "Pattern 3",
+        "Pattern 4",
+        "Pattern 5",
+        "Pattern 6"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
     },
     {
-      "serial": 7,
+      "serial": 3,
+      "resource_id": "java-m01-r13-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 15 Basic Maths",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
       "excel_subsection": "1.3 Know Basic Maths",
-      "excel_concept": "Count Digits, Reverse, Palindrome, Prime & Factors",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Count Digits, Reverse, Palindrome, Prime & Factors",
+      "focusly_mapping": [
+        "Count all Digits of a Number",
+        "Count number of odd digits in a number",
+        "Reverse a number",
+        "Palindrome Number",
+        "Check for Prime Number",
+        "Count of Prime Numbers till N"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 13
     },
     {
-      "serial": 8,
+      "serial": 4,
+      "resource_id": "java-m01-r14-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 15 Basic Maths",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
       "excel_subsection": "1.3 Know Basic Maths",
-      "excel_concept": "GCD / HCF (Euclidean Algorithm) & LCM",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "GCD / HCF (Euclidean Algorithm) & LCM",
+      "focusly_mapping": [
+        "GCD of Two Numbers",
+        "LCM of two numbers"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 14
     },
     {
-      "serial": 9,
+      "serial": 5,
+      "resource_id": "java-m01-r16-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 54 Recursion",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
       "excel_subsection": "1.4 Learn Basic Recursion",
-      "excel_concept": "Recursion Basics, Arrays & Level-1 Problems",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Recursion Basics, Arrays & Level-1 Problems",
+      "focusly_mapping": [
+        "Factorial of a given number",
+        "Reverse an array",
+        "Recursion Theory",
+        "Recursion Concepts with Parameters",
+        "Factorial of a Given Number",
+        "Reverse an array 2"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 16
+    },
+    {
+      "serial": 6,
+      "resource_id": "java-m01-r18-backup",
+      "role": "backup",
+      "title": "P4: Engineering Digest JCF Playlist",
+      "creator": "P4",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
+      "excel_subsection": "1.5 Learn Basic Hashing",
+      "java_concept": "HashMap Internals, Chaining & Frequency Counting",
+      "focusly_mapping": [
+        "Basic Hashing"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 18
+    },
+    {
+      "serial": 7,
+      "resource_id": "java-m02-r6-backup",
+      "role": "backup",
+      "title": "P2: CodeHelp Java Lec 35 Sorting",
+      "creator": "P2",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
+      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
+      "java_concept": "Selection Sort (Theory + Complexity + Code)",
+      "focusly_mapping": [
+        "Selection Sort"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
+    },
+    {
+      "serial": 8,
+      "resource_id": "java-m02-r7-backup",
+      "role": "backup",
+      "title": "P2: CodeHelp Java Lec 35 Sorting",
+      "creator": "P2",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
+      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
+      "java_concept": "Bubble Sort (with Early Exit Optimization)",
+      "focusly_mapping": [
+        "Bubble Sort",
+        "Recursive Bubble Sort"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
+    },
+    {
+      "serial": 9,
+      "resource_id": "java-m02-r8-backup",
+      "role": "backup",
+      "title": "P2: CodeHelp Java Lec 35 Sorting",
+      "creator": "P2",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
+      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
+      "java_concept": "Insertion Sort (Adaptive & Stable)",
+      "focusly_mapping": [
+        "Insertion Sorting",
+        "Recursive Insertion Sort"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
       "serial": 10,
-      "role": "backup",
-      "title": "P4: Engineering Digest JCF Playlist",
-      "creator": "P4",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
-      "excel_subsection": "1.5 Learn Basic Hashing",
-      "excel_concept": "HashMap Internals, Chaining & Frequency Counting",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 11,
-      "role": "backup",
-      "title": "P2: CodeHelp Java Lec 35 Sorting",
-      "creator": "P2",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
-      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
-      "excel_concept": "Selection Sort (Theory + Complexity + Code)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 12,
-      "role": "backup",
-      "title": "P2: CodeHelp Java Lec 35 Sorting",
-      "creator": "P2",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
-      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
-      "excel_concept": "Bubble Sort (with Early Exit Optimization)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 13,
-      "role": "backup",
-      "title": "P2: CodeHelp Java Lec 35 Sorting",
-      "creator": "P2",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
-      "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
-      "excel_concept": "Insertion Sort (Adaptive & Stable)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 14,
+      "resource_id": "java-m02-r9-backup",
       "role": "backup",
       "title": "P1 Exclusive Must-Know Pattern",
       "creator": "P1 Exclusive Must-Know Pattern",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
       "excel_subsection": "2.1 Sorting-I (Iterative Sorts)",
-      "excel_concept": "Bonus: Cyclic Sort (O(N) Missing/Duplicate Pattern)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Bonus: Cyclic Sort (O(N) Missing/Duplicate Pattern)",
+      "focusly_mapping": [
+        "Find missing number",
+        "Find the repeating and missing number"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
+    },
+    {
+      "serial": 11,
+      "resource_id": "java-m02-r11-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Java",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
+      "excel_subsection": "2.2 Sorting-II (Divide & Conquer)",
+      "java_concept": "Merge Sort (Recursive + In-Place Approach)",
+      "focusly_mapping": [
+        "Merge Sorting"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
+    },
+    {
+      "serial": 12,
+      "resource_id": "java-m02-r12-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Java",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
+      "excel_subsection": "2.2 Sorting-II (Divide & Conquer)",
+      "java_concept": "Quick Sort (Pivot Selection & Partitioning)",
+      "focusly_mapping": [
+        "Quick Sorting"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 12
+    },
+    {
+      "serial": 13,
+      "resource_id": "java-m03-r10-backup",
+      "role": "backup",
+      "title": "P4: Engineering Digest DSA Bootcamp",
+      "creator": "P4",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
+      "excel_subsection": "3.1 Arrays - Easy",
+      "java_concept": "Union of Sorted Arrays & Subarray Sum Problems",
+      "focusly_mapping": [
+        "Union of two sorted arrays",
+        "Longest subarray with sum K"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
+    },
+    {
+      "serial": 14,
+      "resource_id": "java-m03-r13-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Java",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
+      "excel_subsection": "3.2 Arrays - Medium",
+      "java_concept": "Sort 0s, 1s, 2s & Rearrange Array Elements",
+      "focusly_mapping": [
+        "Rearrange array elements by sign",
+        "Sort an array of 0's 1's and 2's"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 13
     },
     {
       "serial": 15,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Java",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
-      "excel_subsection": "2.2 Sorting-II (Divide & Conquer)",
-      "excel_concept": "Merge Sort (Recursive + In-Place Approach)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 16,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Java",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 02 — STEP 2: LEARN IMPORTANT SORTING TECHNIQUES",
-      "excel_subsection": "2.2 Sorting-II (Divide & Conquer)",
-      "excel_concept": "Quick Sort (Pivot Selection & Partitioning)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 17,
-      "role": "backup",
-      "title": "P4: Engineering Digest DSA Bootcamp",
-      "creator": "P4",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
-      "excel_subsection": "3.1 Arrays - Easy",
-      "excel_concept": "Union of Sorted Arrays & Subarray Sum Problems",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 18,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Java",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
-      "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Sort 0s, 1s, 2s & Rearrange Array Elements",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 19,
+      "resource_id": "java-m03-r14-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Arrays",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
       "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Majority Element (> N/2 - Moore's Voting Algorithm)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Majority Element (> N/2 - Moore's Voting Algorithm)",
+      "focusly_mapping": [
+        "Majority Element-I",
+        "Majority Element-II"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 14
     },
     {
-      "serial": 20,
+      "serial": 16,
+      "resource_id": "java-m03-r15-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 32 Kadane",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
       "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Kadane's Algorithm (Maximum Subarray Sum)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Kadane's Algorithm (Maximum Subarray Sum)",
+      "focusly_mapping": [
+        "Kadane's Algorithm"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 15
     },
     {
-      "serial": 21,
-      "role": "primary",
-      "title": "Direct Java Video (257K views): LC 121 Buy & Sell Stock",
-      "creator": "P3: Anuj Bhaiya (Java)",
-      "url_or_id": "34WE6kwq49U",
-      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
-      "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Best Time to Buy and Sell Stock I",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 22,
-      "role": "backup",
-      "title": "P3: Anuj Stock II (Q7v239y-Tik)",
-      "creator": "P3",
-      "url_or_id": "Q7v239y-Tik",
-      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
-      "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Best Time to Buy and Sell Stock I",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 23,
+      "serial": 17,
+      "resource_id": "java-m03-r18-backup",
       "role": "backup",
       "title": "P5: Apna College Java",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
       "excel_subsection": "3.2 Arrays - Medium",
-      "excel_concept": "Rotate Matrix by 90° & Spiral Matrix Print",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Rotate Matrix by 90° & Spiral Matrix Print",
+      "focusly_mapping": [
+        "Print the matrix in spiral manner",
+        "Rotate matrix by 90 degrees"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 18
     },
     {
-      "serial": 24,
-      "role": "primary",
-      "title": "Engineering Digest DSA Bootcamp 2026 (93 Java Videos)",
-      "creator": "P4: Engineering Digest",
-      "url_or_id": "https://www.youtube.com/playlist?list=PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
-      "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
-      "excel_subsection": "3.3 Arrays - Hard",
-      "excel_concept": "3-Sum, 4-Sum, Merge Intervals & Subarray Patterns",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Playlist URL only — no single-video ID provided in workbook.",
-      "recommendation": "Retain as playlist reference (pending single-video timestamp verification)"
-    },
-    {
-      "serial": 25,
+      "serial": 18,
+      "resource_id": "java-m03-r21-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 03 — STEP 3: SOLVE PROBLEMS ON ARRAYS [EASY -> MEDIUM -> HARD]",
       "excel_subsection": "3.3 Arrays - Hard",
-      "excel_concept": "Count Inversions & Reverse Pairs (Merge Sort Pattern)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Count Inversions & Reverse Pairs (Merge Sort Pattern)",
+      "focusly_mapping": [
+        "Merge Sorting"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 21
     },
     {
-      "serial": 26,
+      "serial": 19,
+      "resource_id": "java-m04-r7-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 37 Bounds",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 04 — STEP 4: BINARY SEARCH [1D, ANSWERS & 2D]",
       "excel_subsection": "4.1 Binary Search on 1D Arrays",
-      "excel_concept": "Floor, Ceil, Lower Bound & Upper Bound",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Floor, Ceil, Lower Bound & Upper Bound",
+      "focusly_mapping": [
+        "Lower Bound",
+        "Upper Bound",
+        "Floor and Ceil in Sorted Array"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
     },
     {
-      "serial": 27,
+      "serial": 20,
+      "resource_id": "java-m04-r15-backup",
       "role": "backup",
       "title": "P3: Anuj Bhaiya BS on Answers",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 04 — STEP 4: BINARY SEARCH [1D, ANSWERS & 2D]",
       "excel_subsection": "4.2 Binary Search on Answers (Min-Max Pattern)",
-      "excel_concept": "Aggressive Cows Problem",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Aggressive Cows Problem",
+      "focusly_mapping": [
+        "Aggressive Cows"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 15
     },
     {
-      "serial": 28,
-      "role": "primary",
-      "title": "CodeHelp Java Lec 14 Strings (+ Lec 52-53 String Qs)",
-      "creator": "P2: CodeHelp Babbar (Java)",
-      "url_or_id": "_hvBbiMRoo0",
-      "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
-      "excel_subsection": "5.1 Basic & Easy String Problems",
-      "excel_concept": "String Interview Questions (Anagrams, Rotation, Prefix)",
-      "mapping_status": "Video identified, but concept mapping is uncertain",
-      "reason": "Partial/uncertain concept overlap with existing Striver item.",
-      "recommendation": "Retain as supplementary Java resource"
-    },
-    {
-      "serial": 29,
+      "serial": 21,
+      "resource_id": "java-m05-r9-backup",
       "role": "backup",
       "title": "P5: Apna College Java Strings",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
       "excel_subsection": "5.1 Basic & Easy String Problems",
-      "excel_concept": "String Interview Questions (Anagrams, Rotation, Prefix)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "String Interview Questions (Anagrams, Rotation, Prefix)",
+      "focusly_mapping": [
+        "Remove Outermost Parentheses",
+        "Maximum Nesting Depth of the Parentheses"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 30,
+      "serial": 22,
+      "resource_id": "java-m05-r11-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
       "excel_subsection": "5.2 Medium String Problems",
-      "excel_concept": "Longest Palindromic Substring",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Longest Palindromic Substring",
+      "focusly_mapping": [
+        "Longest Palindromic Substring",
+        "Shortest Palindrome"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
     },
     {
-      "serial": 31,
-      "role": "primary",
-      "title": "Engineering Digest DSA Bootcamp 2026 (Java Strings)",
-      "creator": "P4: Engineering Digest",
-      "url_or_id": "https://www.youtube.com/playlist?list=PLA3GkZPtsafYzRj2lk6OyquJtRXoDLR_S",
-      "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
-      "excel_subsection": "5.2 Medium String Problems",
-      "excel_concept": "Sort by Frequency, Roman/Integer & String Parsing",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Playlist URL only — no single-video ID provided in workbook.",
-      "recommendation": "Retain as playlist reference (pending single-video timestamp verification)"
-    },
-    {
-      "serial": 32,
+      "serial": 23,
+      "resource_id": "java-m05-r12-backup",
       "role": "backup",
       "title": "P5: Apna College Java Placement",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 05 — STEP 5: STRINGS [BASIC AND MEDIUM]",
       "excel_subsection": "5.2 Medium String Problems",
-      "excel_concept": "Sort by Frequency, Roman/Integer & String Parsing",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Sort by Frequency, Roman/Integer & String Parsing",
+      "focusly_mapping": [
+        "Roman to Integer",
+        "Sum of Beauty of All Substrings"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 12
     },
     {
-      "serial": 33,
+      "serial": 24,
+      "resource_id": "java-m06-r9-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java LL Series",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 06 — STEP 6: LEARN LINKEDLIST [SINGLY, DOUBLY & FAANG QS]",
       "excel_subsection": "6.2 Medium & Hard LinkedList Interview Problems",
-      "excel_concept": "Detect Cycle, Cycle Length & Cycle Start (Cycle II)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Detect Cycle, Cycle Length & Cycle Start (Cycle II)",
+      "focusly_mapping": [
+        "Detect a loop in LL",
+        "Find the starting point in LL",
+        "Length of loop in LL"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 34,
+      "serial": 25,
+      "resource_id": "java-m06-r10-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java LL Series",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 06 — STEP 6: LEARN LINKEDLIST [SINGLY, DOUBLY & FAANG QS]",
       "excel_subsection": "6.2 Medium & Hard LinkedList Interview Problems",
-      "excel_concept": "Palindrome LL, Reorder LL & Merge Sort LL",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Palindrome LL, Reorder LL & Merge Sort LL",
+      "focusly_mapping": [
+        "Merge Sorting"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
     },
     {
-      "serial": 35,
+      "serial": 26,
+      "resource_id": "java-m06-r11-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java LL Series",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 06 — STEP 6: LEARN LINKEDLIST [SINGLY, DOUBLY & FAANG QS]",
       "excel_subsection": "6.2 Medium & Hard LinkedList Interview Problems",
-      "excel_concept": "Reverse Nodes in K-Group & Rotate Linked List",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Reverse Nodes in K-Group & Rotate Linked List",
+      "focusly_mapping": [
+        "Reverse LL in group of given size K",
+        "Rotate a LL"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
     },
     {
-      "serial": 36,
+      "serial": 27,
+      "resource_id": "java-m07-r6-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Recursion",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 07 — STEP 7: RECURSION & BACKTRACKING [PATTERNWISE]",
       "excel_subsection": "7.1 Subsequences & Permutations Pattern",
-      "excel_concept": "Subsets, Subsequences & Duplicate Handling (Rec + Iter)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Subsets, Subsequences & Duplicate Handling (Rec + Iter)",
+      "focusly_mapping": [
+        "Power Set",
+        "Combination Sum",
+        "Combination Sum II",
+        "Subsets I",
+        "Subsets II",
+        "Combination Sum III"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
     },
     {
-      "serial": 37,
+      "serial": 28,
+      "resource_id": "java-m07-r7-backup",
       "role": "backup",
       "title": "P5: Apna College Java Recursion",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 07 — STEP 7: RECURSION & BACKTRACKING [PATTERNWISE]",
       "excel_subsection": "7.1 Subsequences & Permutations Pattern",
-      "excel_concept": "Permutations (Theory + ArrayList Return + Counting)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Permutations (Theory + ArrayList Return + Counting)",
+      "focusly_mapping": [
+        "Generate Parentheses",
+        "Generate Binary Strings Without Consecutive 1s"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
     },
     {
-      "serial": 38,
+      "serial": 29,
+      "resource_id": "java-m07-r9-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Backtracking",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 07 — STEP 7: RECURSION & BACKTRACKING [PATTERNWISE]",
       "excel_subsection": "7.2 Hard Backtracking Problems",
-      "excel_concept": "Maze Problems (Paths, Obstacles, All 4 Directions)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Maze Problems (Paths, Obstacles, All 4 Directions)",
+      "focusly_mapping": [
+        "Rat in a Maze"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 39,
+      "serial": 30,
+      "resource_id": "java-m08-r6-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 26 Bitwise",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 08 — STEP 8: BIT MANIPULATION & ADVANCED MATHS",
       "excel_subsection": "8.1 Bitwise Operators & Number Systems",
-      "excel_concept": "Bitwise Operators, Negative Binary & 17 Interview Qs",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Bitwise Operators, Negative Binary & 17 Interview Qs",
+      "focusly_mapping": [
+        "Introduction to Bits and Tricks",
+        "Check if a Number is Odd or Not",
+        "Check if a Number is Power of 2 or Not",
+        "Count the Number of Set Bits"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
     },
     {
-      "serial": 40,
+      "serial": 31,
+      "resource_id": "java-m08-r8-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 15 Maths",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 08 — STEP 8: BIT MANIPULATION & ADVANCED MATHS",
       "excel_subsection": "8.2 Advanced Maths",
-      "excel_concept": "Sieve of Eratosthenes, Prime Factors & Newton Sqrt",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Sieve of Eratosthenes, Prime Factors & Newton Sqrt",
+      "focusly_mapping": [
+        "Print all primes till N",
+        "Prime factorisation of a Number",
+        "Count primes in range L to R"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
-      "serial": 41,
+      "serial": 32,
+      "resource_id": "java-m09-r8-backup",
       "role": "backup",
       "title": "P4: Engineering Digest JCF Playlist",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 09 — STEP 9: STACK AND QUEUES [BASICS -> MONOTONIC -> HARD]",
       "excel_subsection": "9.1 Learning & Implementation",
-      "excel_concept": "Queue Series & Queue Reversal / First K Elements",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Queue Series & Queue Reversal / First K Elements",
+      "focusly_mapping": [
+        "Implement Queue using Arrays",
+        "Implement Queue using Stack",
+        "Implement queue using Linkedlist"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
-      "serial": 42,
+      "serial": 33,
+      "resource_id": "java-m09-r11-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 125-126",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 09 — STEP 9: STACK AND QUEUES [BASICS -> MONOTONIC -> HARD]",
       "excel_subsection": "9.2 Monotonic Stack & Famous Interview Problems",
-      "excel_concept": "Largest Rectangle in Histogram & Maximal Rectangle",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Largest Rectangle in Histogram & Maximal Rectangle",
+      "focusly_mapping": [
+        "Largest rectangle in a histogram"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
     },
     {
-      "serial": 43,
+      "serial": 34,
+      "resource_id": "java-m09-r12-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 09 — STEP 9: STACK AND QUEUES [BASICS -> MONOTONIC -> HARD]",
       "excel_subsection": "9.2 Monotonic Stack & Famous Interview Problems",
-      "excel_concept": "Trapping Rainwater (Prefix & Two-Pointer)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Trapping Rainwater (Prefix & Two-Pointer)",
+      "focusly_mapping": [
+        "Trapping Rainwater"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 12
     },
     {
-      "serial": 44,
+      "serial": 35,
+      "resource_id": "java-m09-r13-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 117 Stock Span",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 09 — STEP 9: STACK AND QUEUES [BASICS -> MONOTONIC -> HARD]",
       "excel_subsection": "9.2 Monotonic Stack & Famous Interview Problems",
-      "excel_concept": "Celebrity Problem & Stock Span",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Celebrity Problem & Stock Span",
+      "focusly_mapping": [
+        "Stock span problem",
+        "Celebrity Problem"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 13
     },
     {
-      "serial": 45,
+      "serial": 36,
+      "resource_id": "java-m09-r14-backup",
       "role": "backup",
       "title": "P2: CodeHelp Java Lec 135 SW Max",
       "creator": "P2",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 09 — STEP 9: STACK AND QUEUES [BASICS -> MONOTONIC -> HARD]",
       "excel_subsection": "9.2 Monotonic Stack & Famous Interview Problems",
-      "excel_concept": "Sliding Window Maximum (Monotonic Deque)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Sliding Window Maximum (Monotonic Deque)",
+      "focusly_mapping": [
+        "Sliding Window Maximum"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 14
     },
     {
-      "serial": 46,
+      "serial": 37,
+      "resource_id": "java-m10-r6-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 10 — STEP 10: SLIDING WINDOW & TWO POINTER COMBINED",
       "excel_subsection": "10.1 Core Sliding Window Patterns (Java)",
-      "excel_concept": "10 Sliding Window Problems in 1 Video (Fixed + Variable)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "10 Sliding Window Problems in 1 Video (Fixed + Variable)",
+      "focusly_mapping": [
+        "Max Consecutive Ones III",
+        "Fruit Into Baskets",
+        "Longest Substring With At Most K Distinct Characters"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
     },
     {
-      "serial": 47,
+      "serial": 38,
+      "resource_id": "java-m10-r8-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 10 — STEP 10: SLIDING WINDOW & TWO POINTER COMBINED",
       "excel_subsection": "10.1 Core Sliding Window Patterns (Java)",
-      "excel_concept": "Binary Subarrays With Sum (LC 930)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Binary Subarrays With Sum (LC 930)",
+      "focusly_mapping": [
+        "Binary Subarrays With Sum"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
-      "serial": 48,
+      "serial": 39,
+      "resource_id": "java-m11-r6-backup",
       "role": "backup",
       "title": "P4: Engineering Digest JCF Playlist",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 11 — STEP 11: HEAPS [LEARNING, MEDIUM & HARD]",
       "excel_subsection": "11.1 Learning Heaps & PriorityQueue",
-      "excel_concept": "Heap Internals, Heapify, Heapsort & Java PriorityQueue",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Heap Internals, Heapify, Heapsort & Java PriorityQueue",
+      "focusly_mapping": [
+        "Heaps (Theory Video)",
+        "Heapify Algorithm",
+        "Build heap from a given Array",
+        "Implement Min Heap"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
     },
     {
-      "serial": 49,
+      "serial": 40,
+      "resource_id": "java-m11-r8-backup",
       "role": "backup",
       "title": "P1: Kunal Heap Video",
       "creator": "P1",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 11 — STEP 11: HEAPS [LEARNING, MEDIUM & HARD]",
       "excel_subsection": "11.2 Medium & Hard Heap Problems",
-      "excel_concept": "Kth Largest / Smallest Element using Java PriorityQueue",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Kth Largest / Smallest Element using Java PriorityQueue",
+      "focusly_mapping": [
+        "K-th Largest element in an array"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
-      "serial": 50,
+      "serial": 41,
+      "resource_id": "java-m11-r9-backup",
       "role": "backup",
       "title": "P3: Anuj Bhaiya PriorityQueue Java",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 11 — STEP 11: HEAPS [LEARNING, MEDIUM & HARD]",
       "excel_subsection": "11.2 Medium & Hard Heap Problems",
-      "excel_concept": "Top K Frequent Elements (Heap / Bucket Sort)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Top K Frequent Elements (Heap / Bucket Sort)",
+      "focusly_mapping": [
+        "Kth largest element in a stream of running integers",
+        "Top K Frequent Elements"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 51,
+      "serial": 42,
+      "resource_id": "java-m11-r10-backup",
       "role": "backup",
       "title": "P4: Engineering Digest JCF Playlist",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 11 — STEP 11: HEAPS [LEARNING, MEDIUM & HARD]",
       "excel_subsection": "11.2 Medium & Hard Heap Problems",
-      "excel_concept": "Merge K Sorted Lists, Connect Ropes & Median Stream",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Merge K Sorted Lists, Connect Ropes & Median Stream",
+      "focusly_mapping": [
+        "Merge K sorted Lists",
+        "Find Median from Data Stream"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
+    },
+    {
+      "serial": 43,
+      "resource_id": "java-m13-r6-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Tree Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
+      "excel_subsection": "13.1 Traversals & Tree Construction",
+      "java_concept": "Binary Tree Intro, Properties, Implementation & Traversals",
+      "focusly_mapping": [
+        "Introduction",
+        "Inorder Traversal",
+        "Preorder Traversal",
+        "Postorder Traversal",
+        "Pre, Post, Inorder in one traversal",
+        "Construct a BT from Preorder and Inorder"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
+    },
+    {
+      "serial": 44,
+      "resource_id": "java-m13-r7-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Tree Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
+      "excel_subsection": "13.1 Traversals & Tree Construction",
+      "java_concept": "BFS Level Order, Zig-Zag, Right Side View & Symmetric Tree",
+      "focusly_mapping": [
+        "Level Order Traversal",
+        "Check for symmetrical BTs",
+        "Zig Zag or Spiral Traversal"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
+    },
+    {
+      "serial": 45,
+      "resource_id": "java-m13-r9-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Tree Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
+      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
+      "java_concept": "Diameter, Max Depth, Balanced Tree & Invert Tree (DFS)",
+      "focusly_mapping": [
+        "Maximum Depth in BT",
+        "Check for balanced binary tree",
+        "Diameter of Binary Tree"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
+    },
+    {
+      "serial": 46,
+      "resource_id": "java-m13-r10-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Tree Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
+      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
+      "java_concept": "Lowest Common Ancestor (LCA) & Path Sum / Max Path Sum",
+      "focusly_mapping": [
+        "Maximum path sum"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
+    },
+    {
+      "serial": 47,
+      "resource_id": "java-m13-r11-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya Tree Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
+      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
+      "java_concept": "Construct Tree (Pre+Inorder), Serialize/Deserialize & Flatten",
+      "focusly_mapping": [
+        "Flatten Binary Tree to Linked List",
+        "Construct a BT from Preorder and Inorder",
+        "Construct a BT from Postorder and Inorder",
+        "Serialize and De-serialize BT"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
+    },
+    {
+      "serial": 48,
+      "resource_id": "java-m14-r6-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya BST Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
+      "excel_subsection": "14.1 BST Concepts & Interview Problems",
+      "java_concept": "BST Implementation, Insert, Search & Sorted Array to BST",
+      "focusly_mapping": [
+        "Introduction to BST",
+        "Search in BST",
+        "Insert a given node in BST"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
+    },
+    {
+      "serial": 49,
+      "resource_id": "java-m14-r7-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya BST Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
+      "excel_subsection": "14.1 BST Concepts & Interview Problems",
+      "java_concept": "Validate BST & Lowest Common Ancestor in BST",
+      "focusly_mapping": [
+        "Maximum path sum"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
+    },
+    {
+      "serial": 50,
+      "resource_id": "java-m14-r8-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya BST Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
+      "excel_subsection": "14.1 BST Concepts & Interview Problems",
+      "java_concept": "Kth Smallest / Largest Element in BST",
+      "focusly_mapping": [
+        "Kth Smallest and Largest element in BST"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
+    },
+    {
+      "serial": 51,
+      "resource_id": "java-m14-r9-backup",
+      "role": "backup",
+      "title": "P3: Anuj Bhaiya BST Playlist",
+      "creator": "P3",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
+      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
+      "excel_subsection": "14.1 BST Concepts & Interview Problems",
+      "java_concept": "Two Sum IV in BST & BST Iterator",
+      "focusly_mapping": [
+        "BST iterator",
+        "Two sum in BST"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
       "serial": 52,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Tree Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
-      "excel_subsection": "13.1 Traversals & Tree Construction",
-      "excel_concept": "Binary Tree Intro, Properties, Implementation & Traversals",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 53,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Tree Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
-      "excel_subsection": "13.1 Traversals & Tree Construction",
-      "excel_concept": "BFS Level Order, Zig-Zag, Right Side View & Symmetric Tree",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 54,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Tree Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
-      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
-      "excel_concept": "Diameter, Max Depth, Balanced Tree & Invert Tree (DFS)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 55,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Tree Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
-      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
-      "excel_concept": "Lowest Common Ancestor (LCA) & Path Sum / Max Path Sum",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 56,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya Tree Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 13 — STEP 13: BINARY TREES [TRAVERSALS, MEDIUM & HARD]",
-      "excel_subsection": "13.2 Medium & Hard Binary Tree Problems",
-      "excel_concept": "Construct Tree (Pre+Inorder), Serialize/Deserialize & Flatten",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 57,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya BST Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
-      "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "BST Implementation, Insert, Search & Sorted Array to BST",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 58,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya BST Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
-      "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "Validate BST & Lowest Common Ancestor in BST",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 59,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya BST Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
-      "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "Kth Smallest / Largest Element in BST",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 60,
-      "role": "backup",
-      "title": "P3: Anuj Bhaiya BST Playlist",
-      "creator": "P3",
-      "url_or_id": "Not Provided",
-      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
-      "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "Two Sum IV in BST & BST Iterator",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
-    },
-    {
-      "serial": 61,
-      "role": "primary",
-      "title": "Anuj Bhaiya Binary Tree + BST Complete Java Playlist",
-      "creator": "P3: Anuj Bhaiya (Java)",
-      "url_or_id": "https://www.youtube.com/playlist?list=PLUcsbZa0qzu0g_LceXxWu6ICc2o8SiAhJ",
-      "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
-      "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "Delete Node in BST, Floor/Ceil & Largest BST",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Playlist URL only — no single-video ID provided in workbook.",
-      "recommendation": "Retain as playlist reference (pending single-video timestamp verification)"
-    },
-    {
-      "serial": 62,
+      "resource_id": "java-m14-r10-backup",
       "role": "backup",
       "title": "P5: Apna College Java BST",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 14 — STEP 14: BINARY SEARCH TREES [CONCEPTS & PRACTICE]",
       "excel_subsection": "14.1 BST Concepts & Interview Problems",
-      "excel_concept": "Delete Node in BST, Floor/Ceil & Largest BST",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Delete Node in BST, Floor/Ceil & Largest BST",
+      "focusly_mapping": [
+        "Floor and Ceil in a BST",
+        "Delete a node in BST",
+        "Largest BST in Binary Tree"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
     },
     {
-      "serial": 63,
+      "serial": 53,
+      "resource_id": "java-m15-r7-backup",
       "role": "backup",
       "title": "P3: Anuj Bhaiya Graphs Java",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.1 Learning, BFS, DFS & Cycle Detection",
-      "excel_concept": "Graph Creation (4 Ways), DFS & Cycle Detection (Directed/Undirected)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Graph Creation (4 Ways), DFS & Cycle Detection (Directed/Undirected)",
+      "focusly_mapping": [
+        "Introduction to Graph",
+        "Traversal Techniques",
+        "Detect a cycle in an undirected graph",
+        "Detect a cycle in a directed graph"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 7
     },
     {
-      "serial": 64,
+      "serial": 54,
+      "resource_id": "java-m15-r9-backup",
       "role": "backup",
       "title": "P5: Apna College Graphs @ 02:34:22",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Topological Sort (Kahn's BFS Algorithm & DFS)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Topological Sort (Kahn's BFS Algorithm & DFS)",
+      "focusly_mapping": [
+        "Topological sort or Kahn's algorithm"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 65,
+      "serial": 55,
+      "resource_id": "java-m15-r10-backup",
       "role": "backup",
       "title": "P5: Apna College Graphs @ 03:16:28",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Dijkstra's Algorithm (PriorityQueue Single Source Shortest Path)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Dijkstra's Algorithm (PriorityQueue Single Source Shortest Path)",
+      "focusly_mapping": [
+        "Dijkstra's algorithm"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 10
     },
     {
-      "serial": 66,
+      "serial": 56,
+      "resource_id": "java-m15-r11-backup",
       "role": "backup",
       "title": "P3: Anuj Bhaiya Graphs Java",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Bellman-Ford Algorithm & Negative Weight Cycles",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Bellman-Ford Algorithm & Negative Weight Cycles",
+      "focusly_mapping": [
+        "Bellman ford algorithm"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 11
     },
     {
-      "serial": 67,
+      "serial": 57,
+      "resource_id": "java-m15-r12-backup",
       "role": "backup",
       "title": "P5: Apna College Graphs @ 04:29:02",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Minimum Spanning Tree: Prim's Algorithm",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Minimum Spanning Tree: Prim's Algorithm",
+      "focusly_mapping": [
+        "MST theory",
+        "Disjoint Set",
+        "Find the MST weight"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 12
     },
     {
-      "serial": 68,
+      "serial": 58,
+      "resource_id": "java-m15-r13-backup",
       "role": "backup",
       "title": "P5: Apna College Graphs Java",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Disjoint Set Union (DSU) & Kruskal's Algorithm",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Disjoint Set Union (DSU) & Kruskal's Algorithm",
+      "focusly_mapping": [
+        "Disjoint Set",
+        "Find the MST weight"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 13
     },
     {
-      "serial": 69,
+      "serial": 59,
+      "resource_id": "java-m15-r14-backup",
       "role": "backup",
       "title": "P3: Anuj Bhaiya Graphs Java",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 15 — STEP 15: GRAPHS [BFS/DFS, TOPO, SHORTEST PATH & MST]",
       "excel_subsection": "15.2 Topo Sort, Shortest Paths, MST & Tarjan/Kosaraju",
-      "excel_concept": "Kosaraju's SCC, Bridges & Articulation Points (Tarjan's)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Kosaraju's SCC, Bridges & Articulation Points (Tarjan's)",
+      "focusly_mapping": [
+        "Kosaraju's algorithm",
+        "Bridges in graph",
+        "Articulation point in graph"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 14
     },
     {
-      "serial": 70,
+      "serial": 60,
+      "resource_id": "java-m16-r6-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.1 Intro, 1D DP & Coin Change",
-      "excel_concept": "DP Intro (Memoization/Tabulation) & Coin Change Problem",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "DP Intro (Memoization/Tabulation) & Coin Change Problem",
+      "focusly_mapping": [
+        "Introduction to DP",
+        "Coin change II"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 6
     },
     {
-      "serial": 71,
+      "serial": 61,
+      "resource_id": "java-m16-r8-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.2 Knapsack & Unbounded DP",
-      "excel_concept": "0/1 Knapsack, Subset Sum & Partition Patterns",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "0/1 Knapsack, Subset Sum & Partition Patterns",
+      "focusly_mapping": [
+        "Subset sum equals to target",
+        "Partition equal subset sum",
+        "Partition a set into two subsets with minimum absolute sum difference",
+        "Count partitions with given difference",
+        "0 and 1 Knapsack",
+        "Palindrome partitioning II"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     },
     {
-      "serial": 72,
+      "serial": 62,
+      "resource_id": "java-m16-r9-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.2 Knapsack & Unbounded DP",
-      "excel_concept": "Rod Cutting Problem & Unbounded Knapsack",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Rod Cutting Problem & Unbounded Knapsack",
+      "focusly_mapping": [
+        "Unbounded knapsack",
+        "Rod cutting problem"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 9
     },
     {
-      "serial": 73,
+      "serial": 63,
+      "resource_id": "java-m16-r12-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "LCS Tabulation (Bottom-Up DP & Substring Variations)",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "LCS Tabulation (Bottom-Up DP & Substring Variations)",
+      "focusly_mapping": [
+        "Longest common subsequence",
+        "Longest common substring"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 12
     },
     {
-      "serial": 74,
+      "serial": 64,
+      "resource_id": "java-m16-r13-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "Minimum Edit Distance Problem",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Minimum Edit Distance Problem",
+      "focusly_mapping": [
+        "Edit distance"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 13
     },
     {
-      "serial": 75,
+      "serial": 65,
+      "resource_id": "java-m16-r14-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "Best Time to Buy & Sell Stock II / Stock DP",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Best Time to Buy & Sell Stock II / Stock DP",
+      "focusly_mapping": [
+        "Best time to buy and sell stock II",
+        "Best time to buy and sell stock III"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 14
     },
     {
-      "serial": 76,
+      "serial": 66,
+      "resource_id": "java-m16-r15-backup",
       "role": "backup",
       "title": "P3: Anuj Complete DP Playlist",
       "creator": "P3",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "Matrix Chain Multiplication (MCM) & Partition DP",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Matrix Chain Multiplication (MCM) & Partition DP",
+      "focusly_mapping": [
+        "Matrix chain multiplication"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 15
     },
     {
-      "serial": 77,
-      "role": "primary",
-      "title": "Anuj Bhaiya Complete DP Playlist (Pure Java)",
-      "creator": "P3: Anuj Bhaiya (Java)",
-      "url_or_id": "https://www.youtube.com/playlist?list=PLUcsbZa0qzu1oHa_o1-U-ZMR_DgzWvFql",
-      "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
-      "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "Grid DP, LIS & Additional DP Variations",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Playlist URL only — no single-video ID provided in workbook.",
-      "recommendation": "Retain as playlist reference (pending single-video timestamp verification)"
-    },
-    {
-      "serial": 78,
+      "serial": 67,
+      "resource_id": "java-m16-r16-backup",
       "role": "backup",
       "title": "P5: Apna College Java",
       "creator": "P5",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 16 — STEP 16: DYNAMIC PROGRAMMING [PATTERNS & PROBLEMS]",
       "excel_subsection": "16.3 DP on Strings, Stocks & Partition DP (MCM)",
-      "excel_concept": "Grid DP, LIS & Additional DP Variations",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Grid DP, LIS & Additional DP Variations",
+      "focusly_mapping": [
+        "Grid unique paths",
+        "Longest Increasing Subsequence",
+        "Print Longest Increasing Subsequence",
+        "Number of Longest Increasing Subsequences"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 16
     },
     {
-      "serial": 79,
+      "serial": 68,
+      "resource_id": "java-m18-r8-backup",
       "role": "backup",
       "title": "P4: Engineering Digest DSA Bootcamp",
       "creator": "P4",
-      "url_or_id": "Not Provided",
+      "original_url_or_id": "Not Provided",
+      "verified_url": "Not Found",
       "excel_module": "MODULE 18 — STEP 18: STRINGS [HARD PATTERN MATCHING ALGORITHMS]",
       "excel_subsection": "18.1 Pattern Matching Algorithms (Java)",
-      "excel_concept": "Manacher's Algorithm & Longest Palindromic Substring",
-      "mapping_status": "Mapped, but video URL requires verification",
-      "reason": "Backup creator/lecture note without a direct YouTube video URL/ID.",
-      "recommendation": "Search for direct YouTube video ID before enabling in-app player"
+      "java_concept": "Manacher's Algorithm & Longest Palindromic Substring",
+      "focusly_mapping": [
+        "Longest Palindromic Substring",
+        "Shortest Palindrome"
+      ],
+      "status": "Creator/lecture reference without verified URL",
+      "reason": "Workbook provides creator/lecture text only without a direct YouTube video URL or 11-char ID.",
+      "next_action": "Retain as backup creator reference; search for direct YouTube video ID if in-app playback is desired.",
+      "source_row": 8
     }
   ]
 }
