@@ -8581,7 +8581,20 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "Code360",
+            "url": "https://www.naukri.com/code360/problems/set-the-rightmost-unset-bit_8160456",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "DevStackFlow",
+            "url": "https://www.devstackflow.com/dsa/bit-manipulation/problems/set-unset-the-rightmost-unset-bit/solve",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

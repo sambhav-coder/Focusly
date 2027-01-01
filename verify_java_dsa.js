@@ -183,6 +183,17 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
 
+    // Module 9 Bit Manipulation Set the Rightmost Unset Bit
+    const m9 = c.items.find(i => i.id === 'a2z-19363');
+    assert.strictEqual(m9.official_source_url, 'https://takeuforward.org/practice/dsa/set-the-rightmost-unset-bit');
+    assert.strictEqual(m9.resources.platforms.length, 2);
+    assert.strictEqual(m9.resources.platforms[0].url, 'https://www.naukri.com/code360/problems/set-the-rightmost-unset-bit_8160456');
+    assert.strictEqual(m9.resources.platforms[1].url, 'https://www.devstackflow.com/dsa/bit-manipulation/problems/set-unset-the-rightmost-unset-bit/solve');
+    const container = makeMockEl();
+    await DSA.renderModule(container, 'bit-manipulation');
+    assert(container.innerHTML.includes('dsa-plat-btn--code360') && container.innerHTML.includes('dsa-plat-btn--devstackflow'));
+    assert(!container.innerHTML.includes('mergedcode.com'));
+
     // Module 14 BST Minimum and Maximum in BST
     const m14 = c.items.find(i => i.id === 'a2z-19365');
     assert.strictEqual(m14.official_source_url, 'https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst');
@@ -191,7 +202,6 @@ async function check(name, fn) {
     assert.strictEqual(m14.resources.platforms[0].label, 'Minimum and Maximum in BST');
     assert.strictEqual(m14.resources.platforms[1].url, 'https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1');
     assert.strictEqual(m14.resources.platforms[1].label, 'Minimum in BST');
-    const container = makeMockEl();
     await DSA.renderModule(container, 'binary-search-trees');
     assert(container.innerHTML.includes('dsa-plat-btn--oneby7') && container.innerHTML.includes('Minimum and Maximum in BST'));
     assert(container.innerHTML.includes('dsa-plat-btn--geeksforgeeks') && container.innerHTML.includes('Minimum in BST'));
