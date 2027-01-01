@@ -74,7 +74,7 @@ async function check(name, fn) {
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
-    assert.strictEqual(jc.items.length, 109);
+    assert.strictEqual(jc.items.length, 110);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -149,7 +149,13 @@ async function check(name, fn) {
     assert.deepStrictEqual(m20Qs.map(q => q.id), ['a2z-653', 'a2z-652', 'a2z-651']);
 
     const jc = await DSA.loadJavaCatalog();
-    assert.strictEqual(jc.by_dsa_item_id['a2z-653'], undefined, 'First topic a2z-653 must have zero Java entries');
+    const j653 = jc.by_dsa_item_id['a2z-653'][0];
+    assert.strictEqual(j653.id, 'java-m20-r1');
+    assert.strictEqual(j653.mapping_status, 'EXACT_MATCH');
+    assert.strictEqual(j653.primary_resource.videoId, 'YOmq-Jr3QIk');
+    assert.strictEqual(j653.primary_resource.startSeconds, 0);
+    assert.strictEqual(j653.primary_resource.endSeconds, 377);
+    assert.strictEqual(j653.backup_resource, null);
 
     const j652 = jc.by_dsa_item_id['a2z-652'][0];
     assert.strictEqual(j652.primary_resource.videoId, '5gFC-ayyQMk');
@@ -163,14 +169,16 @@ async function check(name, fn) {
     assert.strictEqual(j651.primary_resource.endSeconds, 1910);
 
     // Segment boundary enforcement
+    assert.deepStrictEqual(DSA._enforceSegmentBounds(377, 0, 377), { action: 'complete', targetTime: 377 });
     assert.deepStrictEqual(DSA._enforceSegmentBounds(800, 856, 1910), { action: 'seek_start', targetTime: 856 });
     assert.deepStrictEqual(DSA._enforceSegmentBounds(1200, 856, 1910).action, 'ok');
     assert.deepStrictEqual(DSA._enforceSegmentBounds(1910, 856, 1910), { action: 'complete', targetTime: 1910 });
     assert.deepStrictEqual(DSA._enforceSegmentBounds(1950, 856, 1910), { action: 'complete', targetTime: 1910 });
 
     const container = makeMockEl();
-    await DSA.renderLearningRoom(container, 'a2z-651?lang=java');
-    assert(container.innerHTML.includes('lmSpZ0bjCyQ') || container.innerHTML.includes('Kunal Kushwaha'), 'Last topic a2z-651 missing moved Kunal video');
+    await DSA.renderLearningRoom(container, 'a2z-653?lang=java');
+    assert(container.innerHTML.includes('Pepcoding'), 'Topic 1 missing Pepcoding video');
+    assert(!container.innerHTML.includes('Love Babbar') && !container.innerHTML.includes('CodeHelp'), 'Old P2 resource still rendered on Topic 1');
     assert(!container.innerHTML.includes('dsa-error'));
   });
 

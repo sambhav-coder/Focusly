@@ -5,7 +5,7 @@
     "excel_modules": 18,
     "excel_subsections": 37,
     "excel_concepts": 106,
-    "mapped_dsa_items_count": 221,
+    "mapped_dsa_items_count": 222,
     "concept_mapping_counts": {
       "Exact Match": 88,
       "Strong Conceptual Match": 12,
@@ -13,7 +13,7 @@
       "Unmapped — No Relevant Existing Java Concept": 0
     },
     "legacy_restored_concepts": 2,
-    "total_java_concepts": 109
+    "total_java_concepts": 110
   },
   "items": [
     {
@@ -6075,6 +6075,48 @@
         "hasDirectVideoId": true,
         "verifiedUrl": true,
         "verifiedTitle": "Prime Factorization - Solution | Java Foundation Course | Lecture 29",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m20-r1",
+      "source_sheet": "Verified Java Audit (Module 20)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 20 — MATHS",
+      "excel_subsection": "20.1 Sieve of Eratosthenes",
+      "concept_title": "Print all Prime Numbers till N (Java)",
+      "difficulty": "Easy",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Pepcoding Java Foundation Course Lecture 13 directly teaches Print all Prime Numbers till N in Java (00:00:00 - 00:06:17).",
+      "mapped_dsa_ids": [
+        "a2z-653"
+      ],
+      "mapped_dsa_titles": [
+        "Print all primes till N"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13",
+        "url": "https://www.youtube.com/watch?v=YOmq-Jr3QIk",
+        "videoId": "YOmq-Jr3QIk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 377,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 377,
+        "timestampGuide": "00:00:00 - 00:06:17",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13",
         "verifiedChannel": "Pepcoding",
         "isAvailable": true,
         "isSupplementary": false,
@@ -20860,6 +20902,50 @@
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
           "mappingStatus": "Verified and mapped"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-653": [
+      {
+        "id": "java-m20-r1",
+        "source_sheet": "Verified Java Audit (Module 20)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 20 — MATHS",
+        "excel_subsection": "20.1 Sieve of Eratosthenes",
+        "concept_title": "Print all Prime Numbers till N (Java)",
+        "difficulty": "Easy",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Pepcoding Java Foundation Course Lecture 13 directly teaches Print all Prime Numbers till N in Java (00:00:00 - 00:06:17).",
+        "mapped_dsa_ids": [
+          "a2z-653"
+        ],
+        "mapped_dsa_titles": [
+          "Print all primes till N"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13",
+          "url": "https://www.youtube.com/watch?v=YOmq-Jr3QIk",
+          "videoId": "YOmq-Jr3QIk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 377,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 377,
+          "timestampGuide": "00:00:00 - 00:06:17",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
         },
         "backup_resource": null
       }
