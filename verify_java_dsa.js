@@ -74,7 +74,7 @@ async function check(name, fn) {
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
-    assert.strictEqual(jc.items.length, 125);
+    assert.strictEqual(jc.items.length, 154);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -342,6 +342,16 @@ async function check(name, fn) {
     assert.deepStrictEqual(q8Items.map(i => i.id), ['a2z-1025']);
     await DSA.renderLearningRoom(container, 'a2z-1026?lang=java');
     assert(container.innerHTML.includes('01:22:19') && container.innerHTML.includes('01:45:29'));
+
+    // Module 17 Dynamic Programming: all 52 questions have playable Java resources
+    const m17Questions = c.items.filter(i => i.module_order === 17 && i.item_type === 'question');
+    assert.strictEqual(m17Questions.length, 52);
+    m17Questions.forEach(q => {
+      const jList = javaCat.by_dsa_item_id[q.id] || [];
+      assert(jList.some(e => (e.primary_resource && (e.primary_resource.videoId || e.primary_resource.playlistId)) || (e.backup_resource && e.backup_resource.videoId)), 'Missing Module 17 Java resource for ' + q.id);
+    });
+    await DSA.renderLearningRoom(container, 'a2z-287?lang=java');
+    assert(container.innerHTML.includes('UUaMrNOvSqg'));
 
     // Module 16 Traversal Techniques GFG multi-link popover
     const m529 = c.items.find(i => i.id === 'a2z-529');

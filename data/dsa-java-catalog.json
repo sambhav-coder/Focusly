@@ -6751,6 +6751,1224 @@
         "mappingStatus": "EXACT_MATCH"
       },
       "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-1",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.2 1D DP",
+      "concept_title": "Climbing stairs (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Walks through Climbing Stairs DP recurrence and dry-runs Java solution (chapter 12:19).",
+      "mapped_dsa_ids": [
+        "a2z-287"
+      ],
+      "mapped_dsa_titles": [
+        "Climbing stairs"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Nikhil Lohia",
+        "title": "Climbing Stairs (LeetCode 70) | Full solution with animations | Dynamic Easy",
+        "url": "https://www.youtube.com/watch?v=UUaMrNOvSqg",
+        "videoId": "UUaMrNOvSqg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 995,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 995,
+        "timestampGuide": "00:00:00 - 00:16:35",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Climbing Stairs (LeetCode 70) | Full solution with animations | Dynamic Easy",
+        "verifiedChannel": "Nikhil Lohia",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-2",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.2 1D DP",
+      "concept_title": "Frog Jump (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements Frog Jump in Java 17 across recursion, memoization, tabulation, and space optimization.",
+      "mapped_dsa_ids": [
+        "a2z-288"
+      ],
+      "mapped_dsa_titles": [
+        "Frog Jump"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "EDUCATA",
+        "title": "DSA-316: Frog Jump: Minimum Energy | Java DSA",
+        "url": "https://www.youtube.com/watch?v=c3ItVD3a-xI",
+        "videoId": "c3ItVD3a-xI",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1028,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1028,
+        "timestampGuide": "00:00:00 - 00:17:08",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "DSA-316: Frog Jump: Minimum Energy | Java DSA",
+        "verifiedChannel": "EDUCATA",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-3",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.2 1D DP",
+      "concept_title": "Frog jump with K distances (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Solves GFG Minimize Cost (K-jump DP) using Java recursion + memoization.",
+      "mapped_dsa_ids": [
+        "a2z-289"
+      ],
+      "mapped_dsa_titles": [
+        "Frog jump with K distances"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "BadshahCoder",
+        "title": "GFG Minimize Cost | Frog Jump with K Distance | Java | Recursion + DP Memoization",
+        "url": "https://www.youtube.com/watch?v=ZV911FPtVQc",
+        "videoId": "ZV911FPtVQc",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 689,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 689,
+        "timestampGuide": "00:00:00 - 00:11:29",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "GFG Minimize Cost | Frog Jump with K Distance | Java | Recursion + DP Memoization",
+        "verifiedChannel": "BadshahCoder",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-4",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.2 1D DP",
+      "concept_title": "Maximum sum of non adjacent elements (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Explains maximum non-adjacent sum (House Robber I) with Java code dry-run (chapter 11:03).",
+      "mapped_dsa_ids": [
+        "a2z-291"
+      ],
+      "mapped_dsa_titles": [
+        "Maximum sum of non adjacent elements"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Nikhil Lohia",
+        "title": "House Robber (LeetCode 198) | Full solution with diagrams | Easy explanation",
+        "url": "https://www.youtube.com/watch?v=VXqUQYGMnQg",
+        "videoId": "VXqUQYGMnQg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 871,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 871,
+        "timestampGuide": "00:00:00 - 00:14:31",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "House Robber (LeetCode 198) | Full solution with diagrams | Easy explanation",
+        "verifiedChannel": "Nikhil Lohia",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-5",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.2 1D DP",
+      "concept_title": "House robber (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Solves circular House Robber II in Java by splitting [0..n-2] and [1..n-1].",
+      "mapped_dsa_ids": [
+        "a2z-290"
+      ],
+      "mapped_dsa_titles": [
+        "House robber"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Nikhil Lohia",
+        "title": "House Robber 2 (LeetCode 213) | Full solution with easy explanation | Diagrams",
+        "url": "https://www.youtube.com/watch?v=ucmqYGVGQK8",
+        "videoId": "ucmqYGVGQK8",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 601,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 601,
+        "timestampGuide": "00:00:00 - 00:10:01",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "House Robber 2 (LeetCode 213) | Full solution with easy explanation | Diagrams",
+        "verifiedChannel": "Nikhil Lohia",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-6",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.3 2D DP",
+      "concept_title": "Ninja's training (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Writes and compiles space-optimized Java DP solution for Geek's/Ninja's Training.",
+      "mapped_dsa_ids": [
+        "a2z-292"
+      ],
+      "mapped_dsa_titles": [
+        "Ninja's training"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "MewTrio PlayZ",
+        "title": "Ninja's Training | Geeks's Training | Optimal Solution Java",
+        "url": "https://www.youtube.com/watch?v=kqqNFFyfdjM",
+        "videoId": "kqqNFFyfdjM",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 265,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 265,
+        "timestampGuide": "00:00:00 - 00:04:25",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Ninja's Training | Geeks's Training | Optimal Solution Java",
+        "verifiedChannel": "MewTrio PlayZ",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-7",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.4 DP on grids",
+      "concept_title": "Unique paths II (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements obstacle-grid Unique Paths II in Java (top-down memoization + bottom-up DP).",
+      "mapped_dsa_ids": [
+        "a2z-300"
+      ],
+      "mapped_dsa_titles": [
+        "Unique paths II"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 63. Unique Paths II [DP Distinct Ways #3]",
+        "url": "https://www.youtube.com/watch?v=NbDAxypYCcc",
+        "videoId": "NbDAxypYCcc",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 871,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 871,
+        "timestampGuide": "00:00:00 - 00:14:31",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 63. Unique Paths II [DP Distinct Ways #3]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-8",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.4 DP on grids",
+      "concept_title": "Minimum Falling Path Sum (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 931 top-down and bottom-up DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-298"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum Falling Path Sum"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 931. Minimum Falling Path Sum [DP Min/Max Path to Target #6]",
+        "url": "https://www.youtube.com/watch?v=kzKMPnmzijY",
+        "videoId": "kzKMPnmzijY",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 728,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 728,
+        "timestampGuide": "00:00:00 - 00:12:08",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 931. Minimum Falling Path Sum [DP Min/Max Path to Target #6]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-9",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.4 DP on grids",
+      "concept_title": "Triangle (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 120 minimumTotal in Java (memoization + tabulation).",
+      "mapped_dsa_ids": [
+        "a2z-299"
+      ],
+      "mapped_dsa_titles": [
+        "Triangle"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 120. Triangle [DP Min/Max Path to Target #1]",
+        "url": "https://www.youtube.com/watch?v=0mP-U6WOAyg",
+        "videoId": "0mP-U6WOAyg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 775,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 775,
+        "timestampGuide": "00:00:00 - 00:12:55",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 120. Triangle [DP Min/Max Path to Target #1]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-10",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.4 DP on grids",
+      "concept_title": "Cherry pickup II (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Live-codes 3D DP memoization solution for LeetCode 1463 in LeetCode Java editor.",
+      "mapped_dsa_ids": [
+        "a2z-296"
+      ],
+      "mapped_dsa_titles": [
+        "Cherry pickup II"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Developer Coder",
+        "title": "Cherry Pickup II Recursion and Memoization || Super Detailed || Leetcode 1463 #java",
+        "url": "https://www.youtube.com/watch?v=oS17PkKtmI0",
+        "videoId": "oS17PkKtmI0",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1948,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1948,
+        "timestampGuide": "00:00:00 - 00:32:28",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Cherry Pickup II Recursion and Memoization || Super Detailed || Leetcode 1463 #java",
+        "verifiedChannel": "Developer Coder",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-11",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.4 DP on grids",
+      "concept_title": "Count Square Submatrices with All Ones (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements 2D DP table for LeetCode 1277 in Java.",
+      "mapped_dsa_ids": [
+        "a2z-19360"
+      ],
+      "mapped_dsa_titles": [
+        "Count Square Submatrices with All Ones"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Code Wizard",
+        "title": "1277. Count Square Submatrices with All Ones | LeetCode 1277 Explained in Java",
+        "url": "https://www.youtube.com/watch?v=r2u35gcIVB8",
+        "videoId": "r2u35gcIVB8",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1489,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1489,
+        "timestampGuide": "00:00:00 - 00:24:49",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "1277. Count Square Submatrices with All Ones | LeetCode 1277 Explained in Java",
+        "verifiedChannel": "Code Wizard",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-12",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.6 DP on subsequences",
+      "concept_title": "Count subsets with sum K (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements GFG Perfect Sum (count subsets with sum K) using Java recursion + memoization.",
+      "mapped_dsa_ids": [
+        "a2z-318"
+      ],
+      "mapped_dsa_titles": [
+        "Count subsets with sum K"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Study Placement",
+        "title": "Perfect Sum Problem | Recursion + DP | GFG Must-Do | Java Handwritten DSA",
+        "url": "https://www.youtube.com/watch?v=3NSCOluhZMI",
+        "videoId": "3NSCOluhZMI",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 751,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 751,
+        "timestampGuide": "00:00:00 - 00:12:31",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Perfect Sum Problem | Recursion + DP | GFG Must-Do | Java Handwritten DSA",
+        "verifiedChannel": "Study Placement",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-13",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.6 DP on subsequences",
+      "concept_title": "Minimum coins (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 322 Coin Change top-down and bottom-up DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-319"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum coins"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 322. Coin Change [DP Min/Max Path to Target #4]",
+        "url": "https://www.youtube.com/watch?v=GfyQ6zzalxk",
+        "videoId": "GfyQ6zzalxk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1163,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1163,
+        "timestampGuide": "00:00:00 - 00:19:23",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 322. Coin Change [DP Min/Max Path to Target #4]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-14",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.6 DP on subsequences",
+      "concept_title": "Target sum (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 494 Target Sum with offset 2D memoization in Java.",
+      "mapped_dsa_ids": [
+        "a2z-324"
+      ],
+      "mapped_dsa_titles": [
+        "Target sum"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Cakot Coding",
+        "title": "Leetcode | 494 Target Sum | Java | Recursion | Memoization",
+        "url": "https://www.youtube.com/watch?v=jL_WQaF1YLM",
+        "videoId": "jL_WQaF1YLM",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1234,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1234,
+        "timestampGuide": "00:00:00 - 00:20:34",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Leetcode | 494 Target Sum | Java | Recursion | Memoization",
+        "verifiedChannel": "Cakot Coding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-15",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.7 LIS",
+      "concept_title": "Largest Divisible Subset (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 368 with HashMap memoization in Java.",
+      "mapped_dsa_ids": [
+        "a2z-603"
+      ],
+      "mapped_dsa_titles": [
+        "Largest Divisible Subset"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Ghumman Tech",
+        "title": "Leetcode Question 368 Largest Divisible Subset in Java",
+        "url": "https://www.youtube.com/watch?v=3zd-hGeDpfE",
+        "videoId": "3zd-hGeDpfE",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 496,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 496,
+        "timestampGuide": "00:00:00 - 00:08:16",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Leetcode Question 368 Largest Divisible Subset in Java",
+        "verifiedChannel": "Ghumman Tech",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-16",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.7 LIS",
+      "concept_title": "Longest String Chain (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Live-codes LeetCode 1048 in Java using length sorting and DP HashMap.",
+      "mapped_dsa_ids": [
+        "a2z-640"
+      ],
+      "mapped_dsa_titles": [
+        "Longest String Chain"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Coding Decoded",
+        "title": "Longest String Chain | Leetcode 1048 | Live coding session",
+        "url": "https://www.youtube.com/watch?v=HX3xggriPTo",
+        "videoId": "HX3xggriPTo",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 706,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 706,
+        "timestampGuide": "00:00:00 - 00:11:46",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Longest String Chain | Leetcode 1048 | Live coding session",
+        "verifiedChannel": "Coding Decoded",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-17",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.7 LIS",
+      "concept_title": "Longest Bitonic Subsequence (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements Longest Bitonic Subsequence (LIS + LDS) in Java.",
+      "mapped_dsa_ids": [
+        "a2z-633"
+      ],
+      "mapped_dsa_titles": [
+        "Longest Bitonic Subsequence"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Longest Bitonic Subsequence | Dynamic Programming | Explanation with Code",
+        "url": "https://www.youtube.com/watch?v=jdfpGSSyN2I",
+        "videoId": "jdfpGSSyN2I",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1014,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1014,
+        "timestampGuide": "00:00:00 - 00:16:54",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Longest Bitonic Subsequence | Dynamic Programming | Explanation with Code",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-18",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Longest palindromic subsequence (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 516 in Java with char[] and 2D DP cache.",
+      "mapped_dsa_ids": [
+        "a2z-310"
+      ],
+      "mapped_dsa_titles": [
+        "Longest palindromic subsequence"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 516. Longest Palindromic Subsequence [DP Subsequence #2]",
+        "url": "https://www.youtube.com/watch?v=KvKVXww1rwk",
+        "videoId": "KvKVXww1rwk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1416,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1416,
+        "timestampGuide": "00:00:00 - 00:23:36",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 516. Longest Palindromic Subsequence [DP Subsequence #2]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-19",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Minimum insertions to make string palindrome (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements 2D DP solution for minimum insertions to form a palindrome in Java.",
+      "mapped_dsa_ids": [
+        "a2z-312"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum insertions to make string palindrome"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Minimum Insertions To Make Palindrome | Dynamic Programming",
+        "url": "https://www.youtube.com/watch?v=IP4iqrh0mQk",
+        "videoId": "IP4iqrh0mQk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1126,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1126,
+        "timestampGuide": "00:00:00 - 00:18:46",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Minimum Insertions To Make Palindrome | Dynamic Programming",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-20",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Minimum insertions or deletions to convert string A to B (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Live-codes LCS-based minDistance in Java for LeetCode 583.",
+      "mapped_dsa_ids": [
+        "a2z-311"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum insertions or deletions to convert string A to B"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Algorithms Made Easy",
+        "title": "Delete Operation for Two Strings | Live Coding with Explanation | Leetcode - 583",
+        "url": "https://www.youtube.com/watch?v=VSrsUkoG0bk",
+        "videoId": "VSrsUkoG0bk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 542,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 542,
+        "timestampGuide": "00:00:00 - 00:09:02",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Delete Operation for Two Strings | Live Coding with Explanation | Leetcode - 583",
+        "verifiedChannel": "Algorithms Made Easy",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-21",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Shortest common supersequence (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 1092 LCS DP table + string reconstruction in Java.",
+      "mapped_dsa_ids": [
+        "a2z-313"
+      ],
+      "mapped_dsa_titles": [
+        "Shortest common supersequence"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Developer Coder",
+        "title": "Shortest Common Supersequence | LeetCode 1092 | DP | Java Code",
+        "url": "https://www.youtube.com/watch?v=gRcp4wri7cg",
+        "videoId": "gRcp4wri7cg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 2224,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 2224,
+        "timestampGuide": "00:00:00 - 00:37:04",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Shortest Common Supersequence | LeetCode 1092 | DP | Java Code",
+        "verifiedChannel": "Developer Coder",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-22",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Distinct subsequences (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 115 top-down and bottom-up DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-306"
+      ],
+      "mapped_dsa_titles": [
+        "Distinct subsequences"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Eric Programming",
+        "title": "[Java] Leetcode 115. Distinct Subsequences [DP Subsequence #5]",
+        "url": "https://www.youtube.com/watch?v=6ngJWBA-nZk",
+        "videoId": "6ngJWBA-nZk",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1191,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1191,
+        "timestampGuide": "00:00:00 - 00:19:51",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "[Java] Leetcode 115. Distinct Subsequences [DP Subsequence #5]",
+        "verifiedChannel": "Eric Programming",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-23",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Wildcard matching (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 44 Wildcard Matching 2D boolean DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-314"
+      ],
+      "mapped_dsa_titles": [
+        "Wildcard matching"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Wildcard Matching Dynamic Programming | Leetcode Hard Solutions",
+        "url": "https://www.youtube.com/watch?v=NbgUZAoIz3g",
+        "videoId": "NbgUZAoIz3g",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 2377,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 2377,
+        "timestampGuide": "00:00:00 - 00:39:37",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Wildcard Matching Dynamic Programming | Leetcode Hard Solutions",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-24",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Word Break (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Walks through LeetCode 139 Word Break DP solution in Java.",
+      "mapped_dsa_ids": [
+        "a2z-4"
+      ],
+      "mapped_dsa_titles": [
+        "Word Break"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Code Scribbler",
+        "title": "LeetCode 139: Word Break | Java Solution | Dynamic Programming",
+        "url": "https://www.youtube.com/watch?v=V2Mw80yhy3Y",
+        "videoId": "V2Mw80yhy3Y",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 684,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 684,
+        "timestampGuide": "00:00:00 - 00:11:24",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "LeetCode 139: Word Break | Java Solution | Dynamic Programming",
+        "verifiedChannel": "Code Scribbler",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-25",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.8 DP on strings",
+      "concept_title": "Count Palindromic Subsequences (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements gap-strategy 2D DP for Count Palindromic Subsequences in Java.",
+      "mapped_dsa_ids": [
+        "a2z-231"
+      ],
+      "mapped_dsa_titles": [
+        "Count Palindromic Subsequences"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Count Palindromic Subsequences Dynamic Programming | Leetcode Hard Solutions",
+        "url": "https://www.youtube.com/watch?v=YHSjvswCXC8",
+        "videoId": "YHSjvswCXC8",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 2842,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 2842,
+        "timestampGuide": "00:00:00 - 00:47:22",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Count Palindromic Subsequences Dynamic Programming | Leetcode Hard Solutions",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-26",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.9 MCM DP",
+      "concept_title": "Burst balloons (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 312 interval DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-326"
+      ],
+      "mapped_dsa_titles": [
+        "Burst balloons"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Burst Balloon Dynamic Programming | Leetcode Hard Solutions",
+        "url": "https://www.youtube.com/watch?v=YzvF8CqPafI",
+        "videoId": "YzvF8CqPafI",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 3004,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 3004,
+        "timestampGuide": "00:00:00 - 00:50:04",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Burst Balloon Dynamic Programming | Leetcode Hard Solutions",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-27",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.9 MCM DP",
+      "concept_title": "Partition Array for Maximum Sum (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Live-codes LeetCode 1043 partition DP in Java.",
+      "mapped_dsa_ids": [
+        "a2z-810"
+      ],
+      "mapped_dsa_titles": [
+        "Partition Array for Maximum Sum"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Orkhan Gasanov",
+        "title": "LeetCode - 1043. Partition Array for Maximum Sum | Dynamic Programming | Java",
+        "url": "https://www.youtube.com/watch?v=-6jPB1cIzGg",
+        "videoId": "-6jPB1cIzGg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1209,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1209,
+        "timestampGuide": "00:00:00 - 00:20:09",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "LeetCode - 1043. Partition Array for Maximum Sum | Dynamic Programming | Java",
+        "verifiedChannel": "Orkhan Gasanov",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-28",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.9 MCM DP",
+      "concept_title": "Minimum cost to cut the stick (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements LeetCode 1547 interval DP memoization in Java.",
+      "mapped_dsa_ids": [
+        "a2z-328"
+      ],
+      "mapped_dsa_titles": [
+        "Minimum cost to cut the stick"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "kadducoder",
+        "title": "Google DSA Problem | Minimum Cost to Cut a Stick | LeetCode 1547 Hard | Interval DP | Java",
+        "url": "https://www.youtube.com/watch?v=kuKtNsVEICg",
+        "videoId": "kuKtNsVEICg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1330,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1330,
+        "timestampGuide": "00:00:00 - 00:22:10",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Google DSA Problem | Minimum Cost to Cut a Stick | LeetCode 1547 Hard | Interval DP | Java",
+        "verifiedChannel": "kadducoder",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m17-audit-29",
+      "source_sheet": "Verified Java Audit (Module 17)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+      "excel_subsection": "17.9 MCM DP",
+      "concept_title": "Different Ways to Evaluate a Boolean Expression (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Implements Boolean Parenthesization (true/false DP tables) in Java.",
+      "mapped_dsa_ids": [
+        "a2z-276"
+      ],
+      "mapped_dsa_titles": [
+        "Different Ways to Evaluate a Boolean Expression"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Pepcoding",
+        "title": "Boolean Parenthesization Dynamic Programming | Explained with Code",
+        "url": "https://www.youtube.com/watch?v=JbRsM2X2_pg",
+        "videoId": "JbRsM2X2_pg",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 3113,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 3113,
+        "timestampGuide": "00:00:00 - 00:51:53",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Boolean Parenthesization Dynamic Programming | Explained with Code",
+        "verifiedChannel": "Pepcoding",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
     }
   ],
   "by_dsa_item_id": {
@@ -22028,6 +23246,1282 @@
           "verifiedUrl": true,
           "verifiedTitle": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
           "verifiedChannel": "ShashCode",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-287": [
+      {
+        "id": "java-m17-audit-1",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.2 1D DP",
+        "concept_title": "Climbing stairs (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Walks through Climbing Stairs DP recurrence and dry-runs Java solution (chapter 12:19).",
+        "mapped_dsa_ids": [
+          "a2z-287"
+        ],
+        "mapped_dsa_titles": [
+          "Climbing stairs"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Nikhil Lohia",
+          "title": "Climbing Stairs (LeetCode 70) | Full solution with animations | Dynamic Easy",
+          "url": "https://www.youtube.com/watch?v=UUaMrNOvSqg",
+          "videoId": "UUaMrNOvSqg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 995,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 995,
+          "timestampGuide": "00:00:00 - 00:16:35",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Climbing Stairs (LeetCode 70) | Full solution with animations | Dynamic Easy",
+          "verifiedChannel": "Nikhil Lohia",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-288": [
+      {
+        "id": "java-m17-audit-2",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.2 1D DP",
+        "concept_title": "Frog Jump (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements Frog Jump in Java 17 across recursion, memoization, tabulation, and space optimization.",
+        "mapped_dsa_ids": [
+          "a2z-288"
+        ],
+        "mapped_dsa_titles": [
+          "Frog Jump"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "EDUCATA",
+          "title": "DSA-316: Frog Jump: Minimum Energy | Java DSA",
+          "url": "https://www.youtube.com/watch?v=c3ItVD3a-xI",
+          "videoId": "c3ItVD3a-xI",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1028,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1028,
+          "timestampGuide": "00:00:00 - 00:17:08",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "DSA-316: Frog Jump: Minimum Energy | Java DSA",
+          "verifiedChannel": "EDUCATA",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-289": [
+      {
+        "id": "java-m17-audit-3",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.2 1D DP",
+        "concept_title": "Frog jump with K distances (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Solves GFG Minimize Cost (K-jump DP) using Java recursion + memoization.",
+        "mapped_dsa_ids": [
+          "a2z-289"
+        ],
+        "mapped_dsa_titles": [
+          "Frog jump with K distances"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "BadshahCoder",
+          "title": "GFG Minimize Cost | Frog Jump with K Distance | Java | Recursion + DP Memoization",
+          "url": "https://www.youtube.com/watch?v=ZV911FPtVQc",
+          "videoId": "ZV911FPtVQc",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 689,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 689,
+          "timestampGuide": "00:00:00 - 00:11:29",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "GFG Minimize Cost | Frog Jump with K Distance | Java | Recursion + DP Memoization",
+          "verifiedChannel": "BadshahCoder",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-291": [
+      {
+        "id": "java-m17-audit-4",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.2 1D DP",
+        "concept_title": "Maximum sum of non adjacent elements (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Explains maximum non-adjacent sum (House Robber I) with Java code dry-run (chapter 11:03).",
+        "mapped_dsa_ids": [
+          "a2z-291"
+        ],
+        "mapped_dsa_titles": [
+          "Maximum sum of non adjacent elements"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Nikhil Lohia",
+          "title": "House Robber (LeetCode 198) | Full solution with diagrams | Easy explanation",
+          "url": "https://www.youtube.com/watch?v=VXqUQYGMnQg",
+          "videoId": "VXqUQYGMnQg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 871,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 871,
+          "timestampGuide": "00:00:00 - 00:14:31",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "House Robber (LeetCode 198) | Full solution with diagrams | Easy explanation",
+          "verifiedChannel": "Nikhil Lohia",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-290": [
+      {
+        "id": "java-m17-audit-5",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.2 1D DP",
+        "concept_title": "House robber (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Solves circular House Robber II in Java by splitting [0..n-2] and [1..n-1].",
+        "mapped_dsa_ids": [
+          "a2z-290"
+        ],
+        "mapped_dsa_titles": [
+          "House robber"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Nikhil Lohia",
+          "title": "House Robber 2 (LeetCode 213) | Full solution with easy explanation | Diagrams",
+          "url": "https://www.youtube.com/watch?v=ucmqYGVGQK8",
+          "videoId": "ucmqYGVGQK8",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 601,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 601,
+          "timestampGuide": "00:00:00 - 00:10:01",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "House Robber 2 (LeetCode 213) | Full solution with easy explanation | Diagrams",
+          "verifiedChannel": "Nikhil Lohia",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-292": [
+      {
+        "id": "java-m17-audit-6",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.3 2D DP",
+        "concept_title": "Ninja's training (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Writes and compiles space-optimized Java DP solution for Geek's/Ninja's Training.",
+        "mapped_dsa_ids": [
+          "a2z-292"
+        ],
+        "mapped_dsa_titles": [
+          "Ninja's training"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "MewTrio PlayZ",
+          "title": "Ninja's Training | Geeks's Training | Optimal Solution Java",
+          "url": "https://www.youtube.com/watch?v=kqqNFFyfdjM",
+          "videoId": "kqqNFFyfdjM",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 265,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 265,
+          "timestampGuide": "00:00:00 - 00:04:25",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Ninja's Training | Geeks's Training | Optimal Solution Java",
+          "verifiedChannel": "MewTrio PlayZ",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-300": [
+      {
+        "id": "java-m17-audit-7",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.4 DP on grids",
+        "concept_title": "Unique paths II (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements obstacle-grid Unique Paths II in Java (top-down memoization + bottom-up DP).",
+        "mapped_dsa_ids": [
+          "a2z-300"
+        ],
+        "mapped_dsa_titles": [
+          "Unique paths II"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 63. Unique Paths II [DP Distinct Ways #3]",
+          "url": "https://www.youtube.com/watch?v=NbDAxypYCcc",
+          "videoId": "NbDAxypYCcc",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 871,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 871,
+          "timestampGuide": "00:00:00 - 00:14:31",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 63. Unique Paths II [DP Distinct Ways #3]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-298": [
+      {
+        "id": "java-m17-audit-8",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.4 DP on grids",
+        "concept_title": "Minimum Falling Path Sum (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 931 top-down and bottom-up DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-298"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum Falling Path Sum"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 931. Minimum Falling Path Sum [DP Min/Max Path to Target #6]",
+          "url": "https://www.youtube.com/watch?v=kzKMPnmzijY",
+          "videoId": "kzKMPnmzijY",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 728,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 728,
+          "timestampGuide": "00:00:00 - 00:12:08",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 931. Minimum Falling Path Sum [DP Min/Max Path to Target #6]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-299": [
+      {
+        "id": "java-m17-audit-9",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.4 DP on grids",
+        "concept_title": "Triangle (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 120 minimumTotal in Java (memoization + tabulation).",
+        "mapped_dsa_ids": [
+          "a2z-299"
+        ],
+        "mapped_dsa_titles": [
+          "Triangle"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 120. Triangle [DP Min/Max Path to Target #1]",
+          "url": "https://www.youtube.com/watch?v=0mP-U6WOAyg",
+          "videoId": "0mP-U6WOAyg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 775,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 775,
+          "timestampGuide": "00:00:00 - 00:12:55",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 120. Triangle [DP Min/Max Path to Target #1]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-296": [
+      {
+        "id": "java-m17-audit-10",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.4 DP on grids",
+        "concept_title": "Cherry pickup II (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Live-codes 3D DP memoization solution for LeetCode 1463 in LeetCode Java editor.",
+        "mapped_dsa_ids": [
+          "a2z-296"
+        ],
+        "mapped_dsa_titles": [
+          "Cherry pickup II"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Developer Coder",
+          "title": "Cherry Pickup II Recursion and Memoization || Super Detailed || Leetcode 1463 #java",
+          "url": "https://www.youtube.com/watch?v=oS17PkKtmI0",
+          "videoId": "oS17PkKtmI0",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1948,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1948,
+          "timestampGuide": "00:00:00 - 00:32:28",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Cherry Pickup II Recursion and Memoization || Super Detailed || Leetcode 1463 #java",
+          "verifiedChannel": "Developer Coder",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-19360": [
+      {
+        "id": "java-m17-audit-11",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.4 DP on grids",
+        "concept_title": "Count Square Submatrices with All Ones (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements 2D DP table for LeetCode 1277 in Java.",
+        "mapped_dsa_ids": [
+          "a2z-19360"
+        ],
+        "mapped_dsa_titles": [
+          "Count Square Submatrices with All Ones"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Code Wizard",
+          "title": "1277. Count Square Submatrices with All Ones | LeetCode 1277 Explained in Java",
+          "url": "https://www.youtube.com/watch?v=r2u35gcIVB8",
+          "videoId": "r2u35gcIVB8",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1489,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1489,
+          "timestampGuide": "00:00:00 - 00:24:49",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "1277. Count Square Submatrices with All Ones | LeetCode 1277 Explained in Java",
+          "verifiedChannel": "Code Wizard",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-318": [
+      {
+        "id": "java-m17-audit-12",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.6 DP on subsequences",
+        "concept_title": "Count subsets with sum K (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements GFG Perfect Sum (count subsets with sum K) using Java recursion + memoization.",
+        "mapped_dsa_ids": [
+          "a2z-318"
+        ],
+        "mapped_dsa_titles": [
+          "Count subsets with sum K"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Study Placement",
+          "title": "Perfect Sum Problem | Recursion + DP | GFG Must-Do | Java Handwritten DSA",
+          "url": "https://www.youtube.com/watch?v=3NSCOluhZMI",
+          "videoId": "3NSCOluhZMI",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 751,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 751,
+          "timestampGuide": "00:00:00 - 00:12:31",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Perfect Sum Problem | Recursion + DP | GFG Must-Do | Java Handwritten DSA",
+          "verifiedChannel": "Study Placement",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-319": [
+      {
+        "id": "java-m17-audit-13",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.6 DP on subsequences",
+        "concept_title": "Minimum coins (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 322 Coin Change top-down and bottom-up DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-319"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum coins"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 322. Coin Change [DP Min/Max Path to Target #4]",
+          "url": "https://www.youtube.com/watch?v=GfyQ6zzalxk",
+          "videoId": "GfyQ6zzalxk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1163,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1163,
+          "timestampGuide": "00:00:00 - 00:19:23",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 322. Coin Change [DP Min/Max Path to Target #4]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-324": [
+      {
+        "id": "java-m17-audit-14",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.6 DP on subsequences",
+        "concept_title": "Target sum (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 494 Target Sum with offset 2D memoization in Java.",
+        "mapped_dsa_ids": [
+          "a2z-324"
+        ],
+        "mapped_dsa_titles": [
+          "Target sum"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Cakot Coding",
+          "title": "Leetcode | 494 Target Sum | Java | Recursion | Memoization",
+          "url": "https://www.youtube.com/watch?v=jL_WQaF1YLM",
+          "videoId": "jL_WQaF1YLM",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1234,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1234,
+          "timestampGuide": "00:00:00 - 00:20:34",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Leetcode | 494 Target Sum | Java | Recursion | Memoization",
+          "verifiedChannel": "Cakot Coding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-603": [
+      {
+        "id": "java-m17-audit-15",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.7 LIS",
+        "concept_title": "Largest Divisible Subset (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 368 with HashMap memoization in Java.",
+        "mapped_dsa_ids": [
+          "a2z-603"
+        ],
+        "mapped_dsa_titles": [
+          "Largest Divisible Subset"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Ghumman Tech",
+          "title": "Leetcode Question 368 Largest Divisible Subset in Java",
+          "url": "https://www.youtube.com/watch?v=3zd-hGeDpfE",
+          "videoId": "3zd-hGeDpfE",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 496,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 496,
+          "timestampGuide": "00:00:00 - 00:08:16",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Leetcode Question 368 Largest Divisible Subset in Java",
+          "verifiedChannel": "Ghumman Tech",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-640": [
+      {
+        "id": "java-m17-audit-16",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.7 LIS",
+        "concept_title": "Longest String Chain (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Live-codes LeetCode 1048 in Java using length sorting and DP HashMap.",
+        "mapped_dsa_ids": [
+          "a2z-640"
+        ],
+        "mapped_dsa_titles": [
+          "Longest String Chain"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Coding Decoded",
+          "title": "Longest String Chain | Leetcode 1048 | Live coding session",
+          "url": "https://www.youtube.com/watch?v=HX3xggriPTo",
+          "videoId": "HX3xggriPTo",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 706,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 706,
+          "timestampGuide": "00:00:00 - 00:11:46",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Longest String Chain | Leetcode 1048 | Live coding session",
+          "verifiedChannel": "Coding Decoded",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-633": [
+      {
+        "id": "java-m17-audit-17",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.7 LIS",
+        "concept_title": "Longest Bitonic Subsequence (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements Longest Bitonic Subsequence (LIS + LDS) in Java.",
+        "mapped_dsa_ids": [
+          "a2z-633"
+        ],
+        "mapped_dsa_titles": [
+          "Longest Bitonic Subsequence"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Longest Bitonic Subsequence | Dynamic Programming | Explanation with Code",
+          "url": "https://www.youtube.com/watch?v=jdfpGSSyN2I",
+          "videoId": "jdfpGSSyN2I",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1014,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1014,
+          "timestampGuide": "00:00:00 - 00:16:54",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Longest Bitonic Subsequence | Dynamic Programming | Explanation with Code",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-310": [
+      {
+        "id": "java-m17-audit-18",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Longest palindromic subsequence (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 516 in Java with char[] and 2D DP cache.",
+        "mapped_dsa_ids": [
+          "a2z-310"
+        ],
+        "mapped_dsa_titles": [
+          "Longest palindromic subsequence"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 516. Longest Palindromic Subsequence [DP Subsequence #2]",
+          "url": "https://www.youtube.com/watch?v=KvKVXww1rwk",
+          "videoId": "KvKVXww1rwk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1416,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1416,
+          "timestampGuide": "00:00:00 - 00:23:36",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 516. Longest Palindromic Subsequence [DP Subsequence #2]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-312": [
+      {
+        "id": "java-m17-audit-19",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Minimum insertions to make string palindrome (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements 2D DP solution for minimum insertions to form a palindrome in Java.",
+        "mapped_dsa_ids": [
+          "a2z-312"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum insertions to make string palindrome"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Minimum Insertions To Make Palindrome | Dynamic Programming",
+          "url": "https://www.youtube.com/watch?v=IP4iqrh0mQk",
+          "videoId": "IP4iqrh0mQk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1126,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1126,
+          "timestampGuide": "00:00:00 - 00:18:46",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Minimum Insertions To Make Palindrome | Dynamic Programming",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-311": [
+      {
+        "id": "java-m17-audit-20",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Minimum insertions or deletions to convert string A to B (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Live-codes LCS-based minDistance in Java for LeetCode 583.",
+        "mapped_dsa_ids": [
+          "a2z-311"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum insertions or deletions to convert string A to B"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Algorithms Made Easy",
+          "title": "Delete Operation for Two Strings | Live Coding with Explanation | Leetcode - 583",
+          "url": "https://www.youtube.com/watch?v=VSrsUkoG0bk",
+          "videoId": "VSrsUkoG0bk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 542,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 542,
+          "timestampGuide": "00:00:00 - 00:09:02",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Delete Operation for Two Strings | Live Coding with Explanation | Leetcode - 583",
+          "verifiedChannel": "Algorithms Made Easy",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-313": [
+      {
+        "id": "java-m17-audit-21",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Shortest common supersequence (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 1092 LCS DP table + string reconstruction in Java.",
+        "mapped_dsa_ids": [
+          "a2z-313"
+        ],
+        "mapped_dsa_titles": [
+          "Shortest common supersequence"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Developer Coder",
+          "title": "Shortest Common Supersequence | LeetCode 1092 | DP | Java Code",
+          "url": "https://www.youtube.com/watch?v=gRcp4wri7cg",
+          "videoId": "gRcp4wri7cg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 2224,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 2224,
+          "timestampGuide": "00:00:00 - 00:37:04",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Shortest Common Supersequence | LeetCode 1092 | DP | Java Code",
+          "verifiedChannel": "Developer Coder",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-306": [
+      {
+        "id": "java-m17-audit-22",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Distinct subsequences (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 115 top-down and bottom-up DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-306"
+        ],
+        "mapped_dsa_titles": [
+          "Distinct subsequences"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Eric Programming",
+          "title": "[Java] Leetcode 115. Distinct Subsequences [DP Subsequence #5]",
+          "url": "https://www.youtube.com/watch?v=6ngJWBA-nZk",
+          "videoId": "6ngJWBA-nZk",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1191,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1191,
+          "timestampGuide": "00:00:00 - 00:19:51",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "[Java] Leetcode 115. Distinct Subsequences [DP Subsequence #5]",
+          "verifiedChannel": "Eric Programming",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-314": [
+      {
+        "id": "java-m17-audit-23",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Wildcard matching (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 44 Wildcard Matching 2D boolean DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-314"
+        ],
+        "mapped_dsa_titles": [
+          "Wildcard matching"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Wildcard Matching Dynamic Programming | Leetcode Hard Solutions",
+          "url": "https://www.youtube.com/watch?v=NbgUZAoIz3g",
+          "videoId": "NbgUZAoIz3g",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 2377,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 2377,
+          "timestampGuide": "00:00:00 - 00:39:37",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Wildcard Matching Dynamic Programming | Leetcode Hard Solutions",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-4": [
+      {
+        "id": "java-m17-audit-24",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Word Break (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Walks through LeetCode 139 Word Break DP solution in Java.",
+        "mapped_dsa_ids": [
+          "a2z-4"
+        ],
+        "mapped_dsa_titles": [
+          "Word Break"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Code Scribbler",
+          "title": "LeetCode 139: Word Break | Java Solution | Dynamic Programming",
+          "url": "https://www.youtube.com/watch?v=V2Mw80yhy3Y",
+          "videoId": "V2Mw80yhy3Y",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 684,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 684,
+          "timestampGuide": "00:00:00 - 00:11:24",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "LeetCode 139: Word Break | Java Solution | Dynamic Programming",
+          "verifiedChannel": "Code Scribbler",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-231": [
+      {
+        "id": "java-m17-audit-25",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.8 DP on strings",
+        "concept_title": "Count Palindromic Subsequences (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements gap-strategy 2D DP for Count Palindromic Subsequences in Java.",
+        "mapped_dsa_ids": [
+          "a2z-231"
+        ],
+        "mapped_dsa_titles": [
+          "Count Palindromic Subsequences"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Count Palindromic Subsequences Dynamic Programming | Leetcode Hard Solutions",
+          "url": "https://www.youtube.com/watch?v=YHSjvswCXC8",
+          "videoId": "YHSjvswCXC8",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 2842,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 2842,
+          "timestampGuide": "00:00:00 - 00:47:22",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Count Palindromic Subsequences Dynamic Programming | Leetcode Hard Solutions",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-326": [
+      {
+        "id": "java-m17-audit-26",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.9 MCM DP",
+        "concept_title": "Burst balloons (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 312 interval DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-326"
+        ],
+        "mapped_dsa_titles": [
+          "Burst balloons"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Burst Balloon Dynamic Programming | Leetcode Hard Solutions",
+          "url": "https://www.youtube.com/watch?v=YzvF8CqPafI",
+          "videoId": "YzvF8CqPafI",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 3004,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 3004,
+          "timestampGuide": "00:00:00 - 00:50:04",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Burst Balloon Dynamic Programming | Leetcode Hard Solutions",
+          "verifiedChannel": "Pepcoding",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-810": [
+      {
+        "id": "java-m17-audit-27",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.9 MCM DP",
+        "concept_title": "Partition Array for Maximum Sum (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Live-codes LeetCode 1043 partition DP in Java.",
+        "mapped_dsa_ids": [
+          "a2z-810"
+        ],
+        "mapped_dsa_titles": [
+          "Partition Array for Maximum Sum"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Orkhan Gasanov",
+          "title": "LeetCode - 1043. Partition Array for Maximum Sum | Dynamic Programming | Java",
+          "url": "https://www.youtube.com/watch?v=-6jPB1cIzGg",
+          "videoId": "-6jPB1cIzGg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1209,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1209,
+          "timestampGuide": "00:00:00 - 00:20:09",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "LeetCode - 1043. Partition Array for Maximum Sum | Dynamic Programming | Java",
+          "verifiedChannel": "Orkhan Gasanov",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-328": [
+      {
+        "id": "java-m17-audit-28",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.9 MCM DP",
+        "concept_title": "Minimum cost to cut the stick (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements LeetCode 1547 interval DP memoization in Java.",
+        "mapped_dsa_ids": [
+          "a2z-328"
+        ],
+        "mapped_dsa_titles": [
+          "Minimum cost to cut the stick"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "kadducoder",
+          "title": "Google DSA Problem | Minimum Cost to Cut a Stick | LeetCode 1547 Hard | Interval DP | Java",
+          "url": "https://www.youtube.com/watch?v=kuKtNsVEICg",
+          "videoId": "kuKtNsVEICg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1330,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1330,
+          "timestampGuide": "00:00:00 - 00:22:10",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Google DSA Problem | Minimum Cost to Cut a Stick | LeetCode 1547 Hard | Interval DP | Java",
+          "verifiedChannel": "kadducoder",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-276": [
+      {
+        "id": "java-m17-audit-29",
+        "source_sheet": "Verified Java Audit (Module 17)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 17 — DYNAMIC PROGRAMMING",
+        "excel_subsection": "17.9 MCM DP",
+        "concept_title": "Different Ways to Evaluate a Boolean Expression (Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Implements Boolean Parenthesization (true/false DP tables) in Java.",
+        "mapped_dsa_ids": [
+          "a2z-276"
+        ],
+        "mapped_dsa_titles": [
+          "Different Ways to Evaluate a Boolean Expression"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Pepcoding",
+          "title": "Boolean Parenthesization Dynamic Programming | Explained with Code",
+          "url": "https://www.youtube.com/watch?v=JbRsM2X2_pg",
+          "videoId": "JbRsM2X2_pg",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 3113,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 3113,
+          "timestampGuide": "00:00:00 - 00:51:53",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Boolean Parenthesization Dynamic Programming | Explained with Code",
+          "verifiedChannel": "Pepcoding",
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
