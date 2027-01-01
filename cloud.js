@@ -42,7 +42,6 @@
   };
 
   const PROD_ORIGIN = 'https://focusly.tech';
-  const resendCooldowns = {};
 
   function getAuthRedirectUrl(path) {
     const cleanPath = String(path || '/login');
@@ -72,8 +71,7 @@
       email: cleanEmail,
       password: String(password || ''),
       options: {
-        data: { full_name: cleanName, goals: cleanGoals },
-        emailRedirectTo: getAuthRedirectUrl('/login')
+        data: { full_name: cleanName, goals: cleanGoals }
       }
     });
 
@@ -85,17 +83,35 @@
       return { ok: false, reason: msg };
     }
 
-    // Supabase returns empty identities when email already exists and confirmation is enabled
+    // Supabase returns empty identities when email already exists
     if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
       return { ok: false, reason: 'An account with this email already exists. Please Log In.' };
     }
 
     if (data && data.session) {
       await Cloud.ensureInitialRecords(data.session, { fullName: cleanName, goals: cleanGoals });
-      return { ok: true, session: data.session, needsConfirmation: false };
+      Cloud.sendWelcomeEmail(data.session, cleanName).catch(() => {});
+      return { ok: true, session: data.session };
     }
 
-    return { ok: true, user: data && data.user, needsConfirmation: true };
+    return { ok: false, reason: 'Signup succeeded but no active session was returned. Ensure "Confirm email" is disabled in Supabase Auth settings.' };
+  };
+
+  Cloud.sendWelcomeEmail = async function (session, fullName) {
+    if (!session || !session.access_token) return { ok: false, skipped: true };
+    try {
+      const r = await fetch('/api/welcome-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + session.access_token
+        },
+        body: JSON.stringify({ name: fullName || '' })
+      });
+      return await r.json().catch(() => ({ ok: false }));
+    } catch (_) {
+      return { ok: false, skipped: true };
+    }
   };
 
   Cloud.signInWithPassword = async function ({ email, password }) {
@@ -134,37 +150,6 @@
       return { ok: false, code: 'auth_error', reason: msg || 'Could not sign in.' };
     }
     return { ok: true, session: data && data.session };
-  };
-
-  Cloud.resendConfirmation = async function (email) {
-    await Cloud.ready;
-    if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
-      return { ok: false, reason: 'Please enter a valid email address first.' };
-    }
-    const now = Date.now();
-    const last = resendCooldowns[cleanEmail] || 0;
-    const waitSec = Math.ceil((60000 - (now - last)) / 1000);
-    if (waitSec > 0) {
-      return { ok: false, reason: 'Please wait ' + waitSec + 's before requesting another confirmation email.' };
-    }
-
-    const { error } = await client.auth.resend({
-      type: 'signup',
-      email: cleanEmail,
-      options: { emailRedirectTo: getAuthRedirectUrl('/login') }
-    });
-
-    if (error) {
-      const msg = String(error.message || '');
-      if (/rate\s*limit|too\s*many/i.test(msg)) {
-        return { ok: false, reason: 'Too many confirmation requests. Please wait a minute and try again.' };
-      }
-      return { ok: false, reason: msg || 'Could not resend confirmation email.' };
-    }
-    resendCooldowns[cleanEmail] = now;
-    return { ok: true };
   };
 
   Cloud.signOut = async function () {

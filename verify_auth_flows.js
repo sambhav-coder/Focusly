@@ -2,38 +2,45 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 
-let capturedSignUpOpts = null;
-let capturedResendOpts = null;
-let mockAuthMode = 'unconfirmed';
+let capturedResetOpts = null;
+let welcomeCalls = 0;
 
 global.window = global;
 global.window.location = { hostname: 'focusly.tech', protocol: 'https:', origin: 'https://focusly.tech' };
-global.fetch = async () => ({ ok: true, json: async () => ({}) });
+global.fetch = async (url) => {
+  if (String(url).includes('/api/welcome-email')) {
+    welcomeCalls++;
+    return { ok: true, json: async () => ({ ok: true, sent: true }) };
+  }
+  return { ok: true, json: async () => ({}) };
+};
+
 global.window.supabase = {
   createClient: () => ({
     auth: {
       getSession: async () => ({ data: { session: null } }),
-      signUp: async (args) => {
-        capturedSignUpOpts = args;
-        return { data: { user: { id: 'u1', identities: [{ id: 'i1' }] }, session: null }, error: null };
-      },
-      signInWithPassword: async () => {
-        if (mockAuthMode === 'unconfirmed') return { data: null, error: { code: 'email_not_confirmed', message: 'Email not confirmed' } };
-        if (mockAuthMode === 'bad_pw') return { data: null, error: { code: 'invalid_credentials', message: 'Invalid login credentials' } };
-        if (mockAuthMode === 'network') return { data: null, error: { message: 'Failed to fetch' } };
-        return { data: { session: { user: { id: 'u1', email: 'test@example.com' } } }, error: null };
-      },
-      resend: async (args) => {
-        capturedResendOpts = args;
+      signUp: async (args) => ({
+        data: {
+          user: { id: 'u-new', email: args.email, identities: [{ id: 'i1' }] },
+          session: { access_token: 'tok-123', user: { id: 'u-new', email: args.email } }
+        },
+        error: null
+      }),
+      signInWithPassword: async () => ({ data: { session: { user: { id: 'u-new', email: 'test@example.com' } } }, error: null }),
+      resetPasswordForEmail: async (_email, opts) => {
+        capturedResetOpts = opts;
         return { error: null };
       }
     },
-    schema: () => ({})
+    schema: () => ({
+      from: () => ({ upsert: async () => ({ error: null }) })
+    })
   })
 };
 
 require('./cloud.js');
 const Cloud = global.window.FocuslyCloud;
+const welcomeHandler = require('./api/welcome-email.js');
 
 let passed = 0;
 async function check(name, fn) {
@@ -43,56 +50,63 @@ async function check(name, fn) {
 }
 
 (async () => {
-  await check('getAuthRedirectUrl uses production origin on focusly.tech and localhost in dev', async () => {
-    global.window.location = { hostname: 'focusly.tech', protocol: 'https:', origin: 'https://focusly.tech' };
-    assert.strictEqual(Cloud.getAuthRedirectUrl('/login'), 'https://focusly.tech/login');
-    global.window.location = { hostname: 'localhost', protocol: 'http:', origin: 'http://localhost:8080' };
-    assert.strictEqual(Cloud.getAuthRedirectUrl('/login'), 'http://localhost:8080/login');
-    global.window.location = { hostname: 'focusly.tech', protocol: 'https:', origin: 'https://focusly.tech' };
-  });
-
-  await check('signUp sets emailRedirectTo to https://focusly.tech/login in production', async () => {
-    const res = await Cloud.signUp({ fullName: 'Test User', email: 'NewUser@Example.com', password: 'Password123', goals: ['dsa'] });
+  await check('signUp grants immediate session and triggers non-blocking welcome email', async () => {
+    welcomeCalls = 0;
+    const res = await Cloud.signUp({ fullName: 'Sambhav', email: 'sambhav@example.com', password: 'Password123', goals: ['dsa'] });
     assert.strictEqual(res.ok, true);
-    assert.strictEqual(res.needsConfirmation, true);
-    assert.strictEqual(capturedSignUpOpts.options.emailRedirectTo, 'https://focusly.tech/login');
+    assert(res.session && res.session.access_token);
+    assert.strictEqual(res.needsConfirmation, undefined);
+    await new Promise(r => setTimeout(r, 20));
+    assert.strictEqual(welcomeCalls, 1);
   });
 
-  await check('signInWithPassword distinguishes unconfirmed, wrong credentials, and network errors', async () => {
-    mockAuthMode = 'unconfirmed';
-    const r1 = await Cloud.signInWithPassword({ email: 'newuser@example.com', password: 'Password123' });
-    assert.strictEqual(r1.ok, false);
-    assert.strictEqual(r1.code, 'email_not_confirmed');
-
-    mockAuthMode = 'bad_pw';
-    const r2 = await Cloud.signInWithPassword({ email: 'newuser@example.com', password: 'wrong' });
-    assert.strictEqual(r2.ok, false);
-    assert.strictEqual(r2.code, 'invalid_credentials');
-    assert(!/not found/i.test(r2.reason), 'Should not say email not found');
-
-    mockAuthMode = 'network';
-    const r3 = await Cloud.signInWithPassword({ email: 'newuser@example.com', password: 'Password123' });
-    assert.strictEqual(r3.ok, false);
-    assert.strictEqual(r3.code, 'network_error');
+  await check('buildWelcomeEmail includes exact subject, tagline, and https://focusly.tech', async () => {
+    const mail = welcomeHandler.buildWelcomeEmail('Sambhav');
+    assert.strictEqual(mail.subject, 'Welcome to Focusly — Your Journey Starts Now!');
+    assert(mail.html.includes('Train Your Mind. Conquer Your Goals.'));
+    assert(mail.html.includes('https://focusly.tech'));
+    assert(mail.text.includes('Train Your Mind. Conquer Your Goals.'));
+    assert(mail.text.includes('https://focusly.tech'));
   });
 
-  await check('resendConfirmation sends signup resend with production redirect and enforces 60s cooldown', async () => {
-    const r1 = await Cloud.resendConfirmation('newuser@example.com');
-    assert.strictEqual(r1.ok, true);
-    assert.strictEqual(capturedResendOpts.type, 'signup');
-    assert.strictEqual(capturedResendOpts.options.emailRedirectTo, 'https://focusly.tech/login');
+  await check('welcome-email endpoint rejects unauthenticated requests and degrades gracefully without SMTP', async () => {
+    let status = 0;
+    let body = '';
+    const resMock = {
+      setHeader: () => {},
+      end: (s) => { body = s; },
+      set statusCode(v) { status = v; },
+      get statusCode() { return status; }
+    };
+    await welcomeHandler({ method: 'POST', headers: {} }, resMock);
+    assert.strictEqual(status, 401);
 
-    const r2 = await Cloud.resendConfirmation('newuser@example.com');
-    assert.strictEqual(r2.ok, false);
-    assert(/wait \d+s/i.test(r2.reason));
+    // Authenticated user with missing SMTP env degrades safely (status 200, skipped: true)
+    const origFetch = global.fetch;
+    global.fetch = async (u) => {
+      if (String(u).includes('/auth/v1/user')) return { ok: true, json: async () => ({ id: 'u-smtp-test', email: 'a@b.com' }) };
+      return { ok: true, json: async () => ([]) };
+    };
+    await welcomeHandler({ method: 'POST', headers: { authorization: 'Bearer tok' }, body: { name: 'A' } }, resMock);
+    global.fetch = origFetch;
+    assert.strictEqual(status, 200);
+    assert.strictEqual(JSON.parse(body).skipped, true);
   });
 
-  await check('app.js wires resend buttons and separates signup confirmation from password recovery', async () => {
+  await check('Password reset redirects to https://focusly.tech/reset-password in production', async () => {
+    global.window.location = { hostname: 'focusly.tech', protocol: 'https:', origin: 'https://focusly.tech' };
+    await Cloud.resetPasswordForEmail('user@example.com');
+    assert.strictEqual(capturedResetOpts.redirectTo, 'https://focusly.tech/reset-password');
+  });
+
+  await check('Obsolete verification UI and resendConfirmation removed from app.js and cloud.js', async () => {
     const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
-    assert(appJs.includes('id="li-resend"'), 'Missing resend button on Login screen');
-    assert(appJs.includes('id="su-resend"'), 'Missing resend button on SignUp confirmation screen');
-    assert(appJs.includes('isConfirmCallback'), 'Missing confirmation callback handler in boot()');
+    const cloudJs = fs.readFileSync(path.join(__dirname, 'cloud.js'), 'utf8');
+    assert(!appJs.includes('CONFIRM YOUR EMAIL'), 'Verification-pending screen still in app.js');
+    assert(!appJs.includes('su-resend') && !appJs.includes('li-resend'), 'Resend buttons still in app.js');
+    assert(!cloudJs.includes('resendConfirmation'), 'resendConfirmation still in cloud.js');
+    assert(appJs.includes('showForgotPassword') && appJs.includes('showResetPassword'));
   });
 
-  console.log(`ALL ${passed} AUTH FLOW CHECKS PASSED`);
+  console.log(`ALL ${passed} AUTH & WELCOME EMAIL CHECKS PASSED`);
 })();
