@@ -17898,7 +17898,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "AlgoMaster",
+            "url": "https://algomaster.io/learn/dsa/print-primes-up-to-n",
+            "verification_status": "verified",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

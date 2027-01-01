@@ -371,6 +371,9 @@
     if (platform === 'GeeksforGeeks') {
       return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M8 12h2M14 12h2"/></svg>';
     }
+    if (platform === 'AlgoMaster') {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 20h3.5l1.6-3.8h5.8L16.5 20H20L12 3z"/><path d="M9.8 13L12 7.8 14.2 13H9.8z"/></svg>';
+    }
     return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>';
   }
 
@@ -505,7 +508,8 @@
               : '<button type="button" class="dsa-item-link dsa-item-link--btn' + (st === 'completed' ? ' is-done' : '') + '" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
 
             const platformBtns = platforms.map(function (p) {
-              return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + esc(p.platform) + '" aria-label="Open on ' + esc(p.platform) + '">' +
+              const tip = p.platform === 'AlgoMaster' ? 'Practice on AlgoMaster' : ('Open on ' + p.platform);
+              return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
                 platformIconSvg(p.platform) +
                 '</a>';
             }).join('');

@@ -175,7 +175,14 @@ async function check(name, fn) {
     assert.deepStrictEqual(DSA._enforceSegmentBounds(1910, 856, 1910), { action: 'complete', targetTime: 1910 });
     assert.deepStrictEqual(DSA._enforceSegmentBounds(1950, 856, 1910), { action: 'complete', targetTime: 1910 });
 
+    const m653 = c.items.find(i => i.id === 'a2z-653');
+    assert.deepStrictEqual(m653.resources.platforms.map(p => p.platform), ['AlgoMaster']);
     const container = makeMockEl();
+    await DSA.renderModule(container, 'maths');
+    assert(container.innerHTML.includes('https://takeuforward.org/practice/dsa/print-all-primes-till-n'), 'Missing TUF link on a2z-653');
+    assert(container.innerHTML.includes('https://algomaster.io/learn/dsa/print-primes-up-to-n'), 'Missing AlgoMaster link on a2z-653');
+    assert(container.innerHTML.includes('title="Practice on AlgoMaster"'), 'Missing AlgoMaster tooltip');
+
     await DSA.renderLearningRoom(container, 'a2z-653?lang=java');
     assert(container.innerHTML.includes('Pepcoding'), 'Topic 1 missing Pepcoding video');
     assert(!container.innerHTML.includes('Love Babbar') && !container.innerHTML.includes('CodeHelp'), 'Old P2 resource still rendered on Topic 1');

@@ -2758,6 +2758,7 @@ body[data-track="flutter"] .project-card::before,
 .dsa-plat-btn--leetcode { color: #fbbf24; }
 .dsa-plat-btn--geeksforgeeks { color: #34d399; }
 .dsa-plat-btn--code360 { color: #fb923c; }
+.dsa-plat-btn--algomaster { color: #38bdf8; }
 .dsa-yt-btn { color: #f87171; }
 
 .dsa-plat-btn:hover,
