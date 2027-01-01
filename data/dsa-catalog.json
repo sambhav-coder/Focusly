@@ -3412,7 +3412,23 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "Code360",
+            "url": "https://www.naukri.com/code360/problems/intersection-of-arrays_1082149",
+            "note": "Practice on Code360 (preserves duplicate minimum frequency)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-array-1587115620/1",
+            "relation": "closely_related_alternative",
+            "note": "Related alternative on GeeksforGeeks (returns distinct common elements, whereas TakeUForward preserves duplicate minimum frequency)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

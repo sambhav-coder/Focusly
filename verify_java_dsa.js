@@ -183,13 +183,24 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
 
+    // Module 3 Arrays Intersection of Two Sorted Arrays
+    const m3 = c.items.find(i => i.id === 'a2z-45');
+    assert.strictEqual(m3.official_source_url, 'https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays');
+    assert.strictEqual(m3.resources.platforms.length, 2);
+    assert.strictEqual(m3.resources.platforms[0].url, 'https://www.naukri.com/code360/problems/intersection-of-arrays_1082149');
+    assert.strictEqual(m3.resources.platforms[1].url, 'https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-array-1587115620/1');
+    assert.strictEqual(m3.resources.platforms[1].relation, 'closely_related_alternative');
+    const container = makeMockEl();
+    await DSA.renderModule(container, 'arrays');
+    assert(container.innerHTML.includes('dsa-plat-btn--code360') && container.innerHTML.includes('dsa-plat-btn--geeksforgeeks'));
+    assert(container.innerHTML.includes('returns distinct common elements'));
+
     // Module 9 Bit Manipulation Set the Rightmost Unset Bit
     const m9 = c.items.find(i => i.id === 'a2z-19363');
     assert.strictEqual(m9.official_source_url, 'https://takeuforward.org/practice/dsa/set-the-rightmost-unset-bit');
     assert.strictEqual(m9.resources.platforms.length, 2);
     assert.strictEqual(m9.resources.platforms[0].url, 'https://www.naukri.com/code360/problems/set-the-rightmost-unset-bit_8160456');
     assert.strictEqual(m9.resources.platforms[1].url, 'https://www.devstackflow.com/dsa/bit-manipulation/problems/set-unset-the-rightmost-unset-bit/solve');
-    const container = makeMockEl();
     await DSA.renderModule(container, 'bit-manipulation');
     assert(container.innerHTML.includes('dsa-plat-btn--code360') && container.innerHTML.includes('dsa-plat-btn--devstackflow'));
     assert(!container.innerHTML.includes('mergedcode.com'));
