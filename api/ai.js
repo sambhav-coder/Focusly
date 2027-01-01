@@ -164,11 +164,47 @@ function trimHistory(history) {
     .map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.slice(0, 1500) }] }));
 }
 
-function isRetryableGeminiError(err) {
-  const msg = String((err && err.message) || '').toLowerCase();
+function extractGeminiText(response) {
+  if (!response) return '';
+  try {
+    if (typeof response.text === 'string' && response.text.trim()) {
+      return response.text.trim();
+    }
+  } catch (_) {}
+  const parts = response.candidates &&
+    response.candidates[0] &&
+    response.candidates[0].content &&
+    response.candidates[0].content.parts;
+  if (Array.isArray(parts)) {
+    return parts.map(p => (p && typeof p.text === 'string' ? p.text : '')).join('').trim();
+  }
+  return '';
+}
+
+function classifyGeminiError(err) {
+  const msg = String((err && err.message) || '');
+  const lower = msg.toLowerCase();
   const status = Number(err && (err.status || err.code || err.statusCode)) || 0;
-  return status === 429 || status === 503 || status === 500 || status === 404 ||
-    /quota|rate\s*limit|resource_exhausted|unavailable|overloaded|not\s*found/.test(msg);
+
+  if (status === 504 || /timeout/i.test(lower)) {
+    return { code: 'timeout', httpStatus: 504, retryable: true, userMessage: 'Focusly AI timed out waiting for a response. Please retry.' };
+  }
+  if (status === 401 || status === 403 || /api[_\s]?key.*invalid|permission[_\s]?denied|unauthorized|forbidden/.test(lower)) {
+    return { code: 'invalid_api_key', httpStatus: 502, retryable: false, userMessage: 'Focusly AI authentication failed on the server. Please verify GEMINI_API_KEY in Vercel and redeploy.' };
+  }
+  if (status === 404 || /model.*not\s*found|not\s*supported\s*for\s*generatecontent/i.test(lower)) {
+    return { code: 'model_not_found', httpStatus: 502, retryable: true, userMessage: 'The selected Gemini model is unavailable; fallback failed.' };
+  }
+  if (status === 429 || /quota|rate\s*limit|resource_exhausted/.test(lower)) {
+    return { code: 'quota_exceeded', httpStatus: 429, retryable: true, userMessage: 'Focusly AI rate limit or quota reached. Please wait a moment and retry.' };
+  }
+  if (status === 400 || /invalid\s*argument|bad\s*request/.test(lower)) {
+    return { code: 'bad_request', httpStatus: 400, retryable: false, userMessage: 'Your question could not be processed. Please rephrase and try again.' };
+  }
+  if (status >= 500 || /unavailable|overloaded|internal/.test(lower)) {
+    return { code: 'provider_unavailable', httpStatus: 503, retryable: true, userMessage: 'Gemini service is temporarily overloaded. Please retry shortly.' };
+  }
+  return { code: 'provider_error', httpStatus: 502, retryable: true, userMessage: 'Focusly AI could not complete that request. Please retry.' };
 }
 
 async function generateWithTimeout(ai, modelId, params, timeoutMs) {
@@ -240,7 +276,7 @@ async function handler(req, res) {
         }
       }, 18000);
 
-      const text = response && response.text ? String(response.text).trim() : '';
+      const text = extractGeminiText(response);
       if (!text) throw Object.assign(new Error('Empty response from Gemini'), { status: 502 });
 
       const usage = (response && response.usageMetadata) || {};
@@ -268,32 +304,33 @@ async function handler(req, res) {
       });
     } catch (err) {
       lastErr = err;
-      const retryable = isRetryableGeminiError(err);
+      const classified = classifyGeminiError(err);
       console.warn('[focusly:ai:fallback]', JSON.stringify({
         model: candidate.id,
         tier: candidate.tier,
-        retryable,
-        status: err.status || err.code || 502
+        code: classified.code,
+        retryable: classified.retryable,
+        status: classified.httpStatus
       }));
-      if (!retryable) break;
+      if (!classified.retryable) break;
     }
   }
 
   const latencyMs = Date.now() - startedAt;
-  const status = (lastErr && Number(lastErr.status)) || 503;
+  const finalErr = classifyGeminiError(lastErr);
   console.warn('[focusly:ai:metric]', JSON.stringify({
     requestedTier: classification.tier,
+    code: finalErr.code,
     latencyMs,
-    status
+    status: finalErr.httpStatus
   }));
 
-  if (status === 429) {
-    return json(res, 429, { error: 'Focusly AI is temporarily busy (quota limit). Please try again shortly.' });
-  }
-  return json(res, 503, { error: 'Focusly AI is temporarily unavailable. Please try again in a moment.' });
+  return json(res, finalErr.httpStatus, { error: finalErr.userMessage, code: finalErr.code });
 }
 
 handler.MODEL_REGISTRY = MODEL_REGISTRY;
 handler.classifyComplexity = classifyComplexity;
 handler.getFallbackChain = getFallbackChain;
+handler.classifyGeminiError = classifyGeminiError;
+handler.extractGeminiText = extractGeminiText;
 module.exports = handler;

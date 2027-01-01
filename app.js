@@ -779,12 +779,20 @@
   let currentPath = '/dashboard';
 
   function goPath(path, skipPush) {
+    if (window.FocuslyAI && FocuslyAI.close) FocuslyAI.close();
+    const cleanRaw = String(path || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+    if (cleanRaw.indexOf('/u/') === 0) {
+      currentPath = cleanRaw;
+      if (!skipPush) setPath(currentPath);
+      paint();
+      return;
+    }
     const user = st().user;
     if (!user) {
       showWelcomeAuth();
       return;
     }
-    const clean = String(path || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+    const clean = cleanRaw;
     const hasDsa = Array.isArray(user.goals) && user.goals.indexOf('dsa') >= 0;
     const hasFlutter = Array.isArray(user.goals) && user.goals.indexOf('flutter') >= 0;
 
@@ -806,12 +814,19 @@
   }
 
   function paint() {
+    const main = $('main-content');
+    if (currentPath.indexOf('/u/') === 0 && window.FocuslyProfile && FocuslyProfile.renderPublic) {
+      destroyMountain();
+      syncTopbar();
+      document.title = 'Focusly — Public Profile';
+      FocuslyProfile.renderPublic(main, decodeURIComponent(currentPath.slice('/u/'.length)));
+      return;
+    }
     const s = st();
     if (!s.user) {
       showWelcomeAuth();
       return;
     }
-    const main = $('main-content');
     syncTopbar();
 
     if (currentPath === '/profile' && window.FocuslyProfile) {
@@ -903,8 +918,15 @@
     top.hidden = false;
 
     const nm = $('topbar-name');
+    const av = $('topbar-avatar');
     const logoutBtn = $('nav-logout');
     if (nm) nm.textContent = s.user.name || '';
+    if (av) {
+      const url = s.user.avatarUrl || s.user.photoDataUrl || '';
+      av.innerHTML = url
+        ? '<img src="' + esc(url) + '" alt="" />'
+        : esc(String(s.user.name || 'A').charAt(0).toUpperCase());
+    }
     if (logoutBtn) logoutBtn.hidden = false;
   }
 
@@ -933,6 +955,11 @@
     bindApp();
 
     const initialPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (initialPath.indexOf('/u/') === 0) {
+      stopSharedBg();
+      goPath(initialPath, true);
+      return;
+    }
     const rawHash = window.location.hash || '';
     const isRecoveryUrl = initialPath === '/reset-password' || /type=recovery/i.test(rawHash) || /error_description=/i.test(rawHash);
 
@@ -971,7 +998,12 @@
   }
 
   window.addEventListener('popstate', () => {
+    if (window.FocuslyAI && FocuslyAI.close) FocuslyAI.close();
     const p = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (p.indexOf('/u/') === 0) {
+      goPath(p, true);
+      return;
+    }
     if (!st().user) {
       if (p === '/login') showLogin(true);
       else if (p === '/signup') showSignUp(true);

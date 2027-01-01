@@ -318,15 +318,25 @@
     });
 
     const mergedCerts = { ...(d.certificates || {}), ...(f.certificates || {}) };
+    const uiState = (sRes.data && sRes.data.ui_state) || { currentTrack: g.active_track || goals[0] };
+    const avatarUrl = p.avatar_url || uiState.avatar_url || '';
 
     return {
       id: uid,
       name: p.full_name,
       email: p.email,
       goals: goals,
-      photoDataUrl: '',
+      photoDataUrl: avatarUrl,
+      avatarUrl: avatarUrl,
+      avatarPath: p.avatar_path || uiState.avatar_path || '',
+      bio: p.bio || uiState.bio || '',
+      publicSlug: p.public_slug || uiState.public_slug || '',
+      isPublic: Boolean(p.is_public != null ? p.is_public : uiState.is_public),
+      showAvatarPublic: p.show_avatar_public != null ? Boolean(p.show_avatar_public) : (uiState.show_avatar_public !== false),
+      showCoursesPublic: p.show_courses_public != null ? Boolean(p.show_courses_public) : (uiState.show_courses_public !== false),
+      showBadgesPublic: p.show_badges_public != null ? Boolean(p.show_badges_public) : (uiState.show_badges_public !== false),
       createdAt: p.created_at,
-      ui: (sRes.data && sRes.data.ui_state) || { currentTrack: g.active_track || goals[0] },
+      ui: uiState,
       progress: {
         topics: { ...(d.topics || {}), ...(f.topics || {}) },
         questions: d.questions || {},
@@ -528,6 +538,196 @@
       .upsert(payload, { onConflict: 'user_id' });
 
     return error ? { ok: false, reason: error.message } : { ok: true };
+  };
+
+  /* ==============================================================
+     AVATAR UPLOAD / CHANGE / REMOVE (focusly-avatars bucket)
+     ============================================================== */
+  const AVATAR_BUCKET = 'focusly-avatars';
+
+  Cloud.uploadAvatar = async function (blobOrFile, prevPath) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const uid = session.user.id;
+    const mime = (blobOrFile && blobOrFile.type) || 'image/webp';
+    const ext = mime === 'image/png' ? 'png' : (mime === 'image/jpeg' ? 'jpg' : 'webp');
+    const objectPath = uid + '/profile-picture.' + ext;
+
+    const { error: upErr } = await client.storage
+      .from(AVATAR_BUCKET)
+      .upload(objectPath, blobOrFile, { upsert: true, contentType: mime, cacheControl: '3600' });
+
+    if (upErr) return { ok: false, reason: upErr.message || 'Storage upload failed.' };
+
+    // Remove old path if extension changed (never touching other users' paths)
+    if (prevPath && prevPath !== objectPath && prevPath.indexOf(uid + '/') === 0) {
+      await client.storage.from(AVATAR_BUCKET).remove([prevPath]).catch(() => {});
+    }
+
+    const { data: pub } = client.storage.from(AVATAR_BUCKET).getPublicUrl(objectPath);
+    const cacheBustedUrl = (pub && pub.publicUrl ? pub.publicUrl : '') + '?v=' + Date.now();
+    const now = new Date().toISOString();
+
+    const { error: pErr } = await db().from('profiles').update({
+      avatar_url: cacheBustedUrl,
+      avatar_path: objectPath,
+      updated_at: now
+    }).eq('user_id', uid);
+
+    if (pErr) {
+      // Fallback into user_settings.ui_state if migration columns aren't applied yet
+      const { data: sRow } = await db().from('user_settings').select('ui_state').eq('user_id', uid).maybeSingle();
+      const uiState = (sRow && sRow.ui_state && typeof sRow.ui_state === 'object') ? { ...sRow.ui_state } : {};
+      uiState.avatar_url = cacheBustedUrl;
+      uiState.avatar_path = objectPath;
+      await db().from('user_settings').upsert({ user_id: uid, ui_state: uiState, updated_at: now }, { onConflict: 'user_id' });
+    }
+
+    return { ok: true, avatarUrl: cacheBustedUrl, avatarPath: objectPath };
+  };
+
+  Cloud.removeAvatar = async function (currentPath) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const uid = session.user.id;
+    const pathsToRemove = [uid + '/profile-picture.webp', uid + '/profile-picture.png', uid + '/profile-picture.jpg'];
+    if (currentPath && currentPath.indexOf(uid + '/') === 0 && pathsToRemove.indexOf(currentPath) < 0) {
+      pathsToRemove.push(currentPath);
+    }
+    await client.storage.from(AVATAR_BUCKET).remove(pathsToRemove).catch(() => {});
+
+    const now = new Date().toISOString();
+    const { error: pErr } = await db().from('profiles').update({
+      avatar_url: null,
+      avatar_path: null,
+      updated_at: now
+    }).eq('user_id', uid);
+
+    if (pErr) {
+      const { data: sRow } = await db().from('user_settings').select('ui_state').eq('user_id', uid).maybeSingle();
+      const uiState = (sRow && sRow.ui_state && typeof sRow.ui_state === 'object') ? { ...sRow.ui_state } : {};
+      delete uiState.avatar_url;
+      delete uiState.avatar_path;
+      await db().from('user_settings').upsert({ user_id: uid, ui_state: uiState, updated_at: now }, { onConflict: 'user_id' });
+    }
+
+    return { ok: true };
+  };
+
+  /* ==============================================================
+     ACHIEVEMENT BADGES (focusly.badges)
+     ============================================================== */
+  Cloud.loadBadges = async function () {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, badges: [] };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, badges: [] };
+
+    const { data, error } = await db()
+      .from('badges')
+      .select('course_id, course_name, tier, completion_pct, modules_completed, total_modules, awarded_at')
+      .eq('user_id', session.user.id)
+      .order('awarded_at', { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      return { ok: true, badges: data };
+    }
+
+    const { data: sRow } = await db().from('user_settings').select('ui_state').eq('user_id', session.user.id).maybeSingle();
+    const fallback = (sRow && sRow.ui_state && Array.isArray(sRow.ui_state.earned_badges)) ? sRow.ui_state.earned_badges : [];
+    return { ok: true, badges: fallback };
+  };
+
+  Cloud.syncBadges = async function (badgesList) {
+    await Cloud.ready;
+    if (!client || !db() || !Array.isArray(badgesList) || !badgesList.length) return { ok: true };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false };
+
+    const uid = session.user.id;
+    const rows = badgesList.map(b => ({
+      user_id: uid,
+      course_id: b.course_id,
+      course_name: b.course_name,
+      tier: b.tier,
+      completion_pct: b.completion_pct,
+      modules_completed: b.modules_completed,
+      total_modules: b.total_modules,
+      awarded_at: b.awarded_at || new Date().toISOString()
+    }));
+
+    const { error } = await db().from('badges').upsert(rows, { onConflict: 'user_id,course_id,tier', ignoreDuplicates: true });
+    if (error) {
+      const { data: sRow } = await db().from('user_settings').select('ui_state').eq('user_id', uid).maybeSingle();
+      const uiState = (sRow && sRow.ui_state && typeof sRow.ui_state === 'object') ? { ...sRow.ui_state } : {};
+      uiState.earned_badges = badgesList;
+      await db().from('user_settings').upsert({ user_id: uid, ui_state: uiState, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    }
+    return { ok: true };
+  };
+
+  /* ==============================================================
+     SHAREABLE PUBLIC PROFILES (Safe RPC + Slug Management)
+     ============================================================== */
+  Cloud.slugify = function (name, uid) {
+    const base = String(name || 'aimer')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 24) || 'aimer';
+    const suffix = uid ? String(uid).replace(/[^a-z0-9]/gi, '').slice(0, 4).toLowerCase() : Math.random().toString(36).slice(2, 6);
+    return base + '-' + suffix;
+  };
+
+  Cloud.savePublicProfileSettings = async function (opts) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return { ok: false, reason: 'auth-required' };
+
+    const uid = session.user.id;
+    const cleanSlug = String(opts.publicSlug || '').trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{2,38}[a-z0-9]$/.test(cleanSlug)) {
+      return { ok: false, reason: 'Slug must be 4–40 characters using lowercase letters, numbers, and hyphens.' };
+    }
+
+    const now = new Date().toISOString();
+    const { error } = await db().from('profiles').update({
+      is_public: Boolean(opts.isPublic),
+      public_slug: cleanSlug,
+      bio: String(opts.bio || '').trim().slice(0, 240),
+      show_avatar_public: opts.showAvatar !== false,
+      show_courses_public: opts.showCourses !== false,
+      show_badges_public: opts.showBadges !== false,
+      public_snapshot: opts.snapshot || {},
+      updated_at: now
+    }).eq('user_id', uid);
+
+    if (error) {
+      if (/unique|duplicate/i.test(error.message || '')) {
+        return { ok: false, reason: 'That profile slug is already taken. Please choose another.' };
+      }
+      return { ok: false, reason: error.message || 'Could not update public profile settings.' };
+    }
+    return { ok: true, publicSlug: cleanSlug };
+  };
+
+  Cloud.fetchPublicProfile = async function (slug) {
+    await Cloud.ready;
+    if (!client || !db()) return { ok: false, reason: 'supabase-not-configured', profile: null };
+    const clean = String(slug || '').trim().toLowerCase();
+    if (!clean) return { ok: false, reason: 'invalid-slug', profile: null };
+
+    const { data, error } = await db().rpc('get_public_profile', { p_slug: clean });
+    if (error) return { ok: false, reason: error.message, profile: null };
+    if (!data) return { ok: false, reason: 'private-or-not-found', profile: null };
+    return { ok: true, profile: data };
   };
 
   window.FocuslyCloud = Cloud;
