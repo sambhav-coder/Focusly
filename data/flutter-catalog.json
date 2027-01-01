@@ -52,7 +52,7 @@
                   }
                 ],
                 "syntax": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable",
-                "code_example": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable\n  print(\"$appName — ${nickname ?? \"Aimer\"}\");\n}",
+                "code_example": "void main() {\n  const String appName = \"Focusly\";\n  String? nickname; // nullable\n  print(\"$appName \u2014 ${nickname ?? \"Aimer\"}\");\n}",
                 "line_by_line": "Uses const for compile-time string, nullable String?, and the null-coalescing operator ?? as a safe fallback.",
                 "practical_examples": [
                   "Production Flutter applications requiring clean, maintainable structure."
@@ -79,7 +79,8 @@
                 "summary": "Master Dart 3 Fundamentals & Null Safety before moving to advanced modules.",
                 "doc_url": "https://dart.dev/language",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s1-t1.pdf"
             },
             {
               "id": "fl-m1-s1-t2",
@@ -139,7 +140,8 @@
                 "summary": "Master Object-Oriented Programming & Mixins before moving to advanced modules.",
                 "doc_url": "https://dart.dev/language/mixins",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s1-t2.pdf"
             },
             {
               "id": "fl-m1-s1-t3",
@@ -195,7 +197,8 @@
                 "summary": "Master Collections: List, Set, Map & Enums before moving to advanced modules.",
                 "doc_url": "https://dart.dev/language/collections",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s1-t3.pdf"
             }
           ]
         },
@@ -256,7 +259,8 @@
                 "summary": "Master Futures, Async / Await & Error Handling before moving to advanced modules.",
                 "doc_url": "https://dart.dev/libraries/async/async-await",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s2-t1.pdf"
             },
             {
               "id": "fl-m1-s2-t2",
@@ -273,15 +277,15 @@
               },
               "theory": {
                 "introduction": "In this topic (Streams & Reactive Data Flows), you will master one of the foundational building blocks of Dart & Flutter Foundation (Asynchronous Dart) in modern Dart & Flutter development.",
-                "definition": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
-                "detailed_explanation": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes.",
+                "definition": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time\u2014ideal for real-time database snapshots, WebSockets, and auth state changes.",
+                "detailed_explanation": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time\u2014ideal for real-time database snapshots, WebSockets, and auth state changes.",
                 "objectives": [
                   "Understand Streams & Reactive Data Flows and apply it cleanly in Dart/Flutter apps."
                 ],
                 "important_concepts": [
                   {
                     "term": "Streams & Reactive Data Flows",
-                    "def": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time—ideal for real-time database snapshots, WebSockets, and auth state changes."
+                    "def": "While a Future delivers a single asynchronous value, a Stream delivers a sequence of asynchronous events over time\u2014ideal for real-time database snapshots, WebSockets, and auth state changes."
                   }
                 ],
                 "syntax": "Stream<int> countStream() async* {\n  for (int i = 1; i <= 3; i++) {\n    await Future.delayed(Duration(seconds: 1));",
@@ -312,7 +316,8 @@
                 "summary": "Master Streams & Reactive Data Flows before moving to advanced modules.",
                 "doc_url": "https://dart.dev/libraries/async/using-streams",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s2-t2.pdf"
             }
           ]
         },
@@ -373,7 +378,8 @@
                 "summary": "Master Flutter Installation, SDK & Project Anatomy before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/get-started/install",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s3-t1.pdf"
             },
             {
               "id": "fl-m1-s3-t2",
@@ -429,7 +435,8 @@
                 "summary": "Master Widget Tree, Material, Cupertino & Starter Apps before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/widgets-intro",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m1-s3-t2.pdf"
             }
           ]
         }
@@ -499,7 +506,8 @@
                 "summary": "Master Responsive Login UI & Custom TextFields before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m2-s1-t1.pdf"
             },
             {
               "id": "fl-m2-s1-t2",
@@ -516,15 +524,15 @@
               },
               "theory": {
                 "introduction": "In this topic (MediaQuery, LayoutBuilder & Adaptive Screens), you will master one of the foundational building blocks of Responsive UI & Animations (Adaptive & Responsive Layouts) in modern Dart & Flutter development.",
-                "definition": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
-                "detailed_explanation": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets.",
+                "definition": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget\u2014making LayoutBuilder ideal for modular responsive widgets.",
+                "detailed_explanation": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget\u2014making LayoutBuilder ideal for modular responsive widgets.",
                 "objectives": [
                   "Understand MediaQuery, LayoutBuilder & Adaptive Screens and apply it cleanly in Dart/Flutter apps."
                 ],
                 "important_concepts": [
                   {
                     "term": "MediaQuery, LayoutBuilder & Adaptive Screens",
-                    "def": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget—making LayoutBuilder ideal for modular responsive widgets."
+                    "def": "MediaQuery reads overall screen dimensions, whereas LayoutBuilder provides the exact BoxConstraints passed by the parent widget\u2014making LayoutBuilder ideal for modular responsive widgets."
                   }
                 ],
                 "syntax": "LayoutBuilder(builder: (context, constraints) {\n  if (constraints.maxWidth > 900) return const WebSplitLayout();\n  return const MobileListLayout();",
@@ -555,7 +563,8 @@
                 "summary": "Master MediaQuery, LayoutBuilder & Adaptive Screens before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/layout/responsive/adaptive-responsive",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m2-s1-t2.pdf"
             },
             {
               "id": "fl-m2-s1-t3",
@@ -611,7 +620,8 @@
                 "summary": "Master REST API Integration & Pagination before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/networking/fetch-data",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m2-s1-t3.pdf"
             }
           ]
         },
@@ -672,7 +682,8 @@
                 "summary": "Master Implicit Animations & TweenAnimationBuilder before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/animations/implicit-animations",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m2-s2-t1.pdf"
             },
             {
               "id": "fl-m2-s2-t2",
@@ -728,7 +739,8 @@
                 "summary": "Master Explicit Animations, Staggered Lists & CustomPainter before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/animations/tutorial",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m2-s2-t2.pdf"
             }
           ]
         }
@@ -798,7 +810,8 @@
                 "summary": "Master Widget Tree Propagation & InheritedWidget before moving to advanced modules.",
                 "doc_url": "https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html",
                 "embeddable": false
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m3-s1-t1.pdf"
             },
             {
               "id": "fl-m3-s1-t2",
@@ -854,7 +867,8 @@
                 "summary": "Master Provider, ChangeNotifier & MultiProvider before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/simple",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m3-s1-t2.pdf"
             },
             {
               "id": "fl-m3-s1-t3",
@@ -910,7 +924,8 @@
                 "summary": "Master State Management Architecture Trade-offs before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m3-s1-t3.pdf"
             }
           ]
         },
@@ -971,7 +986,8 @@
                 "summary": "Master Cubit & BLoC Pattern (BlocProvider, Builder, Listener) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m3-s2-t1.pdf"
             },
             {
               "id": "fl-m3-s2-t2",
@@ -1027,7 +1043,8 @@
                 "summary": "Master Riverpod 2, ProviderScope, AsyncValue & Code Gen before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m3-s2-t2.pdf"
             }
           ]
         }
@@ -1097,7 +1114,8 @@
                 "summary": "Master FlutterFire CLI, Firestore CRUD & Storage before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m4-s1-t1.pdf"
             },
             {
               "id": "fl-m4-s1-t2",
@@ -1153,7 +1171,8 @@
                 "summary": "Master Firebase Auth: Email, Phone OTP, Google & Anonymous before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m4-s1-t2.pdf"
             }
           ]
         },
@@ -1214,7 +1233,8 @@
                 "summary": "Master Node.js, Express, MongoDB & JWT Auth Integration before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m4-s2-t1.pdf"
             }
           ]
         }
@@ -1284,7 +1304,8 @@
                 "summary": "Master AI Voice Assistant (OpenAI, STT & TTS) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/networking/send-data",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m5-s1-t1.pdf"
             },
             {
               "id": "fl-m5-s1-t2",
@@ -1340,7 +1361,8 @@
                 "summary": "Master Zoom Clone (Jitsi Meet SDK & Firestore History) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/firebase",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m5-s1-t2.pdf"
             }
           ]
         },
@@ -1401,7 +1423,8 @@
                 "summary": "Master Socket.io Multiplayer Games (TicTacToe & TypeRacer) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m5-s2-t1.pdf"
             },
             {
               "id": "fl-m5-s2-t2",
@@ -1457,7 +1480,8 @@
                 "summary": "Master Social Media & Video Feeds (Instagram & TikTok) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/plugins/play-video",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m5-s2-t2.pdf"
             }
           ]
         }
@@ -1527,7 +1551,8 @@
                 "summary": "Master SOLID Principles in Flutter before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/app-architecture",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m6-s1-t1.pdf"
             },
             {
               "id": "fl-m6-s1-t2",
@@ -1536,7 +1561,7 @@
               "priority": "Must Watch",
               "video": {
                 "video_id": "ELFORM9fmss",
-                "title": "Flutter Clean Architecture Full Course (Blog App — Bloc, Supabase, Hive, GetIt)",
+                "title": "Flutter Clean Architecture Full Course (Blog App \u2014 Bloc, Supabase, Hive, GetIt)",
                 "url": "https://www.youtube.com/watch?v=ELFORM9fmss",
                 "startSeconds": 266,
                 "endSeconds": 25498,
@@ -1583,7 +1608,8 @@
                 "summary": "Master Clean Architecture (Data, Domain, Presentation, get_it, Supabase & Hive) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/app-architecture/guide",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m6-s1-t2.pdf"
             }
           ]
         },
@@ -1597,7 +1623,7 @@
               "priority": "Must Watch",
               "video": {
                 "video_id": "CWvlOU2Y3Ik",
-                "title": "Flutter Spotify Clone — MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
+                "title": "Flutter Spotify Clone \u2014 MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
                 "url": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik",
                 "startSeconds": 215,
                 "endSeconds": 36204,
@@ -1605,15 +1631,15 @@
               },
               "theory": {
                 "introduction": "In this topic (MVVM, Feature-First Structure, FastAPI & Riverpod Generators), you will master one of the foundational building blocks of Architecture & Clean Code (MVVM & Feature-First Architecture) in modern Dart & Flutter development.",
-                "definition": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
-                "detailed_explanation": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
+                "definition": "Feature-first MVVM groups each feature\u2019s View, ViewModel (Riverpod Notifier), and Repository together\u2014pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
+                "detailed_explanation": "Feature-first MVVM groups each feature\u2019s View, ViewModel (Riverpod Notifier), and Repository together\u2014pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching.",
                 "objectives": [
                   "Understand MVVM, Feature-First Structure, FastAPI & Riverpod Generators and apply it cleanly in Dart/Flutter apps."
                 ],
                 "important_concepts": [
                   {
                     "term": "MVVM, Feature-First Structure, FastAPI & Riverpod Generators",
-                    "def": "Feature-first MVVM groups each feature’s View, ViewModel (Riverpod Notifier), and Repository together—pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching."
+                    "def": "Feature-first MVVM groups each feature\u2019s View, ViewModel (Riverpod Notifier), and Repository together\u2014pairing cleanly with Python FastAPI + PostgreSQL + Hive audio caching."
                   }
                 ],
                 "syntax": "// lib/features/player/view/player_page.dart\n// lib/features/player/viewmodel/player_viewmodel.dart\n// lib/features/player/repositories/player_remote_repo.dart",
@@ -1644,7 +1670,8 @@
                 "summary": "Master MVVM, Feature-First Structure, FastAPI & Riverpod Generators before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/app-architecture/recommendations",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m6-s2-t1.pdf"
             }
           ]
         }
@@ -1714,7 +1741,8 @@
                 "summary": "Master Unit Testing, Mocking & Stubbing HTTP Calls before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/testing/overview",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m7-s1-t1.pdf"
             },
             {
               "id": "fl-m7-s1-t2",
@@ -1770,7 +1798,8 @@
                 "summary": "Master Widget Testing (WidgetTester & Finders) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/testing/widget/introduction",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m7-s1-t2.pdf"
             },
             {
               "id": "fl-m7-s1-t3",
@@ -1826,7 +1855,8 @@
                 "summary": "Master Integration Testing & Performance Profiling before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/testing/integration-tests",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m7-s1-t3.pdf"
             }
           ]
         },
@@ -1887,7 +1917,8 @@
                 "summary": "Master SQLite Local Persistence, Auto-Sync & Dockerized Backend before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/persistence/sqlite",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m7-s2-t1.pdf"
             }
           ]
         }
@@ -1957,7 +1988,8 @@
                 "summary": "Master Google Docs (OAuth, JWT & Socket.io Collaboration) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/cookbook/networking/web-sockets",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m8-s1-t1.pdf"
             },
             {
               "id": "fl-m8-s1-t2",
@@ -2013,7 +2045,8 @@
                 "summary": "Master Twitter / X (Appwrite, Docker & Realtime Feeds) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m8-s1-t2.pdf"
             },
             {
               "id": "fl-m8-s1-t3",
@@ -2022,7 +2055,7 @@
               "priority": "Recommended",
               "video": {
                 "video_id": "B8Sx7wGiY-s",
-                "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 — Responsive)",
+                "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 \u2014 Responsive)",
                 "url": "https://www.youtube.com/watch?v=B8Sx7wGiY-s",
                 "startSeconds": 338,
                 "endSeconds": null,
@@ -2069,7 +2102,8 @@
                 "summary": "Master Reddit & WhatsApp (Riverpod 2.0, Communities & Calling) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/navigation",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m8-s1-t3.pdf"
             }
           ]
         },
@@ -2130,7 +2164,8 @@
                 "summary": "Master Amazon E-Commerce & Admin Analytics Panel before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/ui/navigation",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m8-s2-t1.pdf"
             },
             {
               "id": "fl-m8-s2-t2",
@@ -2186,7 +2221,8 @@
                 "summary": "Master YouTube Video Streaming System Design (AWS, FastAPI, Redis, SQS) before moving to advanced modules.",
                 "doc_url": "https://docs.flutter.dev/app-architecture",
                 "embeddable": true
-              }
+              },
+              "theory_pdf": "assets/pdfs/flutter/fl-m8-s2-t2.pdf"
             }
           ]
         }
@@ -2471,7 +2507,7 @@
       "step": 22,
       "phase": 6,
       "category": "Architecture Capstone",
-      "title": "Flutter Clean Architecture Full Course (Blog App — Bloc, Supabase, Hive, GetIt)",
+      "title": "Flutter Clean Architecture Full Course (Blog App \u2014 Bloc, Supabase, Hive, GetIt)",
       "videoId": "ELFORM9fmss",
       "durationHrs": 7.08,
       "year": 2024,
@@ -2484,7 +2520,7 @@
       "step": 23,
       "phase": 6,
       "category": "Architecture Capstone",
-      "title": "Flutter Spotify Clone — MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
+      "title": "Flutter Spotify Clone \u2014 MVVM Architecture (Python, FastAPI, PostgreSQL, Riverpod)",
       "videoId": "CWvlOU2Y3Ik",
       "durationHrs": 10.06,
       "year": 2024,
@@ -2575,7 +2611,7 @@
       "step": 30,
       "phase": 8,
       "category": "Full-Stack Capstone",
-      "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 — Responsive)",
+      "title": "Reddit Clone Master Class (Flutter, Firebase & Riverpod 2.0 \u2014 Responsive)",
       "videoId": "B8Sx7wGiY-s",
       "durationHrs": 9.58,
       "year": 2022,
@@ -2643,7 +2679,16 @@
         "Deploy Flutter Web build to Netlify"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=g1hmeP8WZHU",
-      "short_description": "Build WhatsApp Responsive UI (Mobile + Web) (Beginner) using setState and None (UI + Netlify Hosting)."
+      "short_description": "Build WhatsApp Responsive UI (Mobile + Web) (Beginner) using setState and None (UI + Netlify Hosting).",
+      "learning_objectives": [
+        "Architect and build WhatsApp Responsive UI (Mobile + Web) using setState state management.",
+        "Integrate None (UI + Netlify Hosting) cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 2 core concepts",
+        "Familiarity with setState"
+      ],
+      "expected_outcome": "A working Beginner-level Flutter portfolio project (WhatsApp Responsive UI (Mobile + Web)) with clean code and milestones verified."
     },
     {
       "id": "proj-2",
@@ -2663,7 +2708,16 @@
         "Pagination controls & state handling"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=LHmbkKJhAhU",
-      "short_description": "Build Google Search Clone (Responsive + API) (Beginner) using setState and Google Custom Search API."
+      "short_description": "Build Google Search Clone (Responsive + API) (Beginner) using setState and Google Custom Search API.",
+      "learning_objectives": [
+        "Architect and build Google Search Clone (Responsive + API) using setState state management.",
+        "Integrate Google Custom Search API cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 2 core concepts",
+        "Familiarity with setState"
+      ],
+      "expected_outcome": "A working Beginner-level Flutter portfolio project (Google Search Clone (Responsive + API)) with clean code and milestones verified."
     },
     {
       "id": "proj-3",
@@ -2683,7 +2737,16 @@
         "Text-to-Speech response playback"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=Q_pz4xFow3Q",
-      "short_description": "Build AI Voice Assistant (ChatGPT + Dall-E) (Beginner+) using setState and OpenAI REST APIs."
+      "short_description": "Build AI Voice Assistant (ChatGPT + Dall-E) (Beginner+) using setState and OpenAI REST APIs.",
+      "learning_objectives": [
+        "Architect and build AI Voice Assistant (ChatGPT + Dall-E) using setState state management.",
+        "Integrate OpenAI REST APIs cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with setState"
+      ],
+      "expected_outcome": "A working Beginner+-level Flutter portfolio project (AI Voice Assistant (ChatGPT + Dall-E)) with clean code and milestones verified."
     },
     {
       "id": "proj-4",
@@ -2703,7 +2766,16 @@
         "Persist meeting history in Cloud Firestore"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=sMA1dKbv33Y",
-      "short_description": "Build Zoom Video Conferencing Clone (Intermediate) using setState / Stream and Firebase Auth + Firestore + Jitsi Meet."
+      "short_description": "Build Zoom Video Conferencing Clone (Intermediate) using setState / Stream and Firebase Auth + Firestore + Jitsi Meet.",
+      "learning_objectives": [
+        "Architect and build Zoom Video Conferencing Clone using setState / Stream state management.",
+        "Integrate Firebase Auth + Firestore + Jitsi Meet cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with setState / Stream"
+      ],
+      "expected_outcome": "A working Intermediate-level Flutter portfolio project (Zoom Video Conferencing Clone) with clean code and milestones verified."
     },
     {
       "id": "proj-5",
@@ -2723,7 +2795,16 @@
         "Real-time 3x3 board & win/draw logic"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=Aut-wfXacXg",
-      "short_description": "Build Multiplayer TicTacToe Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB."
+      "short_description": "Build Multiplayer TicTacToe Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB.",
+      "learning_objectives": [
+        "Architect and build Multiplayer TicTacToe Game using Provider state management.",
+        "Integrate Node.js + Express + Socket.io + MongoDB cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with Provider"
+      ],
+      "expected_outcome": "A working Intermediate-level Flutter portfolio project (Multiplayer TicTacToe Game) with clean code and milestones verified."
     },
     {
       "id": "proj-6",
@@ -2743,7 +2824,16 @@
         "WPM calculation & leaderboard"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=DabC5B508tQ",
-      "short_description": "Build Multiplayer TypeRacer Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB."
+      "short_description": "Build Multiplayer TypeRacer Game (Intermediate) using Provider and Node.js + Express + Socket.io + MongoDB.",
+      "learning_objectives": [
+        "Architect and build Multiplayer TypeRacer Game using Provider state management.",
+        "Integrate Node.js + Express + Socket.io + MongoDB cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with Provider"
+      ],
+      "expected_outcome": "A working Intermediate-level Flutter portfolio project (Multiplayer TypeRacer Game) with clean code and milestones verified."
     },
     {
       "id": "proj-7",
@@ -2763,7 +2853,16 @@
         "Likes animation, comments, search & follow"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=BBccK1zTgxw",
-      "short_description": "Build Instagram Clone (Android, iOS, Web) (Intermediate) using Provider and Firebase Auth + Firestore + Storage."
+      "short_description": "Build Instagram Clone (Android, iOS, Web) (Intermediate) using Provider and Firebase Auth + Firestore + Storage.",
+      "learning_objectives": [
+        "Architect and build Instagram Clone (Android, iOS, Web) using Provider state management.",
+        "Integrate Firebase Auth + Firestore + Storage cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with Provider"
+      ],
+      "expected_outcome": "A working Intermediate-level Flutter portfolio project (Instagram Clone (Android, iOS, Web)) with clean code and milestones verified."
     },
     {
       "id": "proj-8",
@@ -2783,7 +2882,16 @@
         "Likes, comments & profile screen"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=4E4V9F3cbp4",
-      "short_description": "Build TikTok Video App Clone (Intermediate) using GetX and Firebase Auth + Firestore + Storage."
+      "short_description": "Build TikTok Video App Clone (Intermediate) using GetX and Firebase Auth + Firestore + Storage.",
+      "learning_objectives": [
+        "Architect and build TikTok Video App Clone using GetX state management.",
+        "Integrate Firebase Auth + Firestore + Storage cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 5 core concepts",
+        "Familiarity with GetX"
+      ],
+      "expected_outcome": "A working Intermediate-level Flutter portfolio project (TikTok Video App Clone) with clean code and milestones verified."
     },
     {
       "id": "proj-9",
@@ -2803,7 +2911,16 @@
         "get_it DI & Hive offline blog caching"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=ELFORM9fmss",
-      "short_description": "Build Clean Architecture Blog App (Offline Cache) (Advanced) using BLoC / Cubit and Supabase (PostgreSQL) + Hive + get_it."
+      "short_description": "Build Clean Architecture Blog App (Offline Cache) (Advanced) using BLoC / Cubit and Supabase (PostgreSQL) + Hive + get_it.",
+      "learning_objectives": [
+        "Architect and build Clean Architecture Blog App (Offline Cache) using BLoC / Cubit state management.",
+        "Integrate Supabase (PostgreSQL) + Hive + get_it cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 6 core concepts",
+        "Familiarity with BLoC / Cubit"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Clean Architecture Blog App (Offline Cache)) with clean code and milestones verified."
     },
     {
       "id": "proj-10",
@@ -2823,7 +2940,16 @@
         "Favorites & local Hive recently-played cache"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=CWvlOU2Y3Ik",
-      "short_description": "Build Spotify Music Streaming Clone (MVVM) (Advanced) using Riverpod (Gen) and Python FastAPI + PostgreSQL + Hive."
+      "short_description": "Build Spotify Music Streaming Clone (MVVM) (Advanced) using Riverpod (Gen) and Python FastAPI + PostgreSQL + Hive.",
+      "learning_objectives": [
+        "Architect and build Spotify Music Streaming Clone (MVVM) using Riverpod (Gen) state management.",
+        "Integrate Python FastAPI + PostgreSQL + Hive cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 6 core concepts",
+        "Familiarity with Riverpod (Gen)"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Spotify Music Streaming Clone (MVVM)) with clean code and milestones verified."
     },
     {
       "id": "proj-11",
@@ -2843,7 +2969,16 @@
         "Connectivity-aware background auto-sync"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=Ulhn_Pp5bMo",
-      "short_description": "Build Offline-First Task Manager (Auto-Sync) (Advanced) using BLoC / Cubit and Node + TypeScript + Docker + PostgreSQL + SQLite."
+      "short_description": "Build Offline-First Task Manager (Auto-Sync) (Advanced) using BLoC / Cubit and Node + TypeScript + Docker + PostgreSQL + SQLite.",
+      "learning_objectives": [
+        "Architect and build Offline-First Task Manager (Auto-Sync) using BLoC / Cubit state management.",
+        "Integrate Node + TypeScript + Docker + PostgreSQL + SQLite cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 7 core concepts",
+        "Familiarity with BLoC / Cubit"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Offline-First Task Manager (Auto-Sync)) with clean code and milestones verified."
     },
     {
       "id": "proj-12",
@@ -2863,7 +2998,16 @@
         "Socket.io real-time collaborative editing & auto-save"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=W6vAQdzLcu4",
-      "short_description": "Build Google Docs Real-Time Collaborative Clone (Advanced) using Riverpod and Node.js + Express + Socket.io + MongoDB + JWT."
+      "short_description": "Build Google Docs Real-Time Collaborative Clone (Advanced) using Riverpod and Node.js + Express + Socket.io + MongoDB + JWT.",
+      "learning_objectives": [
+        "Architect and build Google Docs Real-Time Collaborative Clone using Riverpod state management.",
+        "Integrate Node.js + Express + Socket.io + MongoDB + JWT cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with Riverpod"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Google Docs Real-Time Collaborative Clone) with clean code and milestones verified."
     },
     {
       "id": "proj-13",
@@ -2883,7 +3027,16 @@
         "Realtime retweets, replies & notifications"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=XnxZLhtkFeg",
-      "short_description": "Build Twitter / X Clone (Advanced) using Riverpod and Appwrite (Auth, DB, Storage, Realtime) + Docker."
+      "short_description": "Build Twitter / X Clone (Advanced) using Riverpod and Appwrite (Auth, DB, Storage, Realtime) + Docker.",
+      "learning_objectives": [
+        "Architect and build Twitter / X Clone using Riverpod state management.",
+        "Integrate Appwrite (Auth, DB, Storage, Realtime) + Docker cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with Riverpod"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Twitter / X Clone) with clean code and milestones verified."
     },
     {
       "id": "proj-14",
@@ -2903,7 +3056,16 @@
         "Moderator tools & responsive Web UI"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=B8Sx7wGiY-s",
-      "short_description": "Build Reddit Responsive Social Clone (Advanced) using Riverpod 2.0 and Firebase Auth + Firestore + Storage."
+      "short_description": "Build Reddit Responsive Social Clone (Advanced) using Riverpod 2.0 and Firebase Auth + Firestore + Storage.",
+      "learning_objectives": [
+        "Architect and build Reddit Responsive Social Clone using Riverpod 2.0 state management.",
+        "Integrate Firebase Auth + Firestore + Storage cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with Riverpod 2.0"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Reddit Responsive Social Clone) with clean code and milestones verified."
     },
     {
       "id": "proj-15",
@@ -2923,7 +3085,16 @@
         "Video calling integration"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=yqwfP2vXWJQ",
-      "short_description": "Build Full-Stack WhatsApp Chat & Calling App (Advanced) using Riverpod 2.0 and Firebase Phone Auth + Firestore + Storage."
+      "short_description": "Build Full-Stack WhatsApp Chat & Calling App (Advanced) using Riverpod 2.0 and Firebase Phone Auth + Firestore + Storage.",
+      "learning_objectives": [
+        "Architect and build Full-Stack WhatsApp Chat & Calling App using Riverpod 2.0 state management.",
+        "Integrate Firebase Phone Auth + Firestore + Storage cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with Riverpod 2.0"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Full-Stack WhatsApp Chat & Calling App) with clean code and milestones verified."
     },
     {
       "id": "proj-16",
@@ -2943,7 +3114,16 @@
         "Admin panel with order status & sales charts"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=O3nmP-lZAdg",
-      "short_description": "Build Amazon E-Commerce Clone + Admin Panel (Advanced) using Provider and Node.js + Express + MongoDB + GPay/Apple Pay."
+      "short_description": "Build Amazon E-Commerce Clone + Admin Panel (Advanced) using Provider and Node.js + Express + MongoDB + GPay/Apple Pay.",
+      "learning_objectives": [
+        "Architect and build Amazon E-Commerce Clone + Admin Panel using Provider state management.",
+        "Integrate Node.js + Express + MongoDB + GPay/Apple Pay cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with Provider"
+      ],
+      "expected_outcome": "A working Advanced-level Flutter portfolio project (Amazon E-Commerce Clone + Admin Panel) with clean code and milestones verified."
     },
     {
       "id": "proj-17",
@@ -2963,7 +3143,16 @@
         "Flutter BLoC adaptive video streaming client"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=_88Uvrvp3UM",
-      "short_description": "Build YouTube Video Streaming System Design App (Expert) using BLoC and AWS (Cognito, S3, SQS) + FastAPI + Docker + Redis + Postgres."
+      "short_description": "Build YouTube Video Streaming System Design App (Expert) using BLoC and AWS (Cognito, S3, SQS) + FastAPI + Docker + Redis + Postgres.",
+      "learning_objectives": [
+        "Architect and build YouTube Video Streaming System Design App using BLoC state management.",
+        "Integrate AWS (Cognito, S3, SQS) + FastAPI + Docker + Redis + Postgres cleanly into a responsive Flutter client."
+      ],
+      "prerequisites": [
+        "Module 8 core concepts",
+        "Familiarity with BLoC"
+      ],
+      "expected_outcome": "A working Expert-level Flutter portfolio project (YouTube Video Streaming System Design App) with clean code and milestones verified."
     }
   ],
   "assessments": {
@@ -3043,7 +3232,7 @@
           "id": "m2-q1",
           "type": "scenario",
           "concept": "LayoutBuilder vs MediaQuery",
-          "prompt": "You are building a reusable card widget that may sit inside a narrow sidebar or a wide main pane. Which widget gives the parent’s exact available width?",
+          "prompt": "You are building a reusable card widget that may sit inside a narrow sidebar or a wide main pane. Which widget gives the parent\u2019s exact available width?",
           "options": [
             "LayoutBuilder",
             "MediaQuery.sizeOf(context)",
@@ -3111,7 +3300,7 @@
           "id": "m3-q1",
           "type": "mcq",
           "concept": "InheritedWidget",
-          "prompt": "Under the hood, which core Flutter widget powers Provider’s O(1) tree lookup?",
+          "prompt": "Under the hood, which core Flutter widget powers Provider\u2019s O(1) tree lookup?",
           "options": [
             "InheritedWidget",
             "StreamBuilder",
@@ -3363,7 +3552,7 @@
           "id": "m6-q5",
           "type": "mcq",
           "concept": "MVVM",
-          "prompt": "In Feature-First MVVM with FastAPI and Riverpod, what is the ViewModel’s primary role?",
+          "prompt": "In Feature-First MVVM with FastAPI and Riverpod, what is the ViewModel\u2019s primary role?",
           "options": [
             "Hold UI state and coordinate repository calls for the View",
             "Define PostgreSQL SQL triggers",

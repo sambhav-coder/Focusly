@@ -20,10 +20,104 @@
   let loaded = false;
   let activeYtPlayer = null;
   let segmentMonitor = null;
+  let ytApiPromise = null;
+  let pdfJsPromise = null;
+  let activePdfToken = 0;
 
   function cleanupPlayer() {
+    activePdfToken++;
     if (segmentMonitor) { clearInterval(segmentMonitor); segmentMonitor = null; }
     if (activeYtPlayer) { try { activeYtPlayer.destroy(); } catch (_) {} activeYtPlayer = null; }
+  }
+
+  function ensureYouTubeAPI() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined' || !document.createElement) return reject(new Error('No browser DOM'));
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prev === 'function') try { prev(); } catch (_) {}
+        resolve(window.YT);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = function () { reject(new Error('Failed to load YouTube IFrame API')); };
+      document.head.appendChild(tag);
+    });
+    return ytApiPromise;
+  }
+
+  function ensurePdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsPromise) return pdfJsPromise;
+    pdfJsPromise = new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined' || !document.createElement) return reject(new Error('No browser DOM'));
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        } else {
+          reject(new Error('PDF.js failed to initialize'));
+        }
+      };
+      s.onerror = function () { reject(new Error('Failed to load PDF.js')); };
+      document.head.appendChild(s);
+    });
+    return pdfJsPromise;
+  }
+
+  async function mountSharedYouTubePlayer(hostId, opts) {
+    cleanupPlayer();
+    const YT = await ensureYouTubeAPI();
+    const start = Number(opts.startSeconds) || 0;
+    const end = (opts.verified && Number(opts.endSeconds) > start) ? Number(opts.endSeconds) : null;
+    let done = false, lastGuard = 0;
+
+    function guard() {
+      if (!activeYtPlayer || typeof activeYtPlayer.getCurrentTime !== 'function') return;
+      const st = activeYtPlayer.getPlayerState();
+      if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.PAUSED && st !== YT.PlayerState.BUFFERING) return;
+      const cur = activeYtPlayer.getCurrentTime(), now = Date.now();
+      if (end && start > 0 && cur < start - 0.5 && now - lastGuard > 450) {
+        lastGuard = now; activeYtPlayer.seekTo(start, true); return;
+      }
+      if (end && cur >= end - 0.15) {
+        activeYtPlayer.pauseVideo();
+        if (cur > end + 0.5 && now - lastGuard > 450) { lastGuard = now; activeYtPlayer.seekTo(end, true); }
+        if (!done && opts.onSegmentComplete) { done = true; opts.onSegmentComplete(); }
+      }
+    }
+
+    activeYtPlayer = new YT.Player(hostId, {
+      videoId: opts.videoId,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: { start: start, rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: function (ev) {
+          if (start > 0) try { ev.target.seekTo(start, true); } catch (_) {}
+          if (end) segmentMonitor = setInterval(guard, 250);
+        },
+        onStateChange: guard,
+        onError: function (ev) {
+          if (opts.onError) opts.onError(ev.data);
+        }
+      }
+    });
+
+    return {
+      replay: function () {
+        done = false;
+        if (activeYtPlayer && typeof activeYtPlayer.seekTo === 'function') {
+          activeYtPlayer.seekTo(start, true);
+          activeYtPlayer.playVideo();
+        }
+      }
+    };
   }
 
   function esc(s) {
@@ -379,29 +473,20 @@
   };
 
   /* ==============================================================
-     3. THEORY EXPERIENCE (/flutter/theory/<id>)
+     3. THEORY EXPERIENCE — IN-APP PDF READER (/flutter/theory/<id>)
      ============================================================== */
   FL.renderTheory = async function (container, topicId) {
     cleanupPlayer();
-    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Theory…</p></section>';
+    const myToken = ++activePdfToken;
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Topic PDF…</p></section>';
     try {
       const [catalog, data] = await Promise.all([loadCatalog(), ensureLoaded()]);
       const found = findSubtopic(catalog, topicId);
       if (!found) throw new Error('Subtopic not found.');
       const { mod, sec, topic } = found;
       const th = topic.theory;
+      const pdfUrl = '/' + (topic.theory_pdf || ('assets/pdfs/flutter/' + topic.id + '.pdf'));
       const done = !!(data.records[topic.id] && data.records[topic.id].status === 'completed');
-
-      const docPanelBody = th.embeddable
-        ? '<div class="fl-doc-iframe-wrap"><iframe src="' + esc(th.doc_url) + '" title="Official Flutter Documentation" loading="lazy"></iframe></div>'
-        : '<div class="fl-doc-blocked">' +
-          '  <span class="dsa-eyebrow">EMBEDDING RESTRICTED BY SOURCE SITE</span>' +
-          '  <p>The official site (<code>' + esc(new URL(th.doc_url).hostname) + '</code>) sends <code>X-Frame-Options: DENY</code>, so Focusly respects its security header instead of bypassing it. Read the full Focusly Educational Guide below or open the official page in a new tab.</p>' +
-          '  <a class="btn btn--primary" href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer">Open Official Documentation ↗</a>' +
-          '</div>';
-
-      const adv = (th.advantages_limitations && th.advantages_limitations.advantages) || [];
-      const lim = (th.advantages_limitations && th.advantages_limitations.limitations) || [];
 
       container.innerHTML =
         '<section class="dsa-shell fl-theory-page">' +
@@ -410,49 +495,94 @@
         '    <button type="button" class="btn btn--mini btn--primary" id="fl-th-room">Open Learning Room (Video &amp; Notes) →</button>' +
         '    <button type="button" class="btn btn--mini" id="fl-th-complete">' + (done ? 'Completed ✓ (Undo)' : 'Mark Topic Completed ✓') + '</button>' +
         '  </div>' +
-        '  <section class="fl-doc-reader" id="fl-doc-reader">' +
+        '  <section class="fl-doc-reader fl-pdf-reader" id="fl-doc-reader">' +
         '    <div class="fl-doc-toolbar">' +
-        '      <div><span class="dsa-eyebrow">' + (th.embeddable ? 'EMBEDDED OFFICIAL DOCUMENTATION (docs.flutter.dev)' : 'OFFICIAL DOCUMENTATION REFERENCE') + '</span><strong>' + esc(topic.title) + '</strong></div>' +
+        '      <div><span class="dsa-eyebrow">IN-APP TOPIC THEORY PDF · ' + esc(sec.title.toUpperCase()) + '</span><strong>' + esc(topic.title) + '</strong></div>' +
         '      <div class="fl-doc-controls">' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-prev">◀ Prev</button>' +
+        '        <span class="fl-pdf-page-ind" id="fl-pdf-page-ind">Page 1 / …</span>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-next">Next ▶</button>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-zout">−</button>' +
+        '        <span class="fl-pdf-zoom-ind" id="fl-pdf-zoom-ind">115%</span>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-zin">+</button>' +
         '        <button type="button" class="btn btn--mini" id="fl-doc-min">Minimize</button>' +
-        '        <button type="button" class="btn btn--mini" id="fl-doc-exp">Expand</button>' +
-        '        <a class="btn btn--mini btn--primary" href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer">Open Official Docs ↗</a>' +
+        '        <button type="button" class="btn btn--mini btn--primary" id="fl-doc-exp">Fullscreen</button>' +
         '      </div>' +
         '    </div>' +
-        '    <div class="fl-doc-body" id="fl-doc-body">' + docPanelBody + '</div>' +
+        '    <div class="fl-doc-body fl-pdf-scroll" id="fl-pdf-scroll">' +
+        '      <p class="dsa-loading" id="fl-pdf-status" style="margin:24px auto;text-align:center">Rendering PDF pages…</p>' +
+        '      <div class="fl-pdf-pages" id="fl-pdf-pages"></div>' +
+        '    </div>' +
+        '    <div class="fl-pdf-footer">' +
+        '      <span>Official Reference:</span>' +
+        '      <a href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer" style="color:#60a5fa">' + esc(th.doc_url) + ' ↗</a>' +
+        '    </div>' +
         '  </section>' +
-        '  <article class="dsa-info-card fl-theory-card" style="margin-top:18px">' +
-        '    <span class="dsa-eyebrow">FOCUSLY EDUCATIONAL GUIDE (AUTHORED FROM OFFICIAL DOCS) · EXCEL STEP #' + topic.excelStep + '</span>' +
-        '    <h1 class="dsa-title">' + esc(topic.title) + '</h1>' +
-        '    <h3>1. Introduction</h3><p>' + esc(th.introduction) + '</p>' +
-        '    <h3>2. Definition</h3><p>' + esc(th.definition) + '</p>' +
-        '    <h3>3. Detailed Explanation</h3><p>' + esc(th.detailed_explanation) + '</p>' +
-        '    <h3>4. Important Concepts &amp; Terminology</h3><ul>' + (th.important_concepts || []).map(function (x) { return '<li><b>' + esc(x.term) + ':</b> ' + esc(x.def) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>5. Syntax</h3><pre class="fl-code-block"><code>' + esc(th.syntax) + '</code></pre>' +
-        '    <h3>6. Code Example</h3><pre class="fl-code-block"><code>' + esc(th.code_example) + '</code></pre>' +
-        '    <h3>7. Line-by-Line Explanation</h3><p>' + esc(th.line_by_line) + '</p>' +
-        '    <h3>8. Practical Examples &amp; Real-World Applications</h3><ul>' + (th.practical_examples || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>9. How It Works Internally</h3><p>' + esc(th.internals) + '</p>' +
-        '    <h3>10. Advantages &amp; Limitations</h3><ul>' + adv.map(function (a) { return '<li><b>Advantage:</b> ' + esc(a) + '</li>'; }).join('') + lim.map(function (l) { return '<li><b>Limitation:</b> ' + esc(l) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>11. Common Mistakes</h3><ul>' + (th.common_mistakes || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>12. Best Practices</h3><ul>' + (th.best_practices || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-        '    <h3>13. Summary</h3><p>' + esc(th.summary) + '</p>' +
-        '    <h3>14. Official Documentation Reference</h3><p><a href="' + esc(th.doc_url) + '" target="_blank" rel="noopener noreferrer" style="color:#60a5fa">' + esc(th.doc_url) + ' ↗</a></p>' +
-        '  </article>' +
         '</section>';
 
       const reader = container.querySelector('#fl-doc-reader');
       const minBtn = container.querySelector('#fl-doc-min');
       const expBtn = container.querySelector('#fl-doc-exp');
+      const pagesHost = container.querySelector('#fl-pdf-pages');
+      const scrollBox = container.querySelector('#fl-pdf-scroll');
+      const pageInd = container.querySelector('#fl-pdf-page-ind');
+      const zoomInd = container.querySelector('#fl-pdf-zoom-ind');
+      const statusEl = container.querySelector('#fl-pdf-status');
+
       let mode = 'normal';
+      let pdfDoc = null;
+      let currentPage = 1;
+      let totalPages = 1;
+      let scale = 1.15;
+
       function syncMode() {
         reader.classList.toggle('is-minimized', mode === 'minimized');
         reader.classList.toggle('is-expanded', mode === 'expanded');
         minBtn.textContent = mode === 'minimized' ? 'Restore' : 'Minimize';
-        expBtn.textContent = mode === 'expanded' ? 'Normal' : 'Expand';
+        expBtn.textContent = mode === 'expanded' ? 'Normal' : 'Fullscreen';
       }
       minBtn.addEventListener('click', function () { mode = (mode === 'minimized') ? 'normal' : 'minimized'; syncMode(); });
       expBtn.addEventListener('click', function () { mode = (mode === 'expanded') ? 'normal' : 'expanded'; syncMode(); });
+
+      async function renderAllPages() {
+        if (!pdfDoc || myToken !== activePdfToken) return;
+        pagesHost.innerHTML = '';
+        if (zoomInd) zoomInd.textContent = Math.round(scale * 100) + '%';
+        if (pageInd) pageInd.textContent = 'Page ' + currentPage + ' / ' + totalPages;
+        for (let p = 1; p <= totalPages; p++) {
+          if (myToken !== activePdfToken) return;
+          const page = await pdfDoc.getPage(p);
+          const vp = page.getViewport({ scale: scale });
+          const canvas = document.createElement('canvas');
+          canvas.className = 'fl-pdf-canvas';
+          canvas.setAttribute('data-page-num', String(p));
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          pagesHost.appendChild(canvas);
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        }
+        if (statusEl) statusEl.hidden = true;
+      }
+
+      function jumpToPage(p) {
+        currentPage = Math.max(1, Math.min(totalPages, p));
+        if (pageInd) pageInd.textContent = 'Page ' + currentPage + ' / ' + totalPages;
+        const target = pagesHost.querySelector('[data-page-num="' + currentPage + '"]');
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      container.querySelector('#fl-pdf-prev').addEventListener('click', function () { jumpToPage(currentPage - 1); });
+      container.querySelector('#fl-pdf-next').addEventListener('click', function () { jumpToPage(currentPage + 1); });
+      container.querySelector('#fl-pdf-zout').addEventListener('click', function () { scale = Math.max(0.7, +(scale - 0.15).toFixed(2)); renderAllPages(); });
+      container.querySelector('#fl-pdf-zin').addEventListener('click', function () { scale = Math.min(2.2, +(scale + 0.15).toFixed(2)); renderAllPages(); });
+      scrollBox.addEventListener('scroll', function () {
+        const canvases = pagesHost.querySelectorAll('.fl-pdf-canvas');
+        const top = scrollBox.scrollTop + 40;
+        for (let i = 0; i < canvases.length; i++) {
+          if (canvases[i].offsetTop <= top) currentPage = i + 1;
+        }
+        if (pageInd) pageInd.textContent = 'Page ' + currentPage + ' / ' + totalPages;
+      });
 
       container.querySelector('#fl-th-back').addEventListener('click', function () { navTo('/flutter/module/' + mod.slug); });
       container.querySelector('#fl-th-room').addEventListener('click', function () { navTo('/flutter/room/' + topic.id); });
@@ -461,6 +591,20 @@
         const next = cur === 'completed' ? 'not_started' : 'completed';
         const res = await setTopicStatus(topic, mod, next);
         if (res && res.ok) e.target.textContent = next === 'completed' ? 'Completed ✓ (Undo)' : 'Mark Topic Completed ✓';
+      });
+
+      // Load and render Topic PDF starting at Page 1
+      ensurePdfJs().then(function (pdfjsLib) {
+        if (myToken !== activePdfToken) return null;
+        return pdfjsLib.getDocument(pdfUrl).promise;
+      }).then(function (doc) {
+        if (!doc || myToken !== activePdfToken) return;
+        pdfDoc = doc;
+        totalPages = doc.numPages;
+        currentPage = 1;
+        return renderAllPages();
+      }).catch(function (err) {
+        if (statusEl) statusEl.textContent = 'PDF viewer unavailable (' + (err && err.message ? err.message : 'error') + ').';
       });
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
@@ -565,69 +709,45 @@
       container.querySelector('#fl-notes-save').addEventListener('click', function () { clearTimeout(saveTimer); saveNotes(ta.value); });
       container.querySelector('#fl-notes-del').addEventListener('click', function () { clearTimeout(saveTimer); ta.value = ''; saveNotes(''); });
 
-      // YouTube IFrame API with verified start/end enforcement
-      function initYt() {
-        if (!(window.YT && window.YT.Player)) return;
-        const start = Number(vid.startSeconds) || 0;
-        const end = (vid.verified && Number(vid.endSeconds) > start) ? Number(vid.endSeconds) : null;
-        let done = false, lastGuard = 0;
-
-        function guard() {
-          if (!activeYtPlayer || typeof activeYtPlayer.getCurrentTime !== 'function') return;
-          const st = activeYtPlayer.getPlayerState();
-          if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.PAUSED && st !== YT.PlayerState.BUFFERING) return;
-          const cur = activeYtPlayer.getCurrentTime(), now = Date.now();
-          if (end && start > 0 && cur < start - 0.5 && now - lastGuard > 450) {
-            lastGuard = now; activeYtPlayer.seekTo(start, true); return;
-          }
-          if (end && cur >= end - 0.15) {
-            activeYtPlayer.pauseVideo();
-            if (cur > end + 0.5 && now - lastGuard > 450) { lastGuard = now; activeYtPlayer.seekTo(end, true); }
-            if (!done) { done = true; container.querySelector('#fl-seg-overlay').hidden = false; }
-          }
+      // Shared YouTube IFrame API player with verified start/end enforcement
+      mountSharedYouTubePlayer('fl-yt-host', {
+        videoId: vid.video_id,
+        startSeconds: vid.startSeconds,
+        endSeconds: vid.endSeconds,
+        verified: vid.verified,
+        onSegmentComplete: function () {
+          const ov = container.querySelector('#fl-seg-overlay');
+          if (ov) ov.hidden = false;
         }
-
-        activeYtPlayer = new YT.Player('fl-yt-host', {
-          videoId: vid.video_id,
-          host: 'https://www.youtube-nocookie.com',
-          playerVars: { start: start, rel: 0, modestbranding: 1, playsinline: 1 },
-          events: {
-            onReady: function (ev) {
-              if (start > 0) try { ev.target.seekTo(start, true); } catch (_) {}
-              if (end) segmentMonitor = setInterval(guard, 250);
-            },
-            onStateChange: guard
-          }
-        });
-        container.querySelector('#fl-seg-replay').onclick = function () {
-          done = false; container.querySelector('#fl-seg-overlay').hidden = true;
-          activeYtPlayer.seekTo(start, true); activeYtPlayer.playVideo();
-        };
-      }
-
-      if (window.YT && window.YT.Player) initYt();
-      else {
-        const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; tag.async = true;
-        window.onYouTubeIframeAPIReady = initYt;
-        document.head.appendChild(tag);
-      }
+      }).then(function (ctrl) {
+        const rep = container.querySelector('#fl-seg-replay');
+        if (rep && ctrl) {
+          rep.onclick = function () {
+            const ov = container.querySelector('#fl-seg-overlay');
+            if (ov) ov.hidden = true;
+            ctrl.replay();
+          };
+        }
+      }).catch(function () {});
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
     }
   };
 
   /* ==============================================================
-     5. PROJECT LEARNING PAGE (/flutter/project/<id>)
+     5. PROJECT LEARNING ROOM (/flutter/project/<id>)
      ============================================================== */
   FL.renderProject = async function (container, projId) {
     cleanupPlayer();
-    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Project…</p></section>';
+    container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Opening Project Learning Room…</p></section>';
     try {
       const [catalog, data] = await Promise.all([loadCatalog(), ensureLoaded()]);
       const proj = catalog.projects.find(function (p) { return p.id === projId; });
       if (!proj) throw new Error('Project not found.');
       const mod = catalog.modules.find(function (m) { return m.order === proj.moduleOrder; });
       const cur = (data.state.projects && data.state.projects[proj.id]) || { completed: false, milestones: {}, githubUrl: '', notes: '' };
+      let isFullscreen = false;
+      let saveTimer = null;
 
       const milesHtml = proj.milestones.map(function (mTitle, idx) {
         const checked = !!(cur.milestones && cur.milestones[idx]);
@@ -635,28 +755,51 @@
       }).join('');
 
       container.innerHTML =
-        '<section class="dsa-shell">' +
+        '<section class="dsa-shell dsa-room-page">' +
         '  <div class="dsa-room-breadcrumb">' +
-        '    <button type="button" class="dsa-back-btn" id="fl-pr-back">← Flutter Track</button>' +
+        '    <button type="button" class="dsa-back-btn" id="fl-pr-back">← All 17 Projects</button>' +
         (mod ? '<button type="button" class="dsa-back-btn" id="fl-pr-mod">Open ' + esc(mod.name) + '</button>' : '') +
         '  </div>' +
-        '  <div class="dsa-info-card">' +
-        '    <span class="dsa-eyebrow">PROJECT #' + proj.num + ' · EXCEL STEP #' + proj.step + ' · ' + esc(proj.difficulty.toUpperCase()) + '</span>' +
-        '    <h1 class="dsa-title">' + esc(proj.name) + '</h1>' +
-        '    <p class="dsa-subtitle">State Management: <b>' + esc(proj.stateMgmt) + '</b> · Backend: <b>' + esc(proj.backend) + '</b> · Duration: <b>' + proj.durationHrs + ' hrs</b></p>' +
-        '    <div class="dsa-room-links" style="margin-top:14px">' +
-        '      <a class="btn btn--primary" href="' + esc(proj.youtubeUrl) + '" target="_blank" rel="noopener noreferrer">Watch Tutorial on YouTube ↗</a>' +
-        '      <button type="button" class="btn btn--mini" id="fl-pr-complete">' + (cur.completed ? 'Project Completed ✓ (Undo)' : 'Mark Project Completed ✓') + '</button>' +
+        '  <div class="dsa-room-split">' +
+        '    <div class="dsa-room-left">' +
+        '      <div class="dsa-player-card" id="fl-pr-player-card">' +
+        '        <div class="dsa-player-toolbar">' +
+        '          <div><span class="dsa-inst-badge">Rivaan Ranawat</span><span class="dsa-vid-title">' + esc(proj.name) + ' (' + proj.durationHrs + ' hrs)</span></div>' +
+        '          <button type="button" class="btn btn--mini" id="fl-pr-fs">Fullscreen Mode</button>' +
+        '        </div>' +
+        '        <div class="dsa-iframe-wrap">' +
+        '          <div id="fl-pr-yt-host"></div>' +
+        '          <div class="dsa-seg-error" id="fl-pr-yt-err" hidden>' +
+        '            <p id="fl-pr-yt-err-msg">Video cannot be embedded here.</p>' +
+        '            <a href="' + esc(proj.youtubeUrl) + '" class="btn btn--mini" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>' +
+        '          </div>' +
+        '        </div>' +
+        '      </div>' +
+        '      <div class="dsa-info-card">' +
+        '        <span class="dsa-eyebrow">PROJECT #' + proj.num + ' · EXCEL STEP #' + proj.step + ' · ' + esc(proj.difficulty.toUpperCase()) + '</span>' +
+        '        <h1 class="dsa-title">' + esc(proj.name) + '</h1>' +
+        '        <p class="dsa-room-desc">' + esc(proj.short_description || '') + '</p>' +
+        '        <p class="dsa-subtitle"><b>Technologies:</b> ' + esc(proj.stateMgmt) + ' · ' + esc(proj.backend) + '</p>' +
+        (proj.learning_objectives ? '<p class="dsa-subtitle" style="margin-top:8px"><b>Learning Objectives:</b> ' + esc(proj.learning_objectives.join(' ')) + '</p>' : '') +
+        (proj.prerequisites ? '<p class="dsa-subtitle" style="margin-top:6px"><b>Prerequisites:</b> ' + esc(proj.prerequisites.join(' · ')) + '</p>' : '') +
+        (proj.expected_outcome ? '<p class="dsa-subtitle" style="margin-top:6px"><b>Expected Outcome:</b> ' + esc(proj.expected_outcome) + '</p>' : '') +
+        '        <div class="dsa-room-links" style="margin-top:14px">' +
+        '          <button type="button" class="btn btn--primary" id="fl-pr-complete">' + (cur.completed ? 'Project Completed ✓ (Undo)' : 'Mark Project Completed ✓') + '</button>' +
+        '        </div>' +
+        '      </div>' +
+        '      <section class="dsa-subsection"><header class="dsa-sub-head"><h2>Implementation Steps &amp; Milestones</h2></header><ul class="dsa-item-list" id="fl-ms-list">' + milesHtml + '</ul></section>' +
         '    </div>' +
-        '  </div>' +
-        '  <div class="dsa-room-split" style="margin-top:18px">' +
-        '    <section class="dsa-subsection"><header class="dsa-sub-head"><h2>Development Milestones</h2></header><ul class="dsa-item-list" id="fl-ms-list">' + milesHtml + '</ul></section>' +
-        '    <aside class="dsa-notes-card">' +
-        '      <span class="dsa-eyebrow">PORTFOLIO REPO &amp; NOTES</span>' +
-        '      <label class="field"><span class="field__label">Personal GitHub Repo URL</span><input type="url" id="fl-pr-gh" value="' + esc(cur.githubUrl || '') + '" placeholder="https://github.com/username/project" /></label>' +
-        '      <textarea id="fl-pr-notes" class="dsa-notes-textarea" style="min-height:180px;margin-top:10px" placeholder="Architecture decisions, bugs solved, and deployment notes…">' + esc(cur.notes || '') + '</textarea>' +
-        '      <div class="dsa-notes-actions"><button type="button" class="btn btn--primary" id="fl-pr-save">Save Project Progress</button><span id="fl-pr-status" class="dsa-notes-status">Ready</span></div>' +
-        '    </aside>' +
+        '    <div class="dsa-room-right">' +
+        '      <aside class="dsa-notes-card">' +
+        '        <div class="dsa-notes-head"><div><span class="dsa-eyebrow">PROJECT NOTES &amp; PORTFOLIO</span><h2>Personal Notes</h2></div><span id="fl-pr-status" class="dsa-notes-status">' + (cur.notes ? 'Loaded from Supabase' : 'Ready') + '</span></div>' +
+        '        <label class="field" style="margin-bottom:10px"><span class="field__label">Personal GitHub Repo URL</span><input type="url" id="fl-pr-gh" value="' + esc(cur.githubUrl || '') + '" placeholder="https://github.com/username/project" /></label>' +
+        '        <textarea id="fl-pr-notes" class="dsa-notes-textarea" placeholder="Write architecture notes, bugs fixed, commands, and deployment steps…">' + esc(cur.notes || '') + '</textarea>' +
+        '        <div class="dsa-notes-actions">' +
+        '          <button type="button" class="btn btn--primary" id="fl-pr-save">Save Notes</button>' +
+        '          <button type="button" class="btn btn--mini dsa-notes-del" id="fl-pr-del">Delete Notes</button>' +
+        '        </div>' +
+        '      </aside>' +
+        '    </div>' +
         '  </div>' +
         '</section>';
 
@@ -670,9 +813,15 @@
         }
       }
 
-      container.querySelector('#fl-pr-back').addEventListener('click', function () { navTo('/flutter'); });
+      container.querySelector('#fl-pr-back').addEventListener('click', function () { navTo('/flutter/projects'); });
       const modBtn = container.querySelector('#fl-pr-mod');
       if (modBtn && mod) modBtn.addEventListener('click', function () { navTo('/flutter/module/' + mod.slug); });
+
+      container.querySelector('#fl-pr-fs').addEventListener('click', function (e) {
+        isFullscreen = !isFullscreen;
+        container.querySelector('#fl-pr-player-card').classList.toggle('is-fullscreen', isFullscreen);
+        e.target.textContent = isFullscreen ? 'Compact Mode' : 'Fullscreen Mode';
+      });
 
       container.querySelector('#fl-ms-list').addEventListener('click', function (e) {
         const b = e.target.closest('[data-ms-idx]');
@@ -692,10 +841,43 @@
         persistProject(cur);
       });
 
+      const prNotes = container.querySelector('#fl-pr-notes');
+      prNotes.addEventListener('input', function () {
+        const stEl = container.querySelector('#fl-pr-status');
+        if (stEl) stEl.textContent = 'Unsaved…';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          cur.githubUrl = container.querySelector('#fl-pr-gh').value.trim();
+          cur.notes = prNotes.value;
+          persistProject(cur);
+        }, 900);
+      });
+
       container.querySelector('#fl-pr-save').addEventListener('click', function () {
+        clearTimeout(saveTimer);
         cur.githubUrl = container.querySelector('#fl-pr-gh').value.trim();
-        cur.notes = container.querySelector('#fl-pr-notes').value;
+        cur.notes = prNotes.value;
         persistProject(cur);
+      });
+
+      container.querySelector('#fl-pr-del').addEventListener('click', function () {
+        clearTimeout(saveTimer);
+        prNotes.value = '';
+        cur.notes = '';
+        persistProject(cur);
+      });
+
+      mountSharedYouTubePlayer('fl-pr-yt-host', {
+        videoId: proj.videoId,
+        startSeconds: 0,
+        verified: false,
+        onError: function () {
+          const err = container.querySelector('#fl-pr-yt-err');
+          if (err) err.hidden = false;
+        }
+      }).catch(function () {
+        const err = container.querySelector('#fl-pr-yt-err');
+        if (err) err.hidden = false;
       });
     } catch (err) {
       container.innerHTML = '<section class="dsa-shell"><p class="dsa-error">' + esc(err.message) + '</p></section>';
