@@ -6669,48 +6669,6 @@
       "backup_resource": null
     },
     {
-      "id": "java-m18-r3",
-      "source_sheet": "Verified Java Audit (Module 18)",
-      "source_row": 0,
-      "source_type": "audit_verified_addition",
-      "excel_module": "MODULE 18 — TRIES",
-      "excel_subsection": "18.1 Theory",
-      "concept_title": "Trie Implementation and Advanced Operations (Implement Trie II in Java)",
-      "difficulty": "Medium",
-      "mapping_status": "EXACT_MATCH",
-      "confidence": "High",
-      "mapping_explanation": "Full Java implementation of insert, countWordsEqualTo, countWordsStartingWith, and erase (not covered in Apna College One-Shot).",
-      "mapped_dsa_ids": [
-        "a2z-1027"
-      ],
-      "mapped_dsa_titles": [
-        "Trie Implementation and Advanced Operations"
-      ],
-      "primary_resource": {
-        "role": "primary",
-        "creator": "take U forward",
-        "title": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
-        "url": "https://www.youtube.com/watch?v=K5pcpkEMCN0",
-        "videoId": "K5pcpkEMCN0",
-        "playlistId": null,
-        "resourceType": "video",
-        "startSeconds": 0,
-        "endSeconds": 1411,
-        "verifiedStartSeconds": 0,
-        "verifiedEndSeconds": 1411,
-        "timestampGuide": "00:00:00 - 00:23:31",
-        "hasDirectVideoId": true,
-        "verifiedUrl": true,
-        "verifiedTitle": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
-        "verifiedChannel": "take U forward",
-        "isAvailable": true,
-        "isSupplementary": false,
-        "isDuplicateAcrossRows": false,
-        "mappingStatus": "EXACT_MATCH"
-      },
-      "backup_resource": null
-    },
-    {
       "id": "java-m18-r4",
       "source_sheet": "Verified Java Audit (Module 18)",
       "source_row": 0,
@@ -6787,48 +6745,6 @@
         "verifiedUrl": true,
         "verifiedTitle": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
         "verifiedChannel": "ShashCode",
-        "isAvailable": true,
-        "isSupplementary": false,
-        "isDuplicateAcrossRows": false,
-        "mappingStatus": "EXACT_MATCH"
-      },
-      "backup_resource": null
-    },
-    {
-      "id": "java-m18-r9",
-      "source_sheet": "Verified Java Audit (Module 18)",
-      "source_row": 0,
-      "source_type": "audit_verified_addition",
-      "excel_module": "MODULE 18 — TRIES",
-      "excel_subsection": "18.2 Problems",
-      "concept_title": "Maximum Xor with an element from an array (Java)",
-      "difficulty": "Hard",
-      "mapping_status": "EXACT_MATCH",
-      "confidence": "High",
-      "mapping_explanation": "Offline queries + bitwise Trie implementation in Java for LeetCode 1707 (not covered in Apna College One-Shot).",
-      "mapped_dsa_ids": [
-        "a2z-1025"
-      ],
-      "mapped_dsa_titles": [
-        "Maximum Xor with an element from an array"
-      ],
-      "primary_resource": {
-        "role": "primary",
-        "creator": "take U forward",
-        "title": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
-        "url": "https://www.youtube.com/watch?v=Q8LhG9Pi5KM",
-        "videoId": "Q8LhG9Pi5KM",
-        "playlistId": null,
-        "resourceType": "video",
-        "startSeconds": 0,
-        "endSeconds": 1454,
-        "verifiedStartSeconds": 0,
-        "verifiedEndSeconds": 1454,
-        "timestampGuide": "00:00:00 - 00:24:14",
-        "hasDirectVideoId": true,
-        "verifiedUrl": true,
-        "verifiedTitle": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
-        "verifiedChannel": "take U forward",
         "isAvailable": true,
         "isSupplementary": false,
         "isDuplicateAcrossRows": false,
@@ -21306,48 +21222,6 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "Verified and mapped"
         }
-      },
-      {
-        "id": "java-m18-r3",
-        "source_sheet": "Verified Java Audit (Module 18)",
-        "source_row": 0,
-        "source_type": "audit_verified_addition",
-        "excel_module": "MODULE 18 — TRIES",
-        "excel_subsection": "18.1 Theory",
-        "concept_title": "Trie Implementation and Advanced Operations (Implement Trie II in Java)",
-        "difficulty": "Medium",
-        "mapping_status": "EXACT_MATCH",
-        "confidence": "High",
-        "mapping_explanation": "Full Java implementation of insert, countWordsEqualTo, countWordsStartingWith, and erase (not covered in Apna College One-Shot).",
-        "mapped_dsa_ids": [
-          "a2z-1027"
-        ],
-        "mapped_dsa_titles": [
-          "Trie Implementation and Advanced Operations"
-        ],
-        "primary_resource": {
-          "role": "primary",
-          "creator": "take U forward",
-          "title": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
-          "url": "https://www.youtube.com/watch?v=K5pcpkEMCN0",
-          "videoId": "K5pcpkEMCN0",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "endSeconds": 1411,
-          "verifiedStartSeconds": 0,
-          "verifiedEndSeconds": 1411,
-          "timestampGuide": "00:00:00 - 00:23:31",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
-          "verifiedChannel": "take U forward",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "EXACT_MATCH"
-        },
-        "backup_resource": null
       }
     ],
     "a2z-1023": [
@@ -22154,50 +22028,6 @@
           "verifiedUrl": true,
           "verifiedTitle": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
           "verifiedChannel": "ShashCode",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "EXACT_MATCH"
-        },
-        "backup_resource": null
-      }
-    ],
-    "a2z-1025": [
-      {
-        "id": "java-m18-r9",
-        "source_sheet": "Verified Java Audit (Module 18)",
-        "source_row": 0,
-        "source_type": "audit_verified_addition",
-        "excel_module": "MODULE 18 — TRIES",
-        "excel_subsection": "18.2 Problems",
-        "concept_title": "Maximum Xor with an element from an array (Java)",
-        "difficulty": "Hard",
-        "mapping_status": "EXACT_MATCH",
-        "confidence": "High",
-        "mapping_explanation": "Offline queries + bitwise Trie implementation in Java for LeetCode 1707 (not covered in Apna College One-Shot).",
-        "mapped_dsa_ids": [
-          "a2z-1025"
-        ],
-        "mapped_dsa_titles": [
-          "Maximum Xor with an element from an array"
-        ],
-        "primary_resource": {
-          "role": "primary",
-          "creator": "take U forward",
-          "title": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
-          "url": "https://www.youtube.com/watch?v=Q8LhG9Pi5KM",
-          "videoId": "Q8LhG9Pi5KM",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "endSeconds": 1454,
-          "verifiedStartSeconds": 0,
-          "verifiedEndSeconds": 1454,
-          "timestampGuide": "00:00:00 - 00:24:14",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
-          "verifiedChannel": "take U forward",
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,

@@ -687,6 +687,9 @@
         const backup = jEntry && jEntry.backup_resource;
         function classifyJavaResourceState(res) {
           if (!res) return { kind: 'none', playable: false, label: 'None', cls: 'is-pending' };
+          if (/striver|take\s*u\s*forward|raj\s*vikramaditya/i.test((res.creator || '') + ' ' + (res.verifiedChannel || ''))) {
+            return { kind: 'excluded_striver', playable: false, label: 'Striver A2Z Resource (See Striver A2Z Tab)', cls: 'is-pending' };
+          }
           if (res.isAvailable === false) {
             return { kind: 'unavailable', playable: false, label: 'Video Unavailable on YouTube', cls: 'is-pending' };
           }
