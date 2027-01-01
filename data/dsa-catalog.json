@@ -3769,7 +3769,36 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "LeetCode",
+            "url": "https://leetcode.com/problems/pascals-triangle/",
+            "note": "Exact match on LeetCode (generate first numRows)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/pascals-triangle",
+            "note": "Exact match on OneBy7 (generate first numRows)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "InterviewBit",
+            "url": "https://www.interviewbit.com/problems/pascal-triangle/",
+            "note": "Exact match on InterviewBit (generate first A rows)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "Code360",
+            "url": "https://www.naukri.com/code360/problems/pascal-s-triangle_1089580",
+            "note": "Exact match on Code360 (generate first N rows)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

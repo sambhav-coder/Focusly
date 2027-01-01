@@ -217,6 +217,15 @@ async function check(name, fn) {
     assert.strictEqual(m3p2.resources.platforms[2].url, 'https://www.geeksforgeeks.org/problems/pascal-triangle0652/1');
     assert.strictEqual(m3p2.resources.platforms[2].relation, 'closely_related_alternative');
 
+    // Module 3 Arrays Pascal's Triangle III
+    const m3p3 = c.items.find(i => i.id === 'a2z-32');
+    assert.strictEqual(m3p3.official_source_url, 'https://takeuforward.org/practice/dsa/pascals-triangle-iii');
+    assert.strictEqual(m3p3.resources.platforms.length, 4);
+    assert.strictEqual(m3p3.resources.platforms[0].url, 'https://leetcode.com/problems/pascals-triangle/');
+    assert.strictEqual(m3p3.resources.platforms[1].url, 'https://oneby7.com/dsa/practice/pascals-triangle');
+    assert.strictEqual(m3p3.resources.platforms[2].url, 'https://www.interviewbit.com/problems/pascal-triangle/');
+    assert.strictEqual(m3p3.resources.platforms[3].url, 'https://www.naukri.com/code360/problems/pascal-s-triangle_1089580');
+
     // Module 3 Arrays Intersection of Two Sorted Arrays
     const m3 = c.items.find(i => i.id === 'a2z-45');
     assert.strictEqual(m3.official_source_url, 'https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays');
