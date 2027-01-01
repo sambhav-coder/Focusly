@@ -560,7 +560,13 @@
       .from(AVATAR_BUCKET)
       .upload(objectPath, blobOrFile, { upsert: true, contentType: mime, cacheControl: '3600' });
 
-    if (upErr) return { ok: false, reason: upErr.message || 'Storage upload failed.' };
+    if (upErr) {
+      const msg = String(upErr.message || '');
+      if (/bucket.*not\s*found|nosuchbucket/i.test(msg)) {
+        return { ok: false, reason: 'Avatar bucket "focusly-avatars" does not exist in Supabase yet. Run docs/supabase-focusly-social-migration.sql in Supabase SQL Editor.' };
+      }
+      return { ok: false, reason: msg || 'Storage upload failed.' };
+    }
 
     // Remove old path if extension changed (never touching other users' paths)
     if (prevPath && prevPath !== objectPath && prevPath.indexOf(uid + '/') === 0) {
@@ -710,10 +716,29 @@
     }).eq('user_id', uid);
 
     if (error) {
-      if (/unique|duplicate/i.test(error.message || '')) {
+      const msg = String(error.message || '');
+      if (/unique|duplicate/i.test(msg)) {
         return { ok: false, reason: 'That profile slug is already taken. Please choose another.' };
       }
-      return { ok: false, reason: error.message || 'Could not update public profile settings.' };
+      if (/schema cache|column|PGRST204/i.test(msg)) {
+        // Fallback persistence in focusly.user_settings.ui_state until SQL migration is applied
+        const { data: sRow } = await db().from('user_settings').select('ui_state').eq('user_id', uid).maybeSingle();
+        const uiState = (sRow && sRow.ui_state && typeof sRow.ui_state === 'object') ? { ...sRow.ui_state } : {};
+        uiState.is_public = Boolean(opts.isPublic);
+        uiState.public_slug = cleanSlug;
+        uiState.bio = String(opts.bio || '').trim().slice(0, 240);
+        uiState.show_avatar_public = opts.showAvatar !== false;
+        uiState.show_courses_public = opts.showCourses !== false;
+        uiState.show_badges_public = opts.showBadges !== false;
+        const { error: fbErr } = await db().from('user_settings').upsert({
+          user_id: uid,
+          ui_state: uiState,
+          updated_at: now
+        }, { onConflict: 'user_id' });
+        if (fbErr) return { ok: false, reason: fbErr.message };
+        return { ok: true, publicSlug: cleanSlug, fallbackUsed: true };
+      }
+      return { ok: false, reason: msg || 'Could not update public profile settings.' };
     }
     return { ok: true, publicSlug: cleanSlug };
   };

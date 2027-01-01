@@ -71,6 +71,20 @@ check('Public profile route and SQL migration privacy/isolation', () => {
   assert(sql.includes('focusly.get_public_profile'), 'Missing focusly.get_public_profile RPC');
   assert(sql.includes('AND is_public = TRUE'), 'Missing server-side is_public check in RPC');
   assert(sql.includes("bucket_id = 'focusly-avatars'"), 'Missing focusly-avatars bucket policies');
+  assert(sql.includes("NOTIFY pgrst, 'reload schema'"), 'Missing PostgREST schema reload in migration');
+});
+
+check('4-tier Badge Showcase renders all 4 locked/earned emblems per course', () => {
+  const res = Badges.evaluateCourses([
+    { courseId: 'dsa', courseName: 'DSA with Java', completedModules: 3, totalModules: 20 },
+    { courseId: 'flutter', courseName: 'Flutter Development', completedModules: 2, totalModules: 8 }
+  ], []);
+  const html = Badges.renderAchievementsSection(res);
+  assert(html.includes('YOUR ACHIEVEMENTS'), 'Missing Your Achievements header');
+  ['BRONZE BADGE', 'SILVER BADGE', 'GOLD BADGE', 'DIAMOND BADGE'].forEach(lbl => {
+    assert(html.includes(lbl), `Missing badge tier in showcase: ${lbl}`);
+  });
+  assert(html.includes('Locked') && html.includes('Earned ✓'), 'Missing Locked and Earned states in showcase');
 });
 
 console.log(`ALL ${passed} FINAL MASTER CHECKS PASSED`);

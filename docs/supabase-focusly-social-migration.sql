@@ -158,3 +158,10 @@ CREATE POLICY "focusly_avatars_user_delete"
     AND auth.role() = 'authenticated'
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
+
+-- 5. Ensure grants & reload PostgREST schema cache
+GRANT USAGE ON SCHEMA focusly TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON focusly.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON focusly.badges TO authenticated;
+
+NOTIFY pgrst, 'reload schema';
