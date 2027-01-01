@@ -65,6 +65,20 @@
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
+  function enforceSegmentBounds(currentTime, startSeconds, endSeconds) {
+    const start = Math.max(0, Number(startSeconds) || 0);
+    const hasEnd = endSeconds != null && Number.isFinite(Number(endSeconds)) && Number(endSeconds) > start;
+    const end = hasEnd ? Number(endSeconds) : null;
+    const cur = Number(currentTime) || 0;
+    if (start > 0 && cur < start - 0.75) {
+      return { action: 'seek_start', targetTime: start };
+    }
+    if (hasEnd && cur >= end - 0.25) {
+      return { action: 'complete', targetTime: end };
+    }
+    return { action: 'ok', targetTime: cur };
+  }
+
   function parseSegment(v) {
     if (!v || !v.video_id || !/^[A-Za-z0-9_-]{11}$/.test(v.video_id)) {
       return { validId: false, start: 0, end: null, segmented: false };
@@ -696,19 +710,33 @@
             '</div>';
         }
 
+        const hasBoundedSeg = activeRes && activeRes.endSeconds != null && Number(activeRes.endSeconds) > (Number(activeRes.startSeconds) || 0);
+        const segMetaLine = activeRes
+          ? (hasBoundedSeg
+              ? '<div class="dsa-seg-meta">Verified Segment: <b>' + formatTime(activeRes.startSeconds || 0) + ' – ' + formatTime(activeRes.endSeconds) + '</b></div>'
+              : (activeRes.startSeconds > 0 ? '<div class="dsa-seg-meta">Starts at <b>' + formatTime(activeRes.startSeconds) + '</b></div>' : ''))
+          : '';
+
         const playerSection = activeRes
           ? '<div class="dsa-player-card" id="dsa-java-player-card">' +
             '  <div class="dsa-player-toolbar">' +
             '    <div><span class="dsa-inst-badge">' + esc(activeRes.creator) + ' (Java)</span><span class="dsa-vid-title">' + esc(activeRes.title) + '</span>' +
-            (activeRes.startSeconds > 0 ? '<div class="dsa-seg-meta">Starts at <b>' + formatTime(activeRes.startSeconds) + '</b></div>' : '') +
+            segMetaLine +
             '    </div>' +
             '    <button type="button" class="btn btn--mini" id="dsa-java-fs">Fullscreen Mode</button>' +
             '  </div>' +
-            '  <div class="dsa-iframe-wrap"><div id="dsa-java-yt-host"></div></div>' +
+            '  <div class="dsa-iframe-wrap">' +
+            '    <div id="dsa-java-yt-host"></div>' +
+            '    <div class="dsa-seg-overlay" id="dsa-java-seg-overlay" hidden>' +
+            '      <p class="dsa-seg-done-title">Segment Complete</p>' +
+            '      <p class="dsa-seg-done-sub">You reached the end of this verified Java segment.</p>' +
+            '      <div class="dsa-seg-done-actions"><button type="button" class="btn btn--primary" id="dsa-java-seg-replay">Replay Segment</button></div>' +
+            '    </div>' +
+            '  </div>' +
             '</div>'
           : '<div class="dsa-player-card dsa-player-card--empty">' +
-            '  <span class="dsa-eyebrow">PENDING SINGLE-VIDEO VERIFICATION</span>' +
-            '  <p>This Java resource is a playlist or creator reference without a verified single-video ID. Use the verified YouTube link below or switch to Striver A2Z — C++.</p>' +
+            '  <span class="dsa-eyebrow">RELEVANT VIDEO NOT VERIFIED YET</span>' +
+            '  <p>Relevant video not verified yet for this Java concept. Switch to <b>Striver A2Z Content</b> above or use your personal Java notes.</p>' +
             '</div>';
 
         const modSlugJ = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -785,6 +813,10 @@
           cleanupPlayer();
           const st = classifyJavaResourceState(res);
           if (!st.playable) return;
+          const overlay = container.querySelector('#dsa-java-seg-overlay');
+          const replayBtn = container.querySelector('#dsa-java-seg-replay');
+          if (overlay) overlay.hidden = true;
+
           ensureYouTubeAPI().then(function (YT) {
             const host = container.querySelector('#dsa-java-yt-host');
             if (!host) return;
@@ -794,13 +826,67 @@
               });
               return;
             }
+            const startSec = Math.max(0, Number(res.startSeconds) || 0);
+            const endSec = (res.endSeconds != null && Number(res.endSeconds) > startSec) ? Number(res.endSeconds) : null;
+
+            function startBoundsMonitor(player) {
+              if (segmentMonitor) { clearInterval(segmentMonitor); segmentMonitor = null; }
+              segmentMonitor = setInterval(function () {
+                if (!player || typeof player.getCurrentTime !== 'function') return;
+                const pState = typeof player.getPlayerState === 'function' ? player.getPlayerState() : -1;
+                if (pState !== YT.PlayerState.PLAYING && pState !== YT.PlayerState.BUFFERING) return;
+                const check = enforceSegmentBounds(player.getCurrentTime(), startSec, endSec);
+                if (check.action === 'seek_start') {
+                  player.seekTo(check.targetTime, true);
+                } else if (check.action === 'complete') {
+                  clearInterval(segmentMonitor);
+                  segmentMonitor = null;
+                  try { player.pauseVideo(); player.seekTo(check.targetTime, true); } catch (_) {}
+                  if (overlay) overlay.hidden = false;
+                }
+              }, 250);
+            }
+
             activeYtPlayer = new YT.Player('dsa-java-yt-host', {
               videoId: res.videoId,
-              playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, start: res.startSeconds || 0, origin: window.location.origin },
+              playerVars: Object.assign(
+                { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, start: startSec, origin: window.location.origin },
+                endSec != null ? { end: endSec } : {}
+              ),
               events: {
-                onReady: function (ev) { if (res.startSeconds > 0) ev.target.seekTo(res.startSeconds, true); }
+                onReady: function (ev) {
+                  if (startSec > 0) ev.target.seekTo(startSec, true);
+                },
+                onStateChange: function (ev) {
+                  if (ev.data === YT.PlayerState.PLAYING || ev.data === YT.PlayerState.BUFFERING) {
+                    const check = enforceSegmentBounds(ev.target.getCurrentTime(), startSec, endSec);
+                    if (check.action === 'seek_start') {
+                      ev.target.seekTo(check.targetTime, true);
+                    } else if (check.action === 'complete') {
+                      ev.target.pauseVideo();
+                      ev.target.seekTo(check.targetTime, true);
+                      if (overlay) overlay.hidden = false;
+                      return;
+                    }
+                    if (overlay) overlay.hidden = true;
+                    startBoundsMonitor(ev.target);
+                  } else if (ev.data === YT.PlayerState.ENDED && endSec != null) {
+                    if (overlay) overlay.hidden = false;
+                  }
+                }
               }
             });
+
+            if (replayBtn) {
+              replayBtn.onclick = function () {
+                if (overlay) overlay.hidden = true;
+                if (activeYtPlayer && typeof activeYtPlayer.seekTo === 'function') {
+                  activeYtPlayer.seekTo(startSec, true);
+                  activeYtPlayer.playVideo();
+                  startBoundsMonitor(activeYtPlayer);
+                }
+              };
+            }
           }).catch(function () {});
         }
 
@@ -1355,6 +1441,7 @@
   DSA.computeAnalytics = computeAnalytics;
   DSA.cleanupPlayer = cleanupPlayer;
   DSA._parseSegment = parseSegment;
+  DSA._enforceSegmentBounds = enforceSegmentBounds;
   DSA._formatTime = formatTime;
 
   window.FocuslyDSA = DSA;

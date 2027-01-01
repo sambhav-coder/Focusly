@@ -70,11 +70,11 @@ async function check(name, fn) {
     const jc = await DSA.loadJavaCatalog();
     assert.strictEqual(jc.summary.excel_modules, 18);
     assert.strictEqual(jc.summary.excel_subsections, 37);
-    assert.strictEqual(jc.items.length, 108);
-    const excelItems = jc.items.filter(x => x.source_type !== 'legacy_restored');
+    const excelItems = jc.items.filter(x => x.source_type !== 'legacy_restored' && !String(x.source_type || '').startsWith('audit_'));
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
+    assert.strictEqual(jc.items.length, 110);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -82,13 +82,13 @@ async function check(name, fn) {
 
     const dsaIdSet = new Set(dsaCat.items.map(i => i.id));
     jc.items.forEach(entry => {
-      assert(entry.id && entry.concept_title && entry.primary_resource);
+      assert(entry.id && entry.concept_title && (entry.primary_resource || entry.mapping_status === 'NO_RESOURCE'));
       entry.mapped_dsa_ids.forEach(id => assert(dsaIdSet.has(id), `Missing DSA ID: ${id}`));
-      if (entry.primary_resource.videoId) {
+      if (entry.primary_resource && entry.primary_resource.videoId) {
         assert.strictEqual(entry.primary_resource.verifiedUrl, true);
         assert.strictEqual(entry.primary_resource.isAvailable, true);
       }
-      if (entry.primary_resource.playlistId) {
+      if (entry.primary_resource && entry.primary_resource.playlistId) {
         assert.strictEqual(entry.primary_resource.verifiedPlaylist, true);
       }
     });
@@ -141,6 +141,37 @@ async function check(name, fn) {
     assert(container.innerHTML.includes('Legacy Restored Resource'), 'Restored M1S1 lecture badge missing');
     assert(container.innerHTML.includes('Java Study Notes'), 'Java room did not render');
     assert(!container.innerHTML.includes('dsa-error'), `Java room rendered error: ${container.innerHTML}`);
+  });
+
+  await check('Module 20 ordering, corrected Java/Striver mappings, and strict segment bounds', async () => {
+    const c = await DSA.loadCatalog();
+    const m20Qs = c.items.filter(i => i.module_order === 20 && i.item_type === 'question').sort((a, b) => a.item_order - b.item_order);
+    assert.deepStrictEqual(m20Qs.map(q => q.id), ['a2z-653', 'a2z-652', 'a2z-651']);
+
+    const jc = await DSA.loadJavaCatalog();
+    const j653 = jc.by_dsa_item_id['a2z-653'][0];
+    assert.strictEqual(j653.primary_resource.videoId, 'lmSpZ0bjCyQ');
+    assert.strictEqual(j653.primary_resource.startSeconds, 856);
+    assert.strictEqual(j653.primary_resource.endSeconds, 1910);
+
+    const j652 = jc.by_dsa_item_id['a2z-652'][0];
+    assert.strictEqual(j652.primary_resource.videoId, '5gFC-ayyQMk');
+    assert.strictEqual(j652.primary_resource.startSeconds, 0);
+    assert.strictEqual(j652.primary_resource.endSeconds, 479);
+
+    const j651 = jc.by_dsa_item_id['a2z-651'][0];
+    assert.strictEqual(j651.mapping_status, 'NO_RESOURCE');
+    assert.strictEqual(j651.primary_resource, null);
+
+    // Segment boundary enforcement
+    assert.deepStrictEqual(DSA._enforceSegmentBounds(800, 856, 1910), { action: 'seek_start', targetTime: 856 });
+    assert.deepStrictEqual(DSA._enforceSegmentBounds(1200, 856, 1910).action, 'ok');
+    assert.deepStrictEqual(DSA._enforceSegmentBounds(1910, 856, 1910), { action: 'complete', targetTime: 1910 });
+    assert.deepStrictEqual(DSA._enforceSegmentBounds(1950, 856, 1910), { action: 'complete', targetTime: 1910 });
+
+    const container = makeMockEl();
+    await DSA.renderLearningRoom(container, 'a2z-651?lang=java');
+    assert(container.innerHTML.includes('RELEVANT VIDEO NOT VERIFIED YET'), 'NO_RESOURCE message missing for a2z-651 Java');
   });
 
   console.log(`ALL ${passed} JAVA DSA BEHAVIORAL CHECKS PASSED`);
