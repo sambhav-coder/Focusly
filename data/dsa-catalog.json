@@ -3727,7 +3727,23 @@
           {
             "platform": "LeetCode",
             "url": "https://leetcode.com/problems/pascals-triangle-ii/",
-            "verification_status": "present_in_source_bot_shield_403",
+            "note": "Exact match on LeetCode (0-based rowIndex)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "InterviewBit",
+            "url": "https://www.interviewbit.com/problems/kth-row-of-pascals-triangle/",
+            "note": "Exact match on InterviewBit (0-based k)",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/pascal-triangle0652/1",
+            "relation": "closely_related_alternative",
+            "note": "Partial match on GeeksforGeeks (uses 1-based row indexing instead of 0-based)",
+            "verification_status": "verified_http_200",
             "last_checked": "2027-01-01"
           }
         ],
