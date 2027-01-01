@@ -5,7 +5,7 @@
     "excel_modules": 18,
     "excel_subsections": 37,
     "excel_concepts": 106,
-    "mapped_dsa_items_count": 222,
+    "mapped_dsa_items_count": 221,
     "concept_mapping_counts": {
       "Exact Match": 88,
       "Strong Conceptual Match": 12,
@@ -13,7 +13,7 @@
       "Unmapped — No Relevant Existing Java Concept": 0
     },
     "legacy_restored_concepts": 2,
-    "total_java_concepts": 110
+    "total_java_concepts": 109
   },
   "items": [
     {
@@ -3136,12 +3136,12 @@
       "difficulty": "Medium",
       "mapping_status": "Exact Match",
       "confidence": "High",
-      "mapping_explanation": "Kunal Kushwaha Maths for DSA (00:14:16 - 00:31:50) teaches Sieve of Eratosthenes & Complexity (Print all primes till N). Removed incorrect mappings to Prime Factorisation (a2z-652) and Count Primes L to R (a2z-651).",
+      "mapping_explanation": "Moved from a2z-653 to a2z-651 (Count primes in range L to R) per Module 20 selective correction; preserves lmSpZ0bjCyQ (856..1910s).",
       "mapped_dsa_ids": [
-        "a2z-653"
+        "a2z-651"
       ],
       "mapped_dsa_titles": [
-        "Print all primes till N"
+        "Count primes in range L to R"
       ],
       "primary_resource": {
         "role": "primary",
@@ -6081,27 +6081,6 @@
         "isDuplicateAcrossRows": false,
         "mappingStatus": "EXACT_MATCH"
       },
-      "backup_resource": null
-    },
-    {
-      "id": "java-m20-r3",
-      "source_sheet": "Verified Java Audit (Module 20)",
-      "source_row": 0,
-      "source_type": "audit_no_resource",
-      "excel_module": "MODULE 20 — MATHS",
-      "excel_subsection": "20.1 Sieve & Prime Factorisation",
-      "concept_title": "Count Primes in Range L to R (Java)",
-      "difficulty": "Medium",
-      "mapping_status": "NO_RESOURCE",
-      "confidence": "High",
-      "mapping_explanation": "Removed incorrect lmSpZ0bjCyQ mapping (Kunal only covers primes till N, not L-to-R range queries). Relevant Java video not verified yet.",
-      "mapped_dsa_ids": [
-        "a2z-651"
-      ],
-      "mapped_dsa_titles": [
-        "Count primes in range L to R"
-      ],
-      "primary_resource": null,
       "backup_resource": null
     }
   ],
@@ -14172,63 +14151,6 @@
         }
       }
     ],
-    "a2z-653": [
-      {
-        "id": "java-m08-r8",
-        "source_sheet": "M08 Bit Manip",
-        "source_row": 8,
-        "excel_module": "MODULE 08 — STEP 8: BIT MANIPULATION & ADVANCED MATHS",
-        "excel_subsection": "8.2 Advanced Maths",
-        "concept_title": "Sieve of Eratosthenes, Prime Factors & Newton Sqrt",
-        "difficulty": "Medium",
-        "mapping_status": "Exact Match",
-        "confidence": "High",
-        "mapping_explanation": "Kunal Kushwaha Maths for DSA (00:14:16 - 00:31:50) teaches Sieve of Eratosthenes & Complexity (Print all primes till N). Removed incorrect mappings to Prime Factorisation (a2z-652) and Count Primes L to R (a2z-651).",
-        "mapped_dsa_ids": [
-          "a2z-653"
-        ],
-        "mapped_dsa_titles": [
-          "Print all primes till N"
-        ],
-        "primary_resource": {
-          "role": "primary",
-          "creator": "P1: Kunal Kushwaha",
-          "title": "Maths for DSA @ 00:14:16 Sieve & 00:43:58 Sqrt",
-          "url": "https://www.youtube.com/watch?v=lmSpZ0bjCyQ",
-          "videoId": "lmSpZ0bjCyQ",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 856,
-          "timestampGuide": "00:14:16 - 00:31:50",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "Maths for Data Structures & Algorithms",
-          "verifiedChannel": "Kunal Kushwaha",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": true,
-          "mappingStatus": "Verified and mapped",
-          "endSeconds": 1910,
-          "verifiedStartSeconds": 856,
-          "verifiedEndSeconds": 1910
-        },
-        "backup_resource": {
-          "role": "backup",
-          "creator": "P2",
-          "title": "P2: CodeHelp Java Lec 15 Maths",
-          "url": "",
-          "videoId": null,
-          "playlistId": null,
-          "resourceType": "creator_reference",
-          "startSeconds": 0,
-          "timestampGuide": "",
-          "hasDirectVideoId": false,
-          "verifiedUrl": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "No verified direct video URL found"
-        }
-      }
-    ],
     "a2z-652": [
       {
         "id": "java-m20-r2",
@@ -14275,25 +14197,59 @@
     ],
     "a2z-651": [
       {
-        "id": "java-m20-r3",
-        "source_sheet": "Verified Java Audit (Module 20)",
-        "source_row": 0,
-        "source_type": "audit_no_resource",
-        "excel_module": "MODULE 20 — MATHS",
-        "excel_subsection": "20.1 Sieve & Prime Factorisation",
-        "concept_title": "Count Primes in Range L to R (Java)",
+        "id": "java-m08-r8",
+        "source_sheet": "M08 Bit Manip",
+        "source_row": 8,
+        "excel_module": "MODULE 08 — STEP 8: BIT MANIPULATION & ADVANCED MATHS",
+        "excel_subsection": "8.2 Advanced Maths",
+        "concept_title": "Sieve of Eratosthenes, Prime Factors & Newton Sqrt",
         "difficulty": "Medium",
-        "mapping_status": "NO_RESOURCE",
+        "mapping_status": "Exact Match",
         "confidence": "High",
-        "mapping_explanation": "Removed incorrect lmSpZ0bjCyQ mapping (Kunal only covers primes till N, not L-to-R range queries). Relevant Java video not verified yet.",
+        "mapping_explanation": "Moved from a2z-653 to a2z-651 (Count primes in range L to R) per Module 20 selective correction; preserves lmSpZ0bjCyQ (856..1910s).",
         "mapped_dsa_ids": [
           "a2z-651"
         ],
         "mapped_dsa_titles": [
           "Count primes in range L to R"
         ],
-        "primary_resource": null,
-        "backup_resource": null
+        "primary_resource": {
+          "role": "primary",
+          "creator": "P1: Kunal Kushwaha",
+          "title": "Maths for DSA @ 00:14:16 Sieve & 00:43:58 Sqrt",
+          "url": "https://www.youtube.com/watch?v=lmSpZ0bjCyQ",
+          "videoId": "lmSpZ0bjCyQ",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 856,
+          "timestampGuide": "00:14:16 - 00:31:50",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Maths for Data Structures & Algorithms",
+          "verifiedChannel": "Kunal Kushwaha",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": true,
+          "mappingStatus": "Verified and mapped",
+          "endSeconds": 1910,
+          "verifiedStartSeconds": 856,
+          "verifiedEndSeconds": 1910
+        },
+        "backup_resource": {
+          "role": "backup",
+          "creator": "P2",
+          "title": "P2: CodeHelp Java Lec 15 Maths",
+          "url": "",
+          "videoId": null,
+          "playlistId": null,
+          "resourceType": "creator_reference",
+          "startSeconds": 0,
+          "timestampGuide": "",
+          "hasDirectVideoId": false,
+          "verifiedUrl": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "No verified direct video URL found"
+        }
       }
     ],
     "a2z-1256": [

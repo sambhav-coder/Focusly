@@ -74,7 +74,7 @@ async function check(name, fn) {
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
-    assert.strictEqual(jc.items.length, 110);
+    assert.strictEqual(jc.items.length, 109);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -149,10 +149,7 @@ async function check(name, fn) {
     assert.deepStrictEqual(m20Qs.map(q => q.id), ['a2z-653', 'a2z-652', 'a2z-651']);
 
     const jc = await DSA.loadJavaCatalog();
-    const j653 = jc.by_dsa_item_id['a2z-653'][0];
-    assert.strictEqual(j653.primary_resource.videoId, 'lmSpZ0bjCyQ');
-    assert.strictEqual(j653.primary_resource.startSeconds, 856);
-    assert.strictEqual(j653.primary_resource.endSeconds, 1910);
+    assert.strictEqual(jc.by_dsa_item_id['a2z-653'], undefined, 'First topic a2z-653 must have zero Java entries');
 
     const j652 = jc.by_dsa_item_id['a2z-652'][0];
     assert.strictEqual(j652.primary_resource.videoId, '5gFC-ayyQMk');
@@ -160,8 +157,10 @@ async function check(name, fn) {
     assert.strictEqual(j652.primary_resource.endSeconds, 479);
 
     const j651 = jc.by_dsa_item_id['a2z-651'][0];
-    assert.strictEqual(j651.mapping_status, 'NO_RESOURCE');
-    assert.strictEqual(j651.primary_resource, null);
+    assert.strictEqual(j651.id, 'java-m08-r8');
+    assert.strictEqual(j651.primary_resource.videoId, 'lmSpZ0bjCyQ');
+    assert.strictEqual(j651.primary_resource.startSeconds, 856);
+    assert.strictEqual(j651.primary_resource.endSeconds, 1910);
 
     // Segment boundary enforcement
     assert.deepStrictEqual(DSA._enforceSegmentBounds(800, 856, 1910), { action: 'seek_start', targetTime: 856 });
@@ -171,7 +170,8 @@ async function check(name, fn) {
 
     const container = makeMockEl();
     await DSA.renderLearningRoom(container, 'a2z-651?lang=java');
-    assert(container.innerHTML.includes('RELEVANT VIDEO NOT VERIFIED YET'), 'NO_RESOURCE message missing for a2z-651 Java');
+    assert(container.innerHTML.includes('lmSpZ0bjCyQ') || container.innerHTML.includes('Kunal Kushwaha'), 'Last topic a2z-651 missing moved Kunal video');
+    assert(!container.innerHTML.includes('dsa-error'));
   });
 
   console.log(`ALL ${passed} JAVA DSA BEHAVIORAL CHECKS PASSED`);

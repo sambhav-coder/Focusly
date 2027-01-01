@@ -286,7 +286,7 @@ def find_matches(wb_row, dsa_items):
         ("maze problems", [7], ["rat in a maze"], "Exact Match", "High", "Maps to Rat in a Maze."),
         ("n-queens", [7], ["n queen", "sudoku"], "Exact Match", "High", "Maps to N-Queens & Sudoku Solver."),
         ("bitwise operators", [9], ["introduction to bits", "set bits", "power of 2", "odd or not"], "Exact Match", "High", "Maps to M09 Bit Manipulation."),
-        ("sieve of eratosthenes", [20], ["prime", "sieve"], "Exact Match", "High", "Maps to M20 Maths (Sieve & Prime Factorisation)."),
+        ("sieve of eratosthenes", [20], ["count primes in range l to r"], "Exact Match", "High", "Maps Sieve of Eratosthenes Java resource to Count primes in range L to R (M20)."),
         ("stack, queue, deque", [12], ["implementation", "implement stack", "implement queue"], "Exact Match", "High", "Maps to M12 Stack/Queue Implementation."),
         ("valid parentheses", [12], ["balanced parantheses", "implement queue using stack"], "Exact Match", "High", "Maps to Balanced Parentheses & Queue using Stack."),
         ("queue series", [12], ["implement queue"], "Strong Conceptual Match", "High", "Maps to M12 Queue Implementation."),

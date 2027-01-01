@@ -676,7 +676,7 @@
             '    <button type="button" class="dsa-back-btn" id="dsa-java-back-all">All Modules</button>' +
             '  </div>' +
             selectorBar +
-            '  <div class="dsa-info-card"><span class="dsa-eyebrow">NO MAPPED JAVA RESOURCE</span><h1>' + esc(item.item_title) + '</h1><p class="dsa-room-desc">No Java-specific video from the workbook maps directly to this item. Switch to Striver A2Z — C++ above to study the core topic.</p></div>' +
+            '  <div class="dsa-info-card"><h1>' + esc(item.item_title) + '</h1><p class="dsa-room-desc">No Java resource is currently assigned to this topic. Switch to <b>Striver A2Z Content</b> above to study the core topic.</p></div>' +
             '</section>';
           container.querySelector('#dsa-java-back-mod').addEventListener('click', function () { navTo('/dsa/module/' + item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')); });
           container.querySelector('#dsa-java-back-all').addEventListener('click', function () { navTo('/dsa'); });
