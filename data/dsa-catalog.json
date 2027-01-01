@@ -6937,7 +6937,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/traversal-in-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7040,7 +7047,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-tail-of-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7063,7 +7077,20 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-kth-node-of-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/delete-a-node-in-single-linked-list/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7086,7 +7113,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-node-with-value-x-in-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7149,7 +7183,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-at-tail-of-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7172,7 +7213,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-at-position-k-in-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7195,7 +7243,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-before-value-x-in-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7372,7 +7427,20 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/array-to-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/create-a-doubly-linked-list-from-a-given-array/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7395,7 +7463,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-tail-of-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7418,7 +7493,20 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-kth-node-of-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          },
+          {
+            "platform": "GeeksforGeeks",
+            "url": "https://www.geeksforgeeks.org/problems/delete-node-in-doubly-linked-list/1",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7441,7 +7529,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/delete-given-node-in-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7504,7 +7599,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-before-tail-of-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7527,7 +7629,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-before-kth-node-of-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",
@@ -7550,7 +7659,14 @@
       "description": null,
       "language": "java",
       "resources": {
-        "platforms": [],
+        "platforms": [
+          {
+            "platform": "OneBy7",
+            "url": "https://oneby7.com/dsa/practice/insert-before-given-node-in-doubly-linked-list",
+            "verification_status": "verified_http_200",
+            "last_checked": "2027-01-01"
+          }
+        ],
         "videos": []
       },
       "destination_type": "problem_page",

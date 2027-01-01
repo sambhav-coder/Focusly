@@ -237,6 +237,31 @@ async function check(name, fn) {
     assert(container.innerHTML.includes('dsa-plat-btn--code360') && container.innerHTML.includes('dsa-plat-btn--geeksforgeeks'));
     assert(container.innerHTML.includes('returns distinct common elements'));
 
+    // Module 8 Linked List (8.1 & 8.2 selected 14 coding questions)
+    const m8Expected = {
+      'a2z-624': ['https://oneby7.com/dsa/practice/traversal-in-linked-list'],
+      'a2z-354': ['https://oneby7.com/dsa/practice/delete-tail-of-linked-list'],
+      'a2z-353': ['https://oneby7.com/dsa/practice/delete-kth-node-of-linked-list', 'https://www.geeksforgeeks.org/problems/delete-a-node-in-single-linked-list/1'],
+      'a2z-351': ['https://oneby7.com/dsa/practice/delete-node-with-value-x-in-linked-list'],
+      'a2z-358': ['https://oneby7.com/dsa/practice/insert-at-tail-of-linked-list'],
+      'a2z-357': ['https://oneby7.com/dsa/practice/insert-at-position-k-in-linked-list'],
+      'a2z-359': ['https://oneby7.com/dsa/practice/insert-before-value-x-in-linked-list'],
+      'a2z-347': ['https://oneby7.com/dsa/practice/array-to-doubly-linked-list', 'https://www.geeksforgeeks.org/problems/create-a-doubly-linked-list-from-a-given-array/1'],
+      'a2z-350': ['https://oneby7.com/dsa/practice/delete-tail-of-doubly-linked-list'],
+      'a2z-349': ['https://oneby7.com/dsa/practice/delete-kth-node-of-doubly-linked-list', 'https://www.geeksforgeeks.org/problems/delete-node-in-doubly-linked-list/1'],
+      'a2z-363': ['https://oneby7.com/dsa/practice/delete-given-node-in-doubly-linked-list'],
+      'a2z-362': ['https://oneby7.com/dsa/practice/insert-before-tail-of-doubly-linked-list'],
+      'a2z-360': ['https://oneby7.com/dsa/practice/insert-before-kth-node-of-doubly-linked-list'],
+      'a2z-355': ['https://oneby7.com/dsa/practice/insert-before-given-node-in-doubly-linked-list']
+    };
+    for (const [id, urls] of Object.entries(m8Expected)) {
+      const it = c.items.find(i => i.id === id);
+      assert(it, 'Missing Module 8 item ' + id);
+      assert.deepStrictEqual(it.resources.platforms.map(p => p.url), urls);
+    }
+    await DSA.renderModule(container, 'linked-list');
+    assert(container.innerHTML.includes('https://oneby7.com/dsa/practice/insert-before-given-node-in-doubly-linked-list'));
+
     // Module 9 Bit Manipulation Set the Rightmost Unset Bit
     const m9 = c.items.find(i => i.id === 'a2z-19363');
     assert.strictEqual(m9.official_source_url, 'https://takeuforward.org/practice/dsa/set-the-rightmost-unset-bit');
