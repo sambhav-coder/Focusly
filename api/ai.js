@@ -1,42 +1,120 @@
 /**
- * Focusly — Ask Focusly AI (serverless)
+ * Focusly — Focusly AI Serverless Endpoint (/api/ai)
  *
- * POST { message, context?, track?, history? }  ->  { reply }
- *
- * The provider key NEVER reaches the browser. Configure ONE of:
- *   OPENAI_API_KEY   (OpenAI Chat Completions)
- *   GEMINI_API_KEY   (Google Gemini generateContent)
- *
- * If neither is set the endpoint answers 503 with a plain explanation —
- * it never invents a reply.
- *
- * Optional: AI_MODEL (defaults per provider), AI_RATE_LIMIT_PER_MIN (default 20).
+ * Uses official @google/genai SDK with server-side GEMINI_API_KEY,
+ * 3-tier intelligent complexity routing, automatic quota/error fallback,
+ * Supabase JWT verification, per-user/IP rate limiting, and operational metrics.
  */
 
-const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+const { GoogleGenAI } = require('@google/genai');
+
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://nbpgtppheqnlrwltqrlu.supabase.co';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_3Yr1Tnrx-Z1_NgWJTLnhtg_HjfwCxoI';
+
+/* ============================================================================
+   CENTRAL SERVER-SIDE MODEL CONFIGURATION (Verified Gemini 2.5 Family)
+   ============================================================================ */
+const MODEL_REGISTRY = {
+  tier1: {
+    id: 'gemini-2.5-flash-lite',
+    tier: 1,
+    label: 'Simple / Economical',
+    enabled: true,
+    capabilities: ['text', 'code', 'fast-qa'],
+    contextWindow: 1048576,
+    outputLimit: 8192,
+    pricingPer1MTokens: { inputUsd: 0.10, outputUsd: 0.40 },
+    fallbackPriority: 3
+  },
+  tier2: {
+    id: 'gemini-2.5-flash',
+    tier: 2,
+    label: 'Medium Complexity',
+    enabled: true,
+    capabilities: ['text', 'code', 'reasoning', 'step-by-step'],
+    contextWindow: 1048576,
+    outputLimit: 8192,
+    pricingPer1MTokens: { inputUsd: 0.30, outputUsd: 2.50 },
+    fallbackPriority: 2
+  },
+  tier3: {
+    id: 'gemini-2.5-pro',
+    tier: 3,
+    label: 'Complex / Advanced Reasoning',
+    enabled: true,
+    capabilities: ['text', 'code', 'deep-reasoning', 'debugging', 'architecture'],
+    contextWindow: 1048576,
+    outputLimit: 8192,
+    pricingPer1MTokens: { inputUsd: 1.25, outputUsd: 10.00 },
+    fallbackPriority: 1
+  }
+};
 
 const SYSTEM_PROMPT = [
-  'You are Focusly, the study assistant inside the Focusly learning platform.',
-  'You help one learner at a time with their DSA-with-Java and Flutter roadmaps.',
+  'You are Focusly AI, the context-aware study tutor inside the Focusly learning platform.',
+  'You help learners master DSA with Java and Flutter/Dart app development.',
   'Rules:',
-  '- Be concise, concrete and encouraging. Prefer short paragraphs and bullet lists.',
-  '- Ground every answer in the CONTEXT string the app sends (their real progress, goals and current view).',
-  '- Never fabricate video IDs, timestamps, links, problem URLs or course content. If you do not know a link, say so.',
-  '- For DSA problem help, do NOT reveal the full code immediately: first explain the underlying concept, give one small hint, discuss time/space complexity, and only show the Java implementation line-by-line when explicitly requested.',
-  '- For Flutter help, explain the Dart/Flutter concept or error simply, suggest a debugging step, show the minimal relevant snippet, and suggest a small practical exercise.',
-  '- If the user seems stuck or demotivated, give them one small next action rather than a lecture.',
-  '- You are a study coach, not a therapist or a person. Do not pretend to be human.',
-  '- This is not an accredited course and you must not claim otherwise.'
+  '- Be concise, accurate, structured, and encouraging. Use markdown headings, bullet points, and fenced code blocks.',
+  '- Ground every answer in the CONTEXT object sent by Focusly (current track, module, topic, theory excerpt, or problem).',
+  '- Never fabricate YouTube video IDs, timestamps, URLs, or external problem links.',
+  '- For DSA Learning Room questions: prefer giving intuition, hints, edge cases, and time/space complexity FIRST; do NOT dump the complete solution code unless the student explicitly asks for the full solution.',
+  '- For Flutter Theory / Learning Room questions: explain Dart/Flutter concepts clearly, walk through code line-by-line when asked, and connect to official Dart/Flutter best practices.',
+  '- Never claim to watch or understand raw video frames if only metadata/title/segment info is provided.'
 ].join('\n');
 
-/* ------------------------------------------------------------ rate limit */
+/* ============================================================================
+   DETERMINISTIC COMPLEXITY CLASSIFIER (Zero extra API calls)
+   ============================================================================ */
+function classifyComplexity(message, context) {
+  const msg = String(message || '').trim();
+  const lower = msg.toLowerCase();
+  const codeLines = (msg.match(/\n/g) || []).length + 1;
+  const hasFencedCode = /```/.test(msg);
+  const codeLen = hasFencedCode ? (msg.match(/```[\s\S]*?```/g) || []).join('').length : 0;
+
+  // Tier 3 signals: debugging, stack traces, architecture, async race/sync, optimization, large code
+  const tier3Signals = [
+    /\b(debug|stack\s*trace|exception|memory\s*leak|deadlock|race\s*condition|synchroniz|concurrent|isolate|rebuild\s*loop|overflowed)\b/i,
+    /\b(architect|trade-?off|compare\s+multiple|scalab|optimi[zs]e|time\s+and\s+space|dp\s+transition|state\s+machine|edge\s*cases?)\b/i,
+    /\b(why\s+does\s+this\s+fail|fix\s+this\s+bug|refactor\s+this|analyze\s+this\s+algorithm)\b/i
+  ];
+  const isLargeCode = codeLines >= 14 || codeLen >= 420;
+  const multiStepCue = (lower.match(/\b(and|also|then|plus|with)\b/g) || []).length >= 3 && msg.length > 140;
+
+  if (isLargeCode || tier3Signals.some(rx => rx.test(lower)) || multiStepCue) {
+    return { tier: 3, reason: isLargeCode ? 'large-code' : 'complex-reasoning-or-debug' };
+  }
+
+  // Tier 1 signals: short definitions, basic syntax, keyword meanings, simple queries
+  const tier1Signals = [
+    /^(what\s+is|define|meaning\s+of|syntax\s+of|give\s+a\s+basic\s+example|explain\s+this\s+keyword)\b/i,
+    /\b(what\s+does\s+\w+\s+mean|short\s+summary|one\s+line|quick\s+recap)\b/i
+  ];
+  const hasComparison = /\b(difference\s+between|vs\.?|versus|compare|step\s+by\s+step|line\s+by\s+line|how\s+does\s+.*\s+work)\b/i.test(lower);
+
+  if (!hasFencedCode && !hasComparison && msg.length <= 110 && (tier1Signals.some(rx => rx.test(lower)) || msg.split(/\s+/).length <= 12)) {
+    return { tier: 1, reason: 'simple-definition-or-syntax' };
+  }
+
+  // Tier 2: conceptual explanations, comparisons, medium code, step-by-step walkthroughs
+  return { tier: 2, reason: hasComparison ? 'comparison-or-walkthrough' : 'medium-conceptual' };
+}
+
+function getFallbackChain(startTier) {
+  const ordered = [MODEL_REGISTRY.tier3, MODEL_REGISTRY.tier2, MODEL_REGISTRY.tier1]
+    .filter(m => m && m.enabled && m.tier <= startTier)
+    .sort((a, b) => b.tier - a.tier);
+  return ordered;
+}
+
+/* ============================================================================
+   RATE LIMITING & SUPABASE AUTH VERIFICATION
+   ============================================================================ */
 const buckets = new Map();
 
-function rateLimit(ip, limit) {
-  const now = Date.now();
-  const win = Math.floor(now / 60000);
-  const key = (ip || 'anon') + ':' + win;
+function rateLimit(keyId, limit) {
+  const win = Math.floor(Date.now() / 60000);
+  const key = (keyId || 'anon') + ':' + win;
   const n = (buckets.get(key) || 0) + 1;
   buckets.set(key, n);
   if (buckets.size > 5000) {
@@ -53,7 +131,23 @@ function clientIp(req) {
   return (req.socket && req.socket.remoteAddress) || 'anon';
 }
 
-/* ---------------------------------------------------------------- helpers */
+async function verifySupabaseUser(req) {
+  const auth = req.headers && req.headers.authorization;
+  if (!auth || !auth.startsWith('Bearer ')) return null;
+  const token = auth.slice(7).trim();
+  if (!token) return null;
+  try {
+    const r = await fetch(SUPABASE_URL + '/auth/v1/user', {
+      headers: { Authorization: 'Bearer ' + token, apikey: SUPABASE_ANON_KEY }
+    });
+    if (!r.ok) return null;
+    const u = await r.json().catch(() => null);
+    return u && u.id ? u.id : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 function json(res, status, body) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -67,106 +161,139 @@ function trimHistory(history) {
   return history
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .slice(-10)
-    .map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
+    .map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.slice(0, 1500) }] }));
 }
 
-async function callOpenAI(key, model, messages) {
-  const r = await fetch(OPENAI_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-    body: JSON.stringify({ model: model, messages: messages, max_tokens: 700, temperature: 0.4 })
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const err = new Error((data.error && data.error.message) || 'provider error');
-    err.status = r.status === 429 ? 429 : r.status === 401 || r.status === 403 ? 402 : 502;
-    throw err;
-  }
-  const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  if (!text) throw Object.assign(new Error('empty reply'), { status: 502 });
-  return text;
+function isRetryableGeminiError(err) {
+  const msg = String((err && err.message) || '').toLowerCase();
+  const status = Number(err && (err.status || err.code || err.statusCode)) || 0;
+  return status === 429 || status === 503 || status === 500 || status === 404 ||
+    /quota|rate\s*limit|resource_exhausted|unavailable|overloaded|not\s*found/.test(msg);
 }
 
-async function callGemini(key, model, messages) {
-  const contents = messages
-    .filter(m => m.role !== 'system')
-    .map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
-
-  const url = GEMINI_URL + '/' + model + ':generateContent?key=' + encodeURIComponent(key);
-  const r = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: messages[0].content }] },
-      contents: contents,
-      generationConfig: { maxOutputTokens: 700, temperature: 0.4 }
-    })
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const err = new Error((data.error && data.error.message) || 'provider error');
-    err.status = r.status === 429 ? 429 : r.status === 400 || r.status === 403 ? 402 : 502;
-    throw err;
-  }
-  const parts = data.candidates && data.candidates[0] &&
-    data.candidates[0].content && data.candidates[0].content.parts;
-  const text = parts && parts.map(p => p.text || '').join('');
-  if (!text) throw Object.assign(new Error('empty reply'), { status: 502 });
-  return text;
+async function generateWithTimeout(ai, modelId, params, timeoutMs) {
+  return Promise.race([
+    ai.models.generateContent(Object.assign({ model: modelId }, params)),
+    new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('Gemini request timeout'), { status: 504 })), timeoutMs))
+  ]);
 }
 
-/* ---------------------------------------------------------------- handler */
-module.exports = async function handler(req, res) {
+/* ============================================================================
+   HANDLER
+   ============================================================================ */
+async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return json(res, 405, { error: 'Method not allowed' });
   }
 
-  const limit = Number(process.env.AI_RATE_LIMIT_PER_MIN) || 20;
-  if (!rateLimit(clientIp(req), limit)) {
-    return json(res, 429, { error: 'Too many requests. Try again in a minute.' });
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (!geminiKey) {
+    return json(res, 503, {
+      error: 'Focusly AI is not configured on this server (missing GEMINI_API_KEY).'
+    });
   }
 
-  const openaiKey = process.env.OPENAI_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY;
-  if (!openaiKey && !geminiKey) {
-    return json(res, 503, {
-      error: 'The assistant is not configured on this deployment. Set OPENAI_API_KEY or GEMINI_API_KEY as a server-side environment variable.'
-    });
+  const userId = await verifySupabaseUser(req);
+  const rateKey = userId ? ('u:' + userId) : ('ip:' + clientIp(req));
+  const limit = Number(process.env.AI_RATE_LIMIT_PER_MIN) || 15;
+  if (!rateLimit(rateKey, limit)) {
+    return json(res, 429, { error: 'Rate limit reached. Please wait a minute before asking again.' });
   }
 
   let body = req.body;
   if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) { body = null; }
+    try { body = JSON.parse(body); } catch (_) { body = null; }
   }
   if (!body || typeof body.message !== 'string') {
     return json(res, 400, { error: 'A "message" string is required.' });
   }
 
   const message = body.message.trim().slice(0, 2000);
-  if (!message) return json(res, 400, { error: 'Message is empty.' });
+  if (!message) return json(res, 400, { error: 'Message cannot be empty.' });
 
-  const context = typeof body.context === 'string' ? body.context.slice(0, 1500) : '';
+  const contextStr = typeof body.context === 'string'
+    ? body.context.slice(0, 2200)
+    : (body.context && typeof body.context === 'object' ? JSON.stringify(body.context).slice(0, 2200) : '');
 
-  const messages = [
-    { role: 'system', content: SYSTEM_PROMPT + (context ? '\n\nCONTEXT:\n' + context : '') },
+  const classification = classifyComplexity(message, contextStr);
+  const chain = getFallbackChain(classification.tier);
+  const ai = new GoogleGenAI({ apiKey: geminiKey });
+
+  const contents = [
     ...trimHistory(body.history),
-    { role: 'user', content: message }
+    { role: 'user', parts: [{ text: message }] }
   ];
 
-  try {
-    let reply;
-    if (openaiKey) {
-      reply = await callOpenAI(openaiKey, process.env.AI_MODEL || 'gpt-4o-mini', messages);
-    } else {
-      reply = await callGemini(geminiKey, process.env.AI_MODEL || 'gemini-1.5-flash', messages);
+  const startedAt = Date.now();
+  let lastErr = null;
+
+  for (let i = 0; i < chain.length; i++) {
+    const candidate = chain[i];
+    try {
+      const response = await generateWithTimeout(ai, candidate.id, {
+        contents,
+        config: {
+          systemInstruction: SYSTEM_PROMPT + (contextStr ? '\n\nCONTEXT:\n' + contextStr : ''),
+          maxOutputTokens: 900,
+          temperature: 0.35
+        }
+      }, 18000);
+
+      const text = response && response.text ? String(response.text).trim() : '';
+      if (!text) throw Object.assign(new Error('Empty response from Gemini'), { status: 502 });
+
+      const usage = (response && response.usageMetadata) || {};
+      const latencyMs = Date.now() - startedAt;
+      console.info('[focusly:ai:metric]', JSON.stringify({
+        tier: candidate.tier,
+        requestedTier: classification.tier,
+        model: candidate.id,
+        fallbackUsed: i > 0,
+        latencyMs,
+        promptTokens: usage.promptTokenCount || null,
+        outputTokens: usage.candidatesTokenCount || null,
+        status: 200
+      }));
+
+      return json(res, 200, {
+        reply: text.slice(0, 8000),
+        meta: {
+          tier: candidate.tier,
+          tierLabel: candidate.label,
+          model: candidate.id,
+          fallbackUsed: i > 0,
+          latencyMs
+        }
+      });
+    } catch (err) {
+      lastErr = err;
+      const retryable = isRetryableGeminiError(err);
+      console.warn('[focusly:ai:fallback]', JSON.stringify({
+        model: candidate.id,
+        tier: candidate.tier,
+        retryable,
+        status: err.status || err.code || 502
+      }));
+      if (!retryable) break;
     }
-    return json(res, 200, { reply: String(reply).slice(0, 6000) });
-  } catch (err) {
-    const status = err.status || 502;
-    console.warn('[focusly:ai]', status, err.message);
-    if (status === 429) return json(res, 429, { error: 'The AI provider is rate limiting us. Try again shortly.' });
-    if (status === 402) return json(res, 402, { error: 'The AI provider rejected the configured key.' });
-    return json(res, 502, { error: 'The assistant could not complete that request.' });
   }
-};
+
+  const latencyMs = Date.now() - startedAt;
+  const status = (lastErr && Number(lastErr.status)) || 503;
+  console.warn('[focusly:ai:metric]', JSON.stringify({
+    requestedTier: classification.tier,
+    latencyMs,
+    status
+  }));
+
+  if (status === 429) {
+    return json(res, 429, { error: 'Focusly AI is temporarily busy (quota limit). Please try again shortly.' });
+  }
+  return json(res, 503, { error: 'Focusly AI is temporarily unavailable. Please try again in a moment.' });
+}
+
+handler.MODEL_REGISTRY = MODEL_REGISTRY;
+handler.classifyComplexity = classifyComplexity;
+handler.getFallbackChain = getFallbackChain;
+module.exports = handler;

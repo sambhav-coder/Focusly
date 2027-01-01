@@ -102,6 +102,42 @@
     return error ? { ok: false, reason: error.message } : { ok: true };
   };
 
+  Cloud.resetPasswordForEmail = async function (email) {
+    await Cloud.ready;
+    if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const redirectTo = window.location.origin + '/reset-password';
+    const { error } = await client.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
+    if (error) {
+      const msg = String(error.message || '');
+      if (/rate\s*limit|too\s*many/i.test(msg)) {
+        return { ok: false, reason: 'Too many reset requests. Please wait a minute and try again.' };
+      }
+      return { ok: false, reason: 'Could not send reset email right now. Please try again.' };
+    }
+    return { ok: true };
+  };
+
+  Cloud.updatePassword = async function (newPassword) {
+    await Cloud.ready;
+    if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) {
+      return { ok: false, reason: 'Your recovery session has expired or is invalid. Please request a new reset link.' };
+    }
+    const { data, error } = await client.auth.updateUser({ password: String(newPassword || '') });
+    if (error) {
+      return { ok: false, reason: error.message || 'Could not update password.' };
+    }
+    return { ok: true, user: data && data.user };
+  };
+
+  Cloud.onAuthStateChange = async function (cb) {
+    await Cloud.ready;
+    if (!client || typeof cb !== 'function') return null;
+    return client.auth.onAuthStateChange(cb);
+  };
+
   Cloud.ensureInitialRecords = async function (session, fallback) {
     if (!session || !session.user || !db()) return;
     const uid = session.user.id;

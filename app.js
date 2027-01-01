@@ -471,6 +471,7 @@
       '<input type="email" id="li-email" autocomplete="email" required placeholder="you@example.com"></label>' +
       '<label class="field"><span class="field__label">Password *</span>' +
       '<input type="password" id="li-password" autocomplete="current-password" required placeholder="Your password"></label>' +
+      '<div class="auth-forgot-row"><button type="button" class="auth-link-btn" id="li-forgot">Forgot Password?</button></div>' +
       '</div>' +
       '<div class="reg__foot">' +
       '<button type="button" class="btn btn--ghost" data-back>Back</button>' +
@@ -480,6 +481,7 @@
 
     const err = q('.reg__error', box);
     q('[data-back]', box).addEventListener('click', () => showWelcomeAuth());
+    q('#li-forgot', box).addEventListener('click', () => showForgotPassword());
 
     const submitBtn = q('[data-submit]', box);
     submitBtn.addEventListener('click', async () => {
@@ -508,6 +510,168 @@
         return;
       }
       await completeAuthSession(res.session);
+    });
+  }
+
+  function showForgotPassword(skipPush) {
+    if (!skipPush) setPath('/forgot-password');
+    ensureSharedBg();
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Forgot Password', wide: false, dismissable: false });
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">PASSWORD RECOVERY</span>' +
+      '<h2 class="reg__title">Reset your password</h2>' +
+      '<p class="muted">Enter your registered email address and we will send you a secure recovery link.</p>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<label class="field"><span class="field__label">Registered Email *</span>' +
+      '<input type="email" id="fp-email" autocomplete="email" required placeholder="you@example.com"></label>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--ghost" data-back>Back to Login</button>' +
+      '<button type="button" class="btn btn--primary" data-submit>Send Reset Link →</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    const err = q('.reg__error', box);
+    q('[data-back]', box).addEventListener('click', () => showLogin());
+
+    const submitBtn = q('[data-submit]', box);
+    submitBtn.addEventListener('click', async () => {
+      err.textContent = '';
+      const email = ($('fp-email', box).value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.textContent = 'Please enter a valid email address.';
+        $('fp-email', box).focus();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      const res = await window.FocuslyCloud.resetPasswordForEmail(email);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Reset Link →';
+
+      if (!res.ok) {
+        err.textContent = res.reason || 'Could not send reset email.';
+        return;
+      }
+
+      box.innerHTML =
+        '<div class="reg__head">' +
+        '<span class="eyebrow">CHECK YOUR INBOX</span>' +
+        '<h2 class="reg__title">Recovery link sent</h2>' +
+        '<p class="muted">If an account is registered for <strong>' + esc(email) + '</strong>, a password reset link has been sent. Open the link in your email to create a new password.</p>' +
+        '</div>' +
+        '<div class="reg__foot">' +
+        '<button type="button" class="btn btn--primary" data-go-login>Back to Login →</button>' +
+        '</div>';
+      q('[data-go-login]', box).addEventListener('click', () => showLogin());
+    });
+  }
+
+  async function showResetPassword(skipPush) {
+    if (!skipPush) setPath('/reset-password');
+    ensureSharedBg();
+    const box = h('<div class="reg"></div>');
+    openModal(box, { label: 'Create New Password', wide: false, dismissable: false });
+
+    const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    const queryParams = new URLSearchParams(window.location.search || '');
+    const urlError = hashParams.get('error_description') || queryParams.get('error_description') || '';
+    const session = window.FocuslyCloud && window.FocuslyCloud.getSession
+      ? await window.FocuslyCloud.getSession().catch(() => null)
+      : null;
+
+    if (urlError || !session || !session.user) {
+      box.innerHTML =
+        '<div class="reg__head">' +
+        '<span class="eyebrow">RECOVERY LINK INVALID OR EXPIRED</span>' +
+        '<h2 class="reg__title">Link unavailable</h2>' +
+        '<p class="muted">' + esc(urlError || 'This password recovery link has expired, was already used, or is invalid. Please request a new reset link.') + '</p>' +
+        '</div>' +
+        '<div class="reg__foot">' +
+        '<button type="button" class="btn btn--ghost" data-go-login>Back to Login</button>' +
+        '<button type="button" class="btn btn--primary" data-go-forgot>Request New Link →</button>' +
+        '</div>';
+      q('[data-go-login]', box).addEventListener('click', () => showLogin());
+      q('[data-go-forgot]', box).addEventListener('click', () => showForgotPassword());
+      return;
+    }
+
+    box.innerHTML =
+      '<div class="reg__head">' +
+      '<span class="eyebrow">SECURE PASSWORD RESET</span>' +
+      '<h2 class="reg__title">Create New Password</h2>' +
+      '<p class="muted">Enter a strong new password (minimum 8 characters with letters and numbers).</p>' +
+      '</div>' +
+      '<div class="reg__body">' +
+      '<label class="field"><span class="field__label">Create New Password *</span>' +
+      '<div class="pw-input-wrap"><input type="password" id="rp-pass" autocomplete="new-password" minlength="8" required placeholder="Min 8 chars"><button type="button" class="pw-toggle-btn" data-toggle="rp-pass" aria-label="Show password">Show</button></div></label>' +
+      '<label class="field"><span class="field__label">Confirm New Password *</span>' +
+      '<div class="pw-input-wrap"><input type="password" id="rp-confirm" autocomplete="new-password" minlength="8" required placeholder="Repeat new password"><button type="button" class="pw-toggle-btn" data-toggle="rp-confirm" aria-label="Show password">Show</button></div></label>' +
+      '</div>' +
+      '<div class="reg__foot">' +
+      '<button type="button" class="btn btn--primary" data-submit>Update Password →</button>' +
+      '</div>' +
+      '<p class="reg__error" role="alert"></p>';
+
+    $$('.pw-toggle-btn', box).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = $(btn.getAttribute('data-toggle'), box);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
+    });
+
+    const err = q('.reg__error', box);
+    const submitBtn = q('[data-submit]', box);
+    submitBtn.addEventListener('click', async () => {
+      err.textContent = '';
+      const p1 = $('rp-pass', box).value || '';
+      const p2 = $('rp-confirm', box).value || '';
+      if (p1.length < 8 || !/[A-Za-z]/.test(p1) || !/[0-9]/.test(p1)) {
+        err.textContent = 'Password must be at least 8 characters and include both letters and numbers.';
+        $('rp-pass', box).focus();
+        return;
+      }
+      if (p1 !== p2) {
+        err.textContent = 'Passwords do not match.';
+        $('rp-confirm', box).focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Updating…';
+      const res = await window.FocuslyCloud.updatePassword(p1);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Update Password →';
+
+      if (!res.ok) {
+        err.textContent = res.reason || 'Could not update password.';
+        return;
+      }
+
+      if (window.FocuslyCloud && window.FocuslyCloud.signOut) {
+        await window.FocuslyCloud.signOut().catch(() => {});
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '/login');
+      }
+
+      box.innerHTML =
+        '<div class="reg__head">' +
+        '<span class="eyebrow">PASSWORD UPDATED</span>' +
+        '<h2 class="reg__title">Password changed ✓</h2>' +
+        '<p class="muted">Your password has been updated securely. You can now log in with your new password.</p>' +
+        '</div>' +
+        '<div class="reg__foot">' +
+        '<button type="button" class="btn btn--primary" data-go-login>Log In Now →</button>' +
+        '</div>';
+      q('[data-go-login]', box).addEventListener('click', () => showLogin());
     });
   }
 
@@ -769,11 +933,27 @@
     bindApp();
 
     const initialPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    const rawHash = window.location.hash || '';
+    const isRecoveryUrl = initialPath === '/reset-password' || /type=recovery/i.test(rawHash) || /error_description=/i.test(rawHash);
+
+    if (window.FocuslyCloud && window.FocuslyCloud.onAuthStateChange) {
+      window.FocuslyCloud.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          showResetPassword(false);
+        }
+      });
+    }
+
     const sessionPromise = window.FocuslyCloud && window.FocuslyCloud.getSession
       ? window.FocuslyCloud.getSession().catch(() => null)
       : Promise.resolve(null);
 
-    await playIntro(5000);
+    await playIntro(isRecoveryUrl ? 1200 : 5000);
+
+    if (isRecoveryUrl) {
+      await showResetPassword(true);
+      return;
+    }
 
     const session = await sessionPromise;
     if (session && session.user) {
@@ -786,6 +966,7 @@
 
     if (initialPath === '/login') showLogin(true);
     else if (initialPath === '/signup') showSignUp(true);
+    else if (initialPath === '/forgot-password') showForgotPassword(true);
     else showWelcomeAuth(initialPath === '/welcome');
   }
 

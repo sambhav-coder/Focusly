@@ -1,0 +1,27 @@
+{
+  "name": "focusly",
+  "version": "1.0.0",
+  "description": "**Train Your Mind. Conquer Your Goals.**",
+  "main": "ai.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sambhav-coder/Focusly.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sambhav-coder/Focusly/issues"
+  },
+  "homepage": "https://github.com/sambhav-coder/Focusly#readme",
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
+}

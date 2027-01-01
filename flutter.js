@@ -515,6 +515,7 @@
         '    <button type="button" class="dsa-back-btn" id="fl-th-back">← ' + esc(mod.name) + '</button>' +
         '    <button type="button" class="btn btn--mini btn--primary" id="fl-th-room">Open Learning Room (Video &amp; Notes) →</button>' +
         '    <button type="button" class="btn btn--mini" id="fl-th-complete">' + (done ? 'Completed ✓ (Undo)' : 'Mark Topic Completed ✓') + '</button>' +
+        '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="fl-th-ai">✦ Focusly AI</button>' +
         '  </div>' +
         '  <section class="fl-doc-reader fl-pdf-reader" id="fl-doc-reader">' +
         '    <div class="fl-doc-toolbar">' +
@@ -523,15 +524,21 @@
         '        <button type="button" class="btn btn--mini" id="fl-pdf-prev">◀ Prev</button>' +
         '        <span class="fl-pdf-page-ind" id="fl-pdf-page-ind">Page 1 / …</span>' +
         '        <button type="button" class="btn btn--mini" id="fl-pdf-next">Next ▶</button>' +
-        '        <button type="button" class="btn btn--mini" id="fl-pdf-zout">−</button>' +
-        '        <span class="fl-pdf-zoom-ind" id="fl-pdf-zoom-ind">115%</span>' +
-        '        <button type="button" class="btn btn--mini" id="fl-pdf-zin">+</button>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-zout" title="Zoom Out">−</button>' +
+        '        <span class="fl-pdf-zoom-ind" id="fl-pdf-zoom-ind">100%</span>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-zin" title="Zoom In">+</button>' +
+        '        <button type="button" class="btn btn--mini fl-pdf-preset" data-zoom="1">100%</button>' +
+        '        <button type="button" class="btn btn--mini fl-pdf-preset" data-zoom="1.5">150%</button>' +
+        '        <button type="button" class="btn btn--mini fl-pdf-preset" data-zoom="2">200%</button>' +
+        '        <button type="button" class="btn btn--mini fl-pdf-preset" data-zoom="3">300%</button>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-fitw">Fit Width</button>' +
+        '        <button type="button" class="btn btn--mini" id="fl-pdf-fitp">Fit Page</button>' +
         '        <button type="button" class="btn btn--mini" id="fl-doc-min">Minimize</button>' +
         '        <button type="button" class="btn btn--mini btn--primary" id="fl-doc-exp">Fullscreen</button>' +
         '      </div>' +
         '    </div>' +
         '    <div class="fl-doc-body fl-pdf-scroll" id="fl-pdf-scroll">' +
-        '      <p class="dsa-loading" id="fl-pdf-status" style="margin:24px auto;text-align:center">Rendering PDF pages…</p>' +
+        '      <p class="dsa-loading" id="fl-pdf-status" style="margin:24px auto;text-align:center">Rendering vector PDF pages…</p>' +
         '      <div class="fl-pdf-pages" id="fl-pdf-pages"></div>' +
         '    </div>' +
         '    <div class="fl-pdf-footer">' +
@@ -570,17 +577,50 @@
         pagesHost.innerHTML = '';
         if (zoomInd) zoomInd.textContent = Math.round(scale * 100) + '%';
         if (pageInd) pageInd.textContent = 'Page ' + currentPage + ' / ' + totalPages;
+        const outputScale = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 3);
+        const pdfjsLib = window.pdfjsLib;
+
         for (let p = 1; p <= totalPages; p++) {
           if (myToken !== activePdfToken) return;
           const page = await pdfDoc.getPage(p);
           const vp = page.getViewport({ scale: scale });
+          const wrap = document.createElement('div');
+          wrap.className = 'fl-pdf-page-wrap';
+          wrap.setAttribute('data-page-num', String(p));
+          wrap.style.width = Math.floor(vp.width) + 'px';
+          wrap.style.height = Math.floor(vp.height) + 'px';
+
           const canvas = document.createElement('canvas');
           canvas.className = 'fl-pdf-canvas';
-          canvas.setAttribute('data-page-num', String(p));
-          canvas.width = vp.width;
-          canvas.height = vp.height;
-          pagesHost.appendChild(canvas);
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          canvas.width = Math.floor(vp.width * outputScale);
+          canvas.height = Math.floor(vp.height * outputScale);
+          canvas.style.width = Math.floor(vp.width) + 'px';
+          canvas.style.height = Math.floor(vp.height) + 'px';
+          wrap.appendChild(canvas);
+
+          const textDiv = document.createElement('div');
+          textDiv.className = 'fl-pdf-text-layer textLayer';
+          textDiv.style.setProperty('--scale-factor', String(scale));
+          wrap.appendChild(textDiv);
+
+          pagesHost.appendChild(wrap);
+          await page.render({
+            canvasContext: canvas.getContext('2d'),
+            viewport: vp,
+            transform: [outputScale, 0, 0, outputScale, 0, 0]
+          }).promise;
+
+          if (pdfjsLib && pdfjsLib.renderTextLayer) {
+            try {
+              const textContent = await page.getTextContent();
+              await pdfjsLib.renderTextLayer({
+                textContentSource: textContent,
+                container: textDiv,
+                viewport: vp,
+                textDivs: []
+              }).promise;
+            } catch (_) {}
+          }
         }
         if (statusEl) statusEl.hidden = true;
       }
@@ -594,19 +634,58 @@
 
       container.querySelector('#fl-pdf-prev').addEventListener('click', function () { jumpToPage(currentPage - 1); });
       container.querySelector('#fl-pdf-next').addEventListener('click', function () { jumpToPage(currentPage + 1); });
-      container.querySelector('#fl-pdf-zout').addEventListener('click', function () { scale = Math.max(0.7, +(scale - 0.15).toFixed(2)); renderAllPages(); });
-      container.querySelector('#fl-pdf-zin').addEventListener('click', function () { scale = Math.min(2.2, +(scale + 0.15).toFixed(2)); renderAllPages(); });
+      container.querySelector('#fl-pdf-zout').addEventListener('click', function () { scale = Math.max(0.75, +(scale - 0.25).toFixed(2)); renderAllPages(); });
+      container.querySelector('#fl-pdf-zin').addEventListener('click', function () { scale = Math.min(3.0, +(scale + 0.25).toFixed(2)); renderAllPages(); });
+      container.querySelectorAll('.fl-pdf-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          scale = Number(btn.getAttribute('data-zoom')) || 1;
+          renderAllPages();
+        });
+      });
+      container.querySelector('#fl-pdf-fitw').addEventListener('click', async function () {
+        if (!pdfDoc) return;
+        const p1 = await pdfDoc.getPage(1);
+        const vp1 = p1.getViewport({ scale: 1 });
+        const availW = Math.max(300, scrollBox.clientWidth - 48);
+        scale = Math.max(0.75, Math.min(3.0, +(availW / vp1.width).toFixed(2)));
+        renderAllPages();
+      });
+      container.querySelector('#fl-pdf-fitp').addEventListener('click', async function () {
+        if (!pdfDoc) return;
+        const p1 = await pdfDoc.getPage(1);
+        const vp1 = p1.getViewport({ scale: 1 });
+        const availW = Math.max(300, scrollBox.clientWidth - 48);
+        const availH = Math.max(300, scrollBox.clientHeight - 36);
+        scale = Math.max(0.75, Math.min(3.0, +Math.min(availW / vp1.width, availH / vp1.height).toFixed(2)));
+        renderAllPages();
+      });
+
       scrollBox.addEventListener('scroll', function () {
-        const canvases = pagesHost.querySelectorAll('.fl-pdf-canvas');
+        const wraps = pagesHost.querySelectorAll('.fl-pdf-page-wrap');
         const top = scrollBox.scrollTop + 40;
-        for (let i = 0; i < canvases.length; i++) {
-          if (canvases[i].offsetTop <= top) currentPage = i + 1;
+        for (let i = 0; i < wraps.length; i++) {
+          if (wraps[i].offsetTop <= top) currentPage = i + 1;
         }
         if (pageInd) pageInd.textContent = 'Page ' + currentPage + ' / ' + totalPages;
       });
 
       container.querySelector('#fl-th-back').addEventListener('click', function () { navTo('/flutter/module/' + mod.slug); });
       container.querySelector('#fl-th-room').addEventListener('click', function () { navTo('/flutter/room/' + topic.id); });
+      container.querySelector('#fl-th-ai').addEventListener('click', function () {
+        if (window.FocuslyAI && FocuslyAI.open) {
+          FocuslyAI.setContext({
+            route: 'flutter-theory',
+            track: 'flutter',
+            location: 'Flutter Theory PDF Viewer',
+            module: mod.name,
+            section: sec.title,
+            topic: topic.title,
+            docUrl: th.doc_url,
+            theoryExcerpt: [th.introduction, th.definition, th.detailed_explanation].filter(Boolean).join('\n').slice(0, 1400)
+          });
+          FocuslyAI.open();
+        }
+      });
       container.querySelector('#fl-th-complete').addEventListener('click', async function (e) {
         const cur = (recordsCache[topic.id] && recordsCache[topic.id].status) || 'not_started';
         const next = cur === 'completed' ? 'not_started' : 'completed';
@@ -657,6 +736,7 @@
         '  <div class="dsa-room-breadcrumb">' +
         '    <button type="button" class="dsa-back-btn" id="fl-rm-back">← ' + esc(mod.name) + '</button>' +
         '    <button type="button" class="dsa-back-btn" id="fl-rm-theory">Read Official Theory</button>' +
+        '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="fl-rm-ai">✦ Focusly AI</button>' +
         '  </div>' +
         '  <div class="dsa-room-split">' +
         '    <div class="dsa-room-left">' +
@@ -698,6 +778,22 @@
 
       container.querySelector('#fl-rm-back').addEventListener('click', function () { navTo('/flutter/module/' + mod.slug); });
       container.querySelector('#fl-rm-theory').addEventListener('click', function () { navTo('/flutter/theory/' + topic.id); });
+      container.querySelector('#fl-rm-ai').addEventListener('click', function () {
+        if (window.FocuslyAI && FocuslyAI.open) {
+          FocuslyAI.open({
+            route: 'flutter-room',
+            track: 'flutter',
+            location: 'Flutter Learning Room',
+            module: mod.name,
+            section: sec.title,
+            topic: topic.title,
+            videoTitle: vid.title,
+            segment: vid.verified && vid.endSeconds ? (formatTime(vid.startSeconds) + ' - ' + formatTime(vid.endSeconds)) : 'Full lecture',
+            docUrl: topic.theory && topic.theory.doc_url,
+            theoryExcerpt: topic.theory ? [topic.theory.introduction, topic.theory.definition].filter(Boolean).join('\n').slice(0, 1200) : ''
+          });
+        }
+      });
       container.querySelector('#fl-toggle-fs').addEventListener('click', function (e) {
         isFullscreen = !isFullscreen;
         container.querySelector('#fl-player-card').classList.toggle('is-fullscreen', isFullscreen);

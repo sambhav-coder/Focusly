@@ -688,6 +688,7 @@
         '  <div class="dsa-room-breadcrumb">' +
         '    <button type="button" class="dsa-back-btn" id="dsa-room-back-mod">← ' + esc(item.module_name) + '</button>' +
         '    <button type="button" class="dsa-back-btn" id="dsa-room-back-all">All Modules</button>' +
+        '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="dsa-room-ai">✦ Focusly AI</button>' +
         '  </div>' +
         '  <div class="dsa-room-split" id="dsa-room-split">' +
         '    <div class="dsa-room-left">' + infoCardHtml + playerHtml + '</div>' +
@@ -701,6 +702,23 @@
       });
       container.querySelector('#dsa-room-back-all').addEventListener('click', function () {
         navTo('/dsa');
+      });
+      container.querySelector('#dsa-room-ai').addEventListener('click', function () {
+        if (window.FocuslyAI && FocuslyAI.open) {
+          const curVid = videos[activeVideoIdx] || activeVid || null;
+          FocuslyAI.open({
+            route: 'dsa-room',
+            track: 'dsa',
+            location: 'DSA Learning Room',
+            module: item.module_name,
+            subsection: item.subsection_name || '',
+            topic: item.item_title,
+            itemType: item.item_type,
+            videoTitle: curVid ? curVid.title : '',
+            segment: curVid && curVid.end_seconds ? (formatTime(curVid.start_seconds || 0) + ' - ' + formatTime(curVid.end_seconds)) : '',
+            problemStatement: item.description || (item.item_title + ' (' + item.item_type + ')')
+          });
+        }
       });
 
       // Mount YouTube IFrame Player API with exact start/end segment control
