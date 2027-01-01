@@ -183,6 +183,31 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
 
+    // Module 1 Learn the basics (12 verified items, including both Sum of Array Elements entries)
+    const m1Expected = {
+      'a2z-385': 'https://leetcode.com/problems/add-digits/',
+      'a2z-342': 'https://www.geeksforgeeks.org/problems/reverse-an-array/1',
+      'a2z-377': 'https://www.geeksforgeeks.org/problems/prime-number2314/1',
+      'a2z-343': 'https://www.geeksforgeeks.org/problems/sum-all-array-elements/1',
+      'a2z-346': 'https://oneby7.com/dsa/practice/sum-of-highest-and-lowest-frequency',
+      'a2z-345': 'https://oneby7.com/dsa/practice/second-most-frequent-element',
+      'a2z-340': 'https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1',
+      'a2z-341': 'https://oneby7.com/dsa/practice/count-odd-numbers',
+      'a2z-384': 'https://www.geeksforgeeks.org/problems/sum-all-array-elements/1',
+      'a2z-373': 'https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1',
+      'a2z-375': 'https://oneby7.com/dsa/practice/largest-digit',
+      'a2z-368': 'https://oneby7.com/dsa/practice/count-odd-digits'
+    };
+    for (const [id, url] of Object.entries(m1Expected)) {
+      const it = c.items.find(i => i.id === id);
+      assert(it, 'Missing Module 1 item ' + id);
+      assert.strictEqual(it.resources.platforms[0].url, url);
+    }
+    const container = makeMockEl();
+    await DSA.renderModule(container, 'learn-the-basics');
+    assert(container.innerHTML.includes('https://leetcode.com/problems/add-digits/'));
+    assert(container.innerHTML.includes('https://oneby7.com/dsa/practice/second-most-frequent-element'));
+
     // Module 3 Arrays Intersection of Two Sorted Arrays
     const m3 = c.items.find(i => i.id === 'a2z-45');
     assert.strictEqual(m3.official_source_url, 'https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays');
@@ -190,7 +215,6 @@ async function check(name, fn) {
     assert.strictEqual(m3.resources.platforms[0].url, 'https://www.naukri.com/code360/problems/intersection-of-arrays_1082149');
     assert.strictEqual(m3.resources.platforms[1].url, 'https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-array-1587115620/1');
     assert.strictEqual(m3.resources.platforms[1].relation, 'closely_related_alternative');
-    const container = makeMockEl();
     await DSA.renderModule(container, 'arrays');
     assert(container.innerHTML.includes('dsa-plat-btn--code360') && container.innerHTML.includes('dsa-plat-btn--geeksforgeeks'));
     assert(container.innerHTML.includes('returns distinct common elements'));
