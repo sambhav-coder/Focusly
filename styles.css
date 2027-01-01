@@ -5049,3 +5049,108 @@ body[data-track="flutter"] .project-card::before,
 @media (max-width: 600px) {
   .fl-badge-showcase-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================================
+   DSA JAVA RESOURCES SELECTOR & CARDS
+   ============================================================================ */
+.dsa-lang-selector {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(11, 15, 20, 0.9);
+  border: 1px solid rgba(248, 250, 252, 0.14);
+}
+
+.dsa-lang-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.72);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsa-lang-tab.is-active {
+  background: #2563EB;
+  color: #F8FAFC;
+  border-color: rgba(248, 250, 252, 0.2);
+}
+
+.dsa-java-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.5);
+  background: rgba(37, 99, 235, 0.14);
+  color: #93C5FD;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsa-java-pill:hover {
+  background: #2563EB;
+  color: #F8FAFC;
+}
+
+.dsa-java-res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dsa-java-res-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 15, 20, 0.82);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsa-java-res-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dsa-java-status-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.dsa-java-status-tag.is-verified {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86EFAC;
+}
+
+.dsa-java-status-tag.is-pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
+}
+
+.dsa-java-res-title {
+  margin: 0;
+  font-size: 0.83rem;
+  color: rgba(248, 250, 252, 0.78);
+}
+
+.dsa-java-res-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .dsa-java-res-grid { grid-template-columns: 1fr; }
+}

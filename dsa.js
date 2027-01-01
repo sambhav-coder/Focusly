@@ -11,8 +11,12 @@
   const DSA = {};
   let catalogPromise = null;
   let cachedCatalog = null;
+  let javaCatalogPromise = null;
+  let cachedJavaCatalog = null;
   let recordsCache = {};
   let recordsLoaded = false;
+  let javaRecordsCache = {};
+  let javaRecordsLoaded = false;
   let ytApiPromise = null;
   let activeYtPlayer = null;
   let segmentMonitor = null;
@@ -109,6 +113,26 @@
     return catalogPromise;
   }
 
+  function loadJavaCatalog() {
+    if (cachedJavaCatalog) return Promise.resolve(cachedJavaCatalog);
+    if (!javaCatalogPromise) {
+      javaCatalogPromise = fetch('/data/dsa-java-catalog.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) return { items: [], by_dsa_item_id: {} };
+          return r.json();
+        })
+        .then(function (json) {
+          cachedJavaCatalog = json || { items: [], by_dsa_item_id: {} };
+          return cachedJavaCatalog;
+        })
+        .catch(function () {
+          cachedJavaCatalog = { items: [], by_dsa_item_id: {} };
+          return cachedJavaCatalog;
+        });
+    }
+    return javaCatalogPromise;
+  }
+
   async function ensureRecordsLoaded(force) {
     if (recordsLoaded && !force) return recordsCache;
     if (window.FocuslyCloud && FocuslyCloud.loadLessonRecords) {
@@ -119,6 +143,42 @@
       }
     }
     return recordsCache;
+  }
+
+  async function ensureJavaRecordsLoaded(force) {
+    if (javaRecordsLoaded && !force) return javaRecordsCache;
+    if (window.FocuslyCloud && FocuslyCloud.loadLessonRecords) {
+      const res = await FocuslyCloud.loadLessonRecords('dsa_java');
+      if (res && res.ok) {
+        javaRecordsCache = res.records || {};
+        javaRecordsLoaded = true;
+      }
+    }
+    return javaRecordsCache;
+  }
+
+  async function setJavaItemStatus(javaEntry, nextStatus) {
+    if (!window.FocuslyCloud || !FocuslyCloud.setLessonStatus) return { ok: false };
+    const res = await FocuslyCloud.setLessonStatus('dsa_java', javaEntry.id, nextStatus);
+    if (res && res.ok) {
+      const existing = javaRecordsCache[javaEntry.id] || {};
+      javaRecordsCache[javaEntry.id] = {
+        status: nextStatus,
+        notes: existing.notes || '',
+        completed_at: nextStatus === 'completed' ? new Date().toISOString() : null,
+        updated_at: res.updatedAt
+      };
+      if (FocuslyCloud.logActivity) {
+        FocuslyCloud.logActivity({
+          type: nextStatus === 'completed' ? 'java_item_completed' : 'java_item_attempted',
+          label: (nextStatus === 'completed' ? 'Completed Java: "' : 'Updated Java: "') + javaEntry.concept_title + '"',
+          moduleName: javaEntry.excel_module,
+          itemId: javaEntry.id,
+          moduleSlug: ''
+        });
+      }
+    }
+    return res;
   }
 
   function statusOf(records, itemId) {
@@ -317,7 +377,7 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading Official Striver A2Z DSA Roadmap…</p></section>';
     try {
-      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
+      const [catalog, _records, javaCatalog] = await Promise.all([loadCatalog(), ensureRecordsLoaded(), loadJavaCatalog()]);
       const modules = buildModuleIndex(catalog);
       const analytics = computeAnalytics(catalog, records);
       const statsBySlug = {};
@@ -383,7 +443,7 @@
     cleanupPlayer();
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Loading module…</p></section>';
     try {
-      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
+      const [catalog, _records, javaCatalog] = await Promise.all([loadCatalog(), ensureRecordsLoaded(), loadJavaCatalog()]);
       const modules = buildModuleIndex(catalog);
       const mod = modules.find(function (m) { return m.slug === moduleSlug; }) || modules[0];
       if (!mod) throw new Error('Module not found.');
@@ -448,6 +508,11 @@
                 '</button>'
               : '';
 
+            const javaMatches = (javaCatalog && javaCatalog.by_dsa_item_id && javaCatalog.by_dsa_item_id[it.id]) || [];
+            const javaBtn = javaMatches.length
+              ? '<button type="button" class="dsa-java-pill" data-open-java-room="' + esc(it.id) + '" title="' + esc(javaMatches.length + ' mapped Java resource(s)') + '">Java (' + javaMatches.length + ')</button>'
+              : '';
+
             const roomBtn = '<button type="button" class="dsa-room-btn' + (hasNote ? ' has-note' : '') + '" data-open-room="' + esc(it.id) + '" title="Open Learning Room & Personal Notes">' +
               (hasNote ? 'Notes •' : 'Room') +
               '</button>';
@@ -463,6 +528,7 @@
               attemptBtn +
               platformBtns +
               ytBtn +
+              javaBtn +
               roomBtn +
               '  </div>' +
               '</li>';
@@ -497,6 +563,11 @@
       paintModuleView();
 
       container.addEventListener('click', async function (e) {
+        const javaRoomBtn = e.target.closest('[data-open-java-room]');
+        if (javaRoomBtn) {
+          navTo('/dsa/room/' + javaRoomBtn.getAttribute('data-open-java-room') + '?lang=java');
+          return;
+        }
         const roomBtn = e.target.closest('[data-open-room]');
         if (roomBtn) {
           navTo('/dsa/room/' + roomBtn.getAttribute('data-open-room'));
@@ -532,13 +603,264 @@
   /* ==============================================================
      3. LEARNING ROOM (/dsa/room/<id>)
      ============================================================== */
-  DSA.renderLearningRoom = async function (container, itemId) {
+  DSA.renderLearningRoom = async function (container, rawItemId) {
     cleanupPlayer();
+    const parts = String(rawItemId || '').split('?');
+    const itemId = parts[0];
+    const queryStr = parts[1] || (typeof window !== 'undefined' && window.location ? window.location.search.replace(/^\?/, '') : '');
+    let activeLang = new URLSearchParams(queryStr).get('lang') === 'java' ? 'java' : 'cpp';
+
     container.innerHTML = '<section class="dsa-shell"><p class="dsa-loading">Opening Learning Room…</p></section>';
     try {
-      const [catalog, records] = await Promise.all([loadCatalog(), ensureRecordsLoaded()]);
+      const [catalog, records, javaCatalog, javaRecords] = await Promise.all([
+        loadCatalog(),
+        ensureRecordsLoaded(),
+        loadJavaCatalog(),
+        ensureJavaRecordsLoaded()
+      ]);
       const item = (catalog.items || []).find(function (i) { return i.id === itemId; });
       if (!item) throw new Error('Learning item not found: ' + itemId);
+
+      const javaEntries = (javaCatalog && javaCatalog.by_dsa_item_id && javaCatalog.by_dsa_item_id[item.id]) || [];
+      let activeJavaIdx = 0;
+
+      if (activeLang === 'java' && javaEntries.length) {
+        renderJavaLearningRoom();
+        return;
+      }
+
+      function renderJavaLearningRoom() {
+        cleanupPlayer();
+        const jEntry = javaEntries[activeJavaIdx] || null;
+        const jRec = jEntry ? (javaRecords[jEntry.id] || {}) : {};
+        const jStatus = jRec.status || 'not_started';
+        const jNote = jRec.notes || '';
+        const primary = jEntry && jEntry.primary_resource;
+        const backup = jEntry && jEntry.backup_resource;
+        let activeRes = (primary && primary.hasDirectVideoId) ? primary : ((backup && backup.hasDirectVideoId) ? backup : null);
+        let jFullscreen = false;
+        let jSaveTimer = null;
+
+        const selectorBar =
+          '<div class="dsa-lang-selector" role="tablist" aria-label="DSA Resource Language">' +
+          '  <button type="button" class="dsa-lang-tab" id="dsa-tab-cpp" role="tab" aria-selected="false">Striver A2Z — C++</button>' +
+          '  <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-java" role="tab" aria-selected="true">Java Resources (' + javaEntries.length + ')</button>' +
+          '</div>';
+
+        if (!jEntry) {
+          container.innerHTML =
+            '<section class="dsa-shell dsa-room-page">' +
+            '  <div class="dsa-room-breadcrumb">' +
+            '    <button type="button" class="dsa-back-btn" id="dsa-java-back-mod">← ' + esc(item.module_name) + '</button>' +
+            '    <button type="button" class="dsa-back-btn" id="dsa-java-back-all">All Modules</button>' +
+            '  </div>' +
+            selectorBar +
+            '  <div class="dsa-info-card"><span class="dsa-eyebrow">NO MAPPED JAVA RESOURCE</span><h1>' + esc(item.item_title) + '</h1><p class="dsa-room-desc">No Java-specific video from the workbook maps directly to this item. Switch to Striver A2Z — C++ above to study the core topic.</p></div>' +
+            '</section>';
+          container.querySelector('#dsa-java-back-mod').addEventListener('click', function () { navTo('/dsa/module/' + item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')); });
+          container.querySelector('#dsa-java-back-all').addEventListener('click', function () { navTo('/dsa'); });
+          container.querySelector('#dsa-tab-cpp').addEventListener('click', function () { DSA.renderLearningRoom(container, item.id); });
+          return;
+        }
+
+        const conceptTabs = javaEntries.length > 1
+          ? '<div class="dsa-inst-tabs">' + javaEntries.map(function (je, idx) {
+              return '<button type="button" class="dsa-inst-tab' + (idx === activeJavaIdx ? ' is-active' : '') + '" data-java-idx="' + idx + '">' +
+                '<span class="dsa-inst-name">' + esc(je.mapping_status) + '</span>' +
+                '<span class="dsa-inst-title">' + esc(je.concept_title) + '</span>' +
+                '</button>';
+            }).join('') + '</div>'
+          : '';
+
+        function resourceCardHtml(res, label) {
+          if (!res) return '';
+          const playable = res.hasDirectVideoId && res.videoId;
+          const statusTxt = playable
+            ? ('Verified Video · ' + (res.timestampGuide ? ('Timestamp: ' + esc(res.timestampGuide)) : 'Direct Watch Link'))
+            : (res.resourceType === 'playlist' ? 'Playlist Reference (Single-video timestamp pending verification)' : 'Creator Reference (No direct video URL provided)');
+          return '' +
+            '<div class="dsa-java-res-card">' +
+            '  <div class="dsa-java-res-top"><span class="dsa-eyebrow">' + esc(label) + '</span><span class="dsa-java-status-tag ' + (playable ? 'is-verified' : 'is-pending') + '">' + esc(statusTxt) + '</span></div>' +
+            '  <strong>' + esc(res.creator) + '</strong>' +
+            '  <p class="dsa-java-res-title">' + esc(res.title) + '</p>' +
+            '  <div class="dsa-java-res-actions">' +
+            (playable ? '<button type="button" class="btn btn--mini btn--primary" data-play-java="' + esc(res.role) + '">Play ' + esc(label) + ' in Room</button>' : '') +
+            (res.url ? '<a class="btn btn--mini" href="' + esc(res.url) + '" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>' : '') +
+            '  </div>' +
+            '</div>';
+        }
+
+        const playerSection = activeRes
+          ? '<div class="dsa-player-card" id="dsa-java-player-card">' +
+            '  <div class="dsa-player-toolbar">' +
+            '    <div><span class="dsa-inst-badge">' + esc(activeRes.creator) + ' (Java)</span><span class="dsa-vid-title">' + esc(activeRes.title) + '</span>' +
+            (activeRes.startSeconds > 0 ? '<div class="dsa-seg-meta">Starts at <b>' + formatTime(activeRes.startSeconds) + '</b></div>' : '') +
+            '    </div>' +
+            '    <button type="button" class="btn btn--mini" id="dsa-java-fs">Fullscreen Mode</button>' +
+            '  </div>' +
+            '  <div class="dsa-iframe-wrap"><div id="dsa-java-yt-host"></div></div>' +
+            '</div>'
+          : '<div class="dsa-player-card dsa-player-card--empty">' +
+            '  <span class="dsa-eyebrow">PENDING SINGLE-VIDEO VERIFICATION</span>' +
+            '  <p>This Java resource is a playlist or creator reference without a verified single-video ID. Use the verified YouTube link below or switch to Striver A2Z — C++.</p>' +
+            '</div>';
+
+        const modSlugJ = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+        container.innerHTML =
+          '<section class="dsa-shell dsa-room-page" aria-label="Java Learning Room">' +
+          '  <div class="dsa-room-breadcrumb">' +
+          '    <button type="button" class="dsa-back-btn" id="dsa-java-back-mod">← ' + esc(item.module_name) + '</button>' +
+          '    <button type="button" class="dsa-back-btn" id="dsa-java-back-all">All Modules</button>' +
+          '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="dsa-java-ai">✦ Focusly AI</button>' +
+          '  </div>' +
+          selectorBar +
+          conceptTabs +
+          '  <div class="dsa-room-split">' +
+          '    <div class="dsa-room-left">' +
+          '      <div class="dsa-info-card">' +
+          '        <div class="dsa-info-top">' +
+          '          <span class="dsa-type-badge dsa-type-badge--question">JAVA · ' + esc(jEntry.difficulty.toUpperCase()) + '</span>' +
+          '          <span class="dsa-info-sub">' + esc(jEntry.excel_module) + ' · ' + esc(jEntry.excel_subsection) + '</span>' +
+          '        </div>' +
+          '        <h1 class="dsa-room-title">' + esc(jEntry.concept_title) + '</h1>' +
+          '        <p class="dsa-room-desc"><b>Mapping (' + esc(jEntry.mapping_status) + '):</b> ' + esc(jEntry.mapping_explanation) + '</p>' +
+          '        <div class="dsa-room-progress">' +
+          '          <span class="dsa-status-pill dsa-status-pill--' + esc(jStatus) + '" id="dsa-java-pill">' + (jStatus === 'completed' ? 'Java Completed ✓' : (jStatus === 'in_progress' ? 'Java Attempted' : 'Java Not Started')) + '</span>' +
+          '          <button type="button" class="btn btn--mini" id="dsa-java-attempt">' + (jStatus === 'in_progress' ? 'Clear Attempted' : 'Mark Attempted') + '</button>' +
+          '          <button type="button" class="btn btn--mini btn--primary" id="dsa-java-complete">' + (jStatus === 'completed' ? 'Undo Java Completion' : 'Mark Java Completed ✓') + '</button>' +
+          '        </div>' +
+          '        <div class="dsa-java-res-grid">' +
+          resourceCardHtml(primary, 'Primary Creator') +
+          resourceCardHtml(backup, 'Backup Creator') +
+          '        </div>' +
+          '      </div>' +
+          playerSection +
+          '    </div>' +
+          '    <div class="dsa-room-right">' +
+          '      <aside class="dsa-notes-card">' +
+          '        <div class="dsa-notes-head"><div><span class="dsa-eyebrow">INDEPENDENT JAVA NOTES</span><h2>Java Study Notes</h2></div><span class="dsa-notes-status" id="dsa-java-notes-status">' + (jNote ? 'Loaded from Supabase' : 'Ready') + '</span></div>' +
+          '        <textarea id="dsa-java-notes-ta" class="dsa-notes-textarea" placeholder="Write Java implementation notes, Collections API usage, and complexity…">' + esc(jNote) + '</textarea>' +
+          '        <div class="dsa-notes-actions"><button type="button" class="btn btn--primary" id="dsa-java-notes-save">Save Java Notes</button><button type="button" class="btn btn--mini dsa-notes-del" id="dsa-java-notes-del">Delete</button></div>' +
+          '      </aside>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>';
+
+        container.querySelector('#dsa-java-back-mod').addEventListener('click', function () { navTo('/dsa/module/' + modSlugJ); });
+        container.querySelector('#dsa-java-back-all').addEventListener('click', function () { navTo('/dsa'); });
+        container.querySelector('#dsa-tab-cpp').addEventListener('click', function () { DSA.renderLearningRoom(container, item.id); });
+        container.querySelector('#dsa-java-ai').addEventListener('click', function () {
+          if (window.FocuslyAI && FocuslyAI.open) {
+            FocuslyAI.open({
+              route: 'dsa-room',
+              track: 'dsa',
+              location: 'DSA Learning Room (Java Resources)',
+              module: jEntry.excel_module,
+              subsection: jEntry.excel_subsection,
+              topic: jEntry.concept_title,
+              itemType: 'java-concept',
+              videoTitle: activeRes ? activeRes.title : '',
+              segment: activeRes && activeRes.timestampGuide ? activeRes.timestampGuide : '',
+              problemStatement: 'Java DSA Concept: ' + jEntry.concept_title + ' (Mapped to Striver: ' + item.item_title + ')'
+            });
+          }
+        });
+
+        container.querySelectorAll('[data-java-idx]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            activeJavaIdx = Number(b.getAttribute('data-java-idx')) || 0;
+            renderJavaLearningRoom();
+          });
+        });
+
+        function mountJavaVideo(res) {
+          cleanupPlayer();
+          if (!res || !res.hasDirectVideoId || !res.videoId) return;
+          ensureYouTubeAPI().then(function (YT) {
+            const host = container.querySelector('#dsa-java-yt-host');
+            if (!host) return;
+            activeYtPlayer = new YT.Player('dsa-java-yt-host', {
+              videoId: res.videoId,
+              playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, start: res.startSeconds || 0, origin: window.location.origin },
+              events: {
+                onReady: function (ev) { if (res.startSeconds > 0) ev.target.seekTo(res.startSeconds, true); }
+              }
+            });
+          }).catch(function () {});
+        }
+
+        if (activeRes) mountJavaVideo(activeRes);
+
+        container.querySelectorAll('[data-play-java]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const role = btn.getAttribute('data-play-java');
+            const targetRes = role === 'backup' ? backup : primary;
+            if (targetRes && targetRes.hasDirectVideoId) {
+              activeRes = targetRes;
+              mountJavaVideo(targetRes);
+            }
+          });
+        });
+
+        const fsBtn = container.querySelector('#dsa-java-fs');
+        if (fsBtn) {
+          fsBtn.addEventListener('click', function () {
+            jFullscreen = !jFullscreen;
+            const pc = container.querySelector('#dsa-java-player-card');
+            if (pc) pc.classList.toggle('is-fullscreen', jFullscreen);
+            fsBtn.textContent = jFullscreen ? 'Compact Mode' : 'Fullscreen Mode';
+          });
+        }
+
+        function syncJavaPill(st) {
+          const pill = container.querySelector('#dsa-java-pill');
+          const att = container.querySelector('#dsa-java-attempt');
+          const cmp = container.querySelector('#dsa-java-complete');
+          if (pill) {
+            pill.className = 'dsa-status-pill dsa-status-pill--' + st;
+            pill.textContent = st === 'completed' ? 'Java Completed ✓' : (st === 'in_progress' ? 'Java Attempted' : 'Java Not Started');
+          }
+          if (att) att.textContent = st === 'in_progress' ? 'Clear Attempted' : 'Mark Attempted';
+          if (cmp) cmp.textContent = st === 'completed' ? 'Undo Java Completion' : 'Mark Java Completed ✓';
+        }
+
+        container.querySelector('#dsa-java-attempt').addEventListener('click', async function () {
+          const cur = (javaRecordsCache[jEntry.id] && javaRecordsCache[jEntry.id].status) || 'not_started';
+          const next = cur === 'in_progress' ? 'not_started' : 'in_progress';
+          const r = await setJavaItemStatus(jEntry, next);
+          if (r && r.ok) syncJavaPill(next);
+        });
+        container.querySelector('#dsa-java-complete').addEventListener('click', async function () {
+          const cur = (javaRecordsCache[jEntry.id] && javaRecordsCache[jEntry.id].status) || 'not_started';
+          const next = cur === 'completed' ? 'not_started' : 'completed';
+          const r = await setJavaItemStatus(jEntry, next);
+          if (r && r.ok) syncJavaPill(next);
+        });
+
+        const jTa = container.querySelector('#dsa-java-notes-ta');
+        const jStEl = container.querySelector('#dsa-java-notes-status');
+        async function saveJavaNotes(txt) {
+          if (jStEl) jStEl.textContent = 'Saving…';
+          const curSt = (javaRecordsCache[jEntry.id] && javaRecordsCache[jEntry.id].status) || 'not_started';
+          if (window.FocuslyCloud && FocuslyCloud.saveLessonNote) {
+            const r = await FocuslyCloud.saveLessonNote('dsa_java', jEntry.id, txt, curSt);
+            if (r && r.ok) {
+              javaRecordsCache[jEntry.id] = { status: curSt, notes: txt, updated_at: r.updatedAt };
+              if (jStEl) jStEl.textContent = txt ? 'Saved to Supabase ✓' : 'Notes cleared';
+              return;
+            }
+          }
+          if (jStEl) jStEl.textContent = 'Save failed';
+        }
+        jTa.addEventListener('input', function () {
+          if (jStEl) jStEl.textContent = 'Unsaved…';
+          clearTimeout(jSaveTimer);
+          jSaveTimer = setTimeout(function () { saveJavaNotes(jTa.value); }, 900);
+        });
+        container.querySelector('#dsa-java-notes-save').addEventListener('click', function () { clearTimeout(jSaveTimer); saveJavaNotes(jTa.value); });
+        container.querySelector('#dsa-java-notes-del').addEventListener('click', function () { clearTimeout(jSaveTimer); jTa.value = ''; saveJavaNotes(''); });
+      }
 
       const modSlug = item.module_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const videos = (item.resources && item.resources.videos) || [];
@@ -681,11 +1003,19 @@
         '    <button type="button" class="dsa-back-btn" id="dsa-room-back-all">All Modules</button>' +
         '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="dsa-room-ai">✦ Focusly AI</button>' +
         '  </div>' +
+        '  <div class="dsa-lang-selector" role="tablist" aria-label="DSA Resource Language">' +
+        '    <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-cpp" role="tab" aria-selected="true">Striver A2Z — C++</button>' +
+        '    <button type="button" class="dsa-lang-tab" id="dsa-tab-java" role="tab" aria-selected="false">Java Resources' + (javaEntries.length ? ' (' + javaEntries.length + ')' : '') + '</button>' +
+        '  </div>' +
         '  <div class="dsa-room-split" id="dsa-room-split">' +
         '    <div class="dsa-room-left">' + infoCardHtml + playerHtml + '</div>' +
         '    <div class="dsa-room-right">' + notesHtml + '</div>' +
         '  </div>' +
         '</section>';
+
+      container.querySelector('#dsa-tab-java').addEventListener('click', function () {
+        renderJavaLearningRoom();
+      });
 
       container.querySelector('#dsa-room-back-mod').addEventListener('click', function () {
         navTo('/dsa/module/' + modSlug);
@@ -1000,10 +1330,14 @@
     cleanupPlayer();
     recordsCache = {};
     recordsLoaded = false;
+    javaRecordsCache = {};
+    javaRecordsLoaded = false;
   };
 
   DSA.loadCatalog = loadCatalog;
+  DSA.loadJavaCatalog = loadJavaCatalog;
   DSA.ensureRecordsLoaded = ensureRecordsLoaded;
+  DSA.ensureJavaRecordsLoaded = ensureJavaRecordsLoaded;
   DSA.computeAnalytics = computeAnalytics;
   DSA.cleanupPlayer = cleanupPlayer;
   DSA._parseSegment = parseSegment;
