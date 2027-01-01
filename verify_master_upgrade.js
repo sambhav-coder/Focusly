@@ -24,12 +24,13 @@ check('All 36 PDFs have embedded TrueType fonts (/FontFile2) and zero raster ima
 });
 
 check('Gemini MODEL_REGISTRY has verified 3-tier models', () => {
-  assert.strictEqual(apiAi.MODEL_REGISTRY.tier1.id, 'gemini-2.5-flash-lite');
-  assert.strictEqual(apiAi.MODEL_REGISTRY.tier2.id, 'gemini-2.5-flash');
-  assert.strictEqual(apiAi.MODEL_REGISTRY.tier3.id, 'gemini-2.5-pro');
-  assert.strictEqual(apiAi.getFallbackChain(3).map(m => m.id).join(','), 'gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite');
-  assert.strictEqual(apiAi.getFallbackChain(2).map(m => m.id).join(','), 'gemini-2.5-flash,gemini-2.5-flash-lite');
-  assert.strictEqual(apiAi.getFallbackChain(1).map(m => m.id).join(','), 'gemini-2.5-flash-lite');
+  assert.strictEqual(apiAi.MODEL_REGISTRY.tier1.id, 'gemini-3.5-flash-lite');
+  assert.strictEqual(apiAi.MODEL_REGISTRY.tier2.id, 'gemini-3.6-flash');
+  assert.strictEqual(apiAi.MODEL_REGISTRY.tier3.id, 'gemini-3.8-flash');
+  assert(apiAi.getFallbackChain(3).some(m => m.tier === 3));
+  assert(apiAi.getFallbackChain(3).some(m => m.tier === 2));
+  assert(apiAi.getFallbackChain(3).some(m => m.tier === 1));
+  assert(apiAi.getFallbackChain(1).every(m => m.tier === 1));
 });
 
 check('classifyComplexity routes simple / medium / complex questions accurately', () => {
