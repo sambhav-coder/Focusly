@@ -182,7 +182,15 @@ async function check(name, fn) {
     assert.strictEqual(c.items.find(i => i.id === 'a2z-323').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-322').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/rod-cutting0840/1');
     assert.strictEqual(c.items.find(i => i.id === 'a2z-315').resources.platforms[0].url, 'https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1');
+
+    // Module 16 Traversal Techniques GFG multi-link popover
     const container = makeMockEl();
+    const m529 = c.items.find(i => i.id === 'a2z-529');
+    assert.strictEqual(m529.resources.platforms[0].links.length, 2);
+    await DSA.renderModule(container, 'graphs');
+    assert(container.innerHTML.includes('BFS of Graph') && container.innerHTML.includes('DFS of Graph'), 'Missing GFG BFS/DFS popover labels');
+    assert(container.innerHTML.includes('https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/0'));
+    assert(container.innerHTML.includes('https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1'));
     await DSA.renderModule(container, 'maths');
     assert(container.innerHTML.includes('https://takeuforward.org/practice/dsa/print-all-primes-till-n'), 'Missing TUF link on a2z-653');
     assert(container.innerHTML.includes('https://algomaster.io/learn/dsa/print-primes-up-to-n'), 'Missing AlgoMaster link on a2z-653');

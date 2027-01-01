@@ -508,6 +508,17 @@
               : '<button type="button" class="dsa-item-link dsa-item-link--btn' + (st === 'completed' ? ' is-done' : '') + '" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
 
             const platformBtns = platforms.map(function (p) {
+              if (Array.isArray(p.links) && p.links.length > 1) {
+                const popLinks = p.links.map(function (lk) {
+                  return '<a class="dsa-plat-pop-link" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.label) + ' ↗</a>';
+                }).join('');
+                return '<span class="dsa-plat-pop-wrap">' +
+                  '<button type="button" class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" data-plat-pop-btn aria-expanded="false" title="Practice on ' + esc(p.platform) + ' (' + p.links.length + ' problems)" aria-label="Practice on ' + esc(p.platform) + '">' +
+                  platformIconSvg(p.platform) +
+                  '</button>' +
+                  '<div class="dsa-plat-popover" hidden>' + popLinks + '</div>' +
+                  '</span>';
+              }
               const tip = p.platform === 'AlgoMaster' ? 'Practice on AlgoMaster' : ('Open on ' + p.platform);
               return '<a class="dsa-plat-btn dsa-plat-btn--' + esc(p.platform.toLowerCase()) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
                 platformIconSvg(p.platform) +
@@ -568,6 +579,23 @@
       paintModuleView();
 
       container.addEventListener('click', async function (e) {
+        const popBtn = e.target.closest('[data-plat-pop-btn]');
+        if (popBtn) {
+          const wrap = popBtn.closest('.dsa-plat-pop-wrap');
+          const pop = wrap && wrap.querySelector('.dsa-plat-popover');
+          const willOpen = pop ? pop.hidden : false;
+          Array.prototype.forEach.call(container.querySelectorAll('.dsa-plat-popover'), function (el) { el.hidden = true; });
+          Array.prototype.forEach.call(container.querySelectorAll('[data-plat-pop-btn]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
+          if (pop && willOpen) {
+            pop.hidden = false;
+            popBtn.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        if (!e.target.closest('.dsa-plat-pop-wrap')) {
+          Array.prototype.forEach.call(container.querySelectorAll('.dsa-plat-popover'), function (el) { el.hidden = true; });
+          Array.prototype.forEach.call(container.querySelectorAll('[data-plat-pop-btn]'), function (el) { el.setAttribute('aria-expanded', 'false'); });
+        }
         const javaRoomBtn = e.target.closest('[data-open-java-room]');
         if (javaRoomBtn) {
           navTo('/dsa/room/' + javaRoomBtn.getAttribute('data-open-java-room') + '?lang=java');
@@ -1039,6 +1067,12 @@
           '</div>';
 
       const platformLinksHtml = platforms.map(function (p) {
+        if (Array.isArray(p.links) && p.links.length > 1) {
+          return p.links.map(function (lk) {
+            return '<a class="dsa-ext-pill" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' +
+              platformIconSvg(p.platform) + '<span>' + esc(p.platform + ': ' + lk.label) + '</span></a>';
+          }).join('');
+        }
         return '<a class="dsa-ext-pill" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' +
           platformIconSvg(p.platform) + '<span>' + esc(p.platform) + '</span></a>';
       }).join('');

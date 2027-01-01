@@ -5155,3 +5155,44 @@ body[data-track="flutter"] .project-card::before,
 @media (max-width: 720px) {
   .dsa-java-res-grid { grid-template-columns: 1fr; }
 }
+
+.dsa-plat-pop-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.dsa-plat-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 170px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #0B0F14;
+  border: 1px solid rgba(37, 99, 235, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dsa-plat-popover[hidden] {
+  display: none !important;
+}
+
+.dsa-plat-pop-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dsa-plat-pop-link:hover {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93C5FD;
+}
