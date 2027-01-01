@@ -486,12 +486,6 @@
                 '</button>'
               : '';
 
-            const attemptBtn = isEligible && st !== 'completed'
-              ? '<button type="button" class="dsa-attempt-btn' + (st === 'in_progress' ? ' is-attempted' : '') + '" data-toggle-attempt="' + esc(it.id) + '" title="' + (st === 'in_progress' ? 'Marked as Attempted' : 'Mark as Attempted') + '">' +
-                (st === 'in_progress' ? 'Attempted' : 'Attempt') +
-                '</button>'
-              : '';
-
             const titleEl = isQuestion
               ? '<a class="dsa-item-link' + (st === 'completed' ? ' is-done' : '') + '" href="' + esc(it.official_source_url) + '" target="_blank" rel="noopener noreferrer" title="Practice on TakeUForward">' + esc(it.item_title) + '</a>'
               : '<button type="button" class="dsa-item-link dsa-item-link--btn' + (st === 'completed' ? ' is-done' : '') + '" data-open-room="' + esc(it.id) + '">' + esc(it.item_title) + '</button>';
@@ -508,11 +502,6 @@
                 '</button>'
               : '';
 
-            const javaMatches = (javaCatalog && javaCatalog.by_dsa_item_id && javaCatalog.by_dsa_item_id[it.id]) || [];
-            const javaBtn = javaMatches.length
-              ? '<button type="button" class="dsa-java-pill" data-open-java-room="' + esc(it.id) + '" title="' + esc(javaMatches.length + ' mapped Java resource(s)') + '">Java (' + javaMatches.length + ')</button>'
-              : '';
-
             const roomBtn = '<button type="button" class="dsa-room-btn' + (hasNote ? ' has-note' : '') + '" data-open-room="' + esc(it.id) + '" title="Open Learning Room & Personal Notes">' +
               (hasNote ? 'Notes •' : 'Room') +
               '</button>';
@@ -525,10 +514,8 @@
               titleEl +
               '  </div>' +
               '  <div class="dsa-item-actions">' +
-              attemptBtn +
               platformBtns +
               ytBtn +
-              javaBtn +
               roomBtn +
               '  </div>' +
               '</li>';
@@ -662,9 +649,9 @@
         let jSaveTimer = null;
 
         const selectorBar =
-          '<div class="dsa-lang-selector" role="tablist" aria-label="DSA Resource Language">' +
-          '  <button type="button" class="dsa-lang-tab" id="dsa-tab-cpp" role="tab" aria-selected="false">Striver A2Z — C++</button>' +
-          '  <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-java" role="tab" aria-selected="true">Java Resources (' + javaEntries.length + ')</button>' +
+          '<div class="dsa-lang-selector" role="tablist" aria-label="DSA Content Track">' +
+          '  <button type="button" class="dsa-lang-tab" id="dsa-tab-cpp" role="tab" aria-selected="false">Striver A2Z Content</button>' +
+          '  <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-java" role="tab" aria-selected="true">Java Content' + (javaEntries.length ? ' (' + javaEntries.length + ')' : '') + '</button>' +
           '</div>';
 
         if (!jEntry) {
@@ -740,6 +727,7 @@
           '      <div class="dsa-info-card">' +
           '        <div class="dsa-info-top">' +
           '          <span class="dsa-type-badge dsa-type-badge--question">JAVA · ' + esc(jEntry.difficulty.toUpperCase()) + '</span>' +
+          (jEntry.origin_label ? '<span class="dsa-java-status-tag is-verified">' + esc(jEntry.origin_label) + '</span>' : '') +
           '          <span class="dsa-info-sub">' + esc(jEntry.excel_module) + ' · ' + esc(jEntry.excel_subsection) + '</span>' +
           '        </div>' +
           '        <h1 class="dsa-room-title">' + esc(jEntry.concept_title) + '</h1>' +
@@ -1029,9 +1017,9 @@
         '    <button type="button" class="dsa-back-btn" id="dsa-room-back-all">All Modules</button>' +
         '    <button type="button" class="btn btn--mini fl-ai-launch-btn" id="dsa-room-ai">✦ Focusly AI</button>' +
         '  </div>' +
-        '  <div class="dsa-lang-selector" role="tablist" aria-label="DSA Resource Language">' +
-        '    <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-cpp" role="tab" aria-selected="true">Striver A2Z — C++</button>' +
-        '    <button type="button" class="dsa-lang-tab" id="dsa-tab-java" role="tab" aria-selected="false">Java Resources' + (javaEntries.length ? ' (' + javaEntries.length + ')' : '') + '</button>' +
+        '  <div class="dsa-lang-selector" role="tablist" aria-label="DSA Content Track">' +
+        '    <button type="button" class="dsa-lang-tab is-active" id="dsa-tab-cpp" role="tab" aria-selected="true">Striver A2Z Content</button>' +
+        '    <button type="button" class="dsa-lang-tab" id="dsa-tab-java" role="tab" aria-selected="false">Java Content' + (javaEntries.length ? ' (' + javaEntries.length + ')' : '') + '</button>' +
         '  </div>' +
         '  <div class="dsa-room-split" id="dsa-room-split">' +
         '    <div class="dsa-room-left">' + infoCardHtml + playerHtml + '</div>' +

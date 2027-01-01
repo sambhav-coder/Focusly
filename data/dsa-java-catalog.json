@@ -5,13 +5,15 @@
     "excel_modules": 18,
     "excel_subsections": 37,
     "excel_concepts": 106,
-    "mapped_dsa_items_count": 220,
+    "mapped_dsa_items_count": 222,
     "concept_mapping_counts": {
       "Exact Match": 88,
       "Strong Conceptual Match": 12,
       "Partial Match": 6,
       "Unmapped — No Relevant Existing Java Concept": 0
-    }
+    },
+    "legacy_restored_concepts": 2,
+    "total_java_concepts": 108
   },
   "items": [
     {
@@ -5959,6 +5961,86 @@
         "isDuplicateAcrossRows": true,
         "mappingStatus": "No verified direct video URL found"
       }
+    },
+    {
+      "id": "java-legacy-a2z-17132",
+      "source_sheet": "Legacy dsa-catalog.json",
+      "source_row": 2,
+      "source_type": "legacy_restored",
+      "origin_label": "Legacy Restored Resource",
+      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
+      "excel_subsection": "1.1 Fundamentals of Programming",
+      "concept_title": "Programming and What Are Computers? (Java / Kunal Kushwaha)",
+      "difficulty": "Easy",
+      "mapping_status": "Exact Match",
+      "confidence": "High",
+      "mapping_explanation": "Restored from original Focusly M1S1 catalogue (not present in Excel v7).",
+      "mapped_dsa_ids": [
+        "a2z-17132"
+      ],
+      "mapped_dsa_titles": [
+        "Programming and What Are Computers?"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Kunal Kushwaha",
+        "title": "Introduction to Programming - Types of Languages, Memory Management",
+        "url": "https://www.youtube.com/watch?v=wn49bJOYAZM",
+        "videoId": "wn49bJOYAZM",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Introduction to Programming - Types of Languages, Memory Management",
+        "verifiedChannel": "Kunal Kushwaha",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "Verified and mapped"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-legacy-a2z-17138",
+      "source_sheet": "Legacy dsa-catalog.json",
+      "source_row": 7,
+      "source_type": "legacy_restored",
+      "origin_label": "Legacy Restored Resource",
+      "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
+      "excel_subsection": "1.1 Fundamentals of Programming",
+      "concept_title": "First Java Program - Input/Output, Debugging and Datatypes",
+      "difficulty": "Easy",
+      "mapping_status": "Exact Match",
+      "confidence": "High",
+      "mapping_explanation": "Restored from original Focusly M1S1 catalogue (not present in Excel v7).",
+      "mapped_dsa_ids": [
+        "a2z-17138"
+      ],
+      "mapped_dsa_titles": [
+        "Programming Languages and Choosing a Path"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Kunal Kushwaha",
+        "title": "First Java Program - Input/Output, Debugging and Datatypes",
+        "url": "https://www.youtube.com/watch?v=TAtrPoaJ7gc",
+        "videoId": "TAtrPoaJ7gc",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "timestampGuide": "",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "First Java Program - Input/Output, Debugging and Datatypes",
+        "verifiedChannel": "Kunal Kushwaha",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "Verified and mapped"
+      },
+      "backup_resource": null
     }
   ],
   "by_dsa_item_id": {
@@ -20728,6 +20810,90 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "Verified and mapped"
         }
+      }
+    ],
+    "a2z-17132": [
+      {
+        "id": "java-legacy-a2z-17132",
+        "source_sheet": "Legacy dsa-catalog.json",
+        "source_row": 2,
+        "source_type": "legacy_restored",
+        "origin_label": "Legacy Restored Resource",
+        "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
+        "excel_subsection": "1.1 Fundamentals of Programming",
+        "concept_title": "Programming and What Are Computers? (Java / Kunal Kushwaha)",
+        "difficulty": "Easy",
+        "mapping_status": "Exact Match",
+        "confidence": "High",
+        "mapping_explanation": "Restored from original Focusly M1S1 catalogue (not present in Excel v7).",
+        "mapped_dsa_ids": [
+          "a2z-17132"
+        ],
+        "mapped_dsa_titles": [
+          "Programming and What Are Computers?"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Kunal Kushwaha",
+          "title": "Introduction to Programming - Types of Languages, Memory Management",
+          "url": "https://www.youtube.com/watch?v=wn49bJOYAZM",
+          "videoId": "wn49bJOYAZM",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Introduction to Programming - Types of Languages, Memory Management",
+          "verifiedChannel": "Kunal Kushwaha",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "Verified and mapped"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-17138": [
+      {
+        "id": "java-legacy-a2z-17138",
+        "source_sheet": "Legacy dsa-catalog.json",
+        "source_row": 7,
+        "source_type": "legacy_restored",
+        "origin_label": "Legacy Restored Resource",
+        "excel_module": "MODULE 01 — STEP 1: LEARN THE BASICS",
+        "excel_subsection": "1.1 Fundamentals of Programming",
+        "concept_title": "First Java Program - Input/Output, Debugging and Datatypes",
+        "difficulty": "Easy",
+        "mapping_status": "Exact Match",
+        "confidence": "High",
+        "mapping_explanation": "Restored from original Focusly M1S1 catalogue (not present in Excel v7).",
+        "mapped_dsa_ids": [
+          "a2z-17138"
+        ],
+        "mapped_dsa_titles": [
+          "Programming Languages and Choosing a Path"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "Kunal Kushwaha",
+          "title": "First Java Program - Input/Output, Debugging and Datatypes",
+          "url": "https://www.youtube.com/watch?v=TAtrPoaJ7gc",
+          "videoId": "TAtrPoaJ7gc",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "timestampGuide": "",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "First Java Program - Input/Output, Debugging and Datatypes",
+          "verifiedChannel": "Kunal Kushwaha",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "Verified and mapped"
+        },
+        "backup_resource": null
       }
     ]
   }

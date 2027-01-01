@@ -66,11 +66,19 @@ async function check(name, fn) {
     assert.strictEqual(c.items.filter(i => i.item_type === 'contest').length, 16);
   });
 
-  await check('Java catalog loads 106 concepts with valid mapped DSA IDs & oEmbed verification', async () => {
+  await check('Java catalog loads 106 Excel + 2 Legacy Restored M1S1 concepts (108 total)', async () => {
     const jc = await DSA.loadJavaCatalog();
     assert.strictEqual(jc.summary.excel_modules, 18);
     assert.strictEqual(jc.summary.excel_subsections, 37);
-    assert.strictEqual(jc.items.length, 106);
+    assert.strictEqual(jc.items.length, 108);
+    const excelItems = jc.items.filter(x => x.source_type !== 'legacy_restored');
+    const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
+    assert.strictEqual(excelItems.length, 106);
+    assert.strictEqual(legacyItems.length, 2);
+    assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
+    assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
+    assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
+    assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].origin_label, 'Legacy Restored Resource');
 
     const dsaIdSet = new Set(dsaCat.items.map(i => i.id));
     jc.items.forEach(entry => {
@@ -120,13 +128,17 @@ async function check(name, fn) {
 
     await DSA.renderModule(container, 'binary-search');
     assert(container.innerHTML.includes('Search X in sorted array'), 'Module did not render items');
+    assert(!container.innerHTML.includes('dsa-attempt-btn'), 'Redundant Attempt button still in module UI');
+    assert(!container.innerHTML.includes('dsa-java-pill'), 'Redundant Java pill still in module UI');
+    assert(container.innerHTML.includes('dsa-room-btn'), 'Single Room entry button missing');
     assert(!container.innerHTML.includes('dsa-error'), `Module rendered error: ${container.innerHTML}`);
 
     await DSA.renderLearningRoom(container, 'a2z-81');
-    assert(container.innerHTML.includes('dsa-tab-cpp') && container.innerHTML.includes('dsa-tab-java'), 'C++ room missing selector');
+    assert(container.innerHTML.includes('Striver A2Z Content') && container.innerHTML.includes('Java Content'), 'Room tabs missing');
     assert(!container.innerHTML.includes('dsa-error'), `C++ room rendered error: ${container.innerHTML}`);
 
-    await DSA.renderLearningRoom(container, 'a2z-81?lang=java');
+    await DSA.renderLearningRoom(container, 'a2z-17132?lang=java');
+    assert(container.innerHTML.includes('Legacy Restored Resource'), 'Restored M1S1 lecture badge missing');
     assert(container.innerHTML.includes('Java Study Notes'), 'Java room did not render');
     assert(!container.innerHTML.includes('dsa-error'), `Java room rendered error: ${container.innerHTML}`);
   });
