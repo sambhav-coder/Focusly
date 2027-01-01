@@ -296,6 +296,26 @@ async function check(name, fn) {
     await DSA.renderModule(container, 'heaps');
     assert(container.innerHTML.includes('dsa-plat-btn--profound-academy') && container.innerHTML.includes('dsa-plat-btn--code360'));
 
+    // Module 19 Strings (Advanced Algo) verified Java videos (9/9)
+    const m19Videos = {
+      'a2z-984': 'SSe8mZymGGY',
+      'a2z-983': 'FB6wSdPjVGw',
+      'a2z-982': '7LzragBjiDU',
+      'a2z-2399': '_Rya-4PiHhU',
+      'a2z-979': '_Rya-4PiHhU',
+      'a2z-981': 'RtaBjJaD6-s',
+      'a2z-977': 'xDlueq2XUEY',
+      'a2z-980': 'Q4hCB2H7_pA',
+      'a2z-978': 'fiC09B8Als4'
+    };
+    for (const [id, vid] of Object.entries(m19Videos)) {
+      const it = c.items.find(i => i.id === id);
+      assert(it && it.resources.videos.length === 1, 'Missing video on ' + id);
+      assert.strictEqual(it.resources.videos[0].video_id, vid);
+    }
+    await DSA.renderLearningRoom(container, 'a2z-984');
+    assert(container.innerHTML.includes('Reverse Words in a String'));
+
     // Module 16 Traversal Techniques GFG multi-link popover
     const m529 = c.items.find(i => i.id === 'a2z-529');
     assert.strictEqual(m529.resources.platforms[0].links.length, 2);

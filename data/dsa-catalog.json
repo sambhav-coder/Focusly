@@ -17985,7 +17985,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "Smart Programming",
+            "title": "Reverse Words in a String | Leetcode 151 | 3 Optimized Ways (Java)",
+            "url": "https://www.youtube.com/watch?v=SSe8mZymGGY",
+            "video_id": "SSe8mZymGGY",
+            "topic_association": "Strings (Advanced Algo) / Medium Problems",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Reverse every word in a string - DSA Practice | takeUforward",
@@ -18015,7 +18024,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "ShashCode (Shashwat Tiwari)",
+            "title": "Bracket Balancing - Count Minimum Bracket Removal (GFG Problem) | Java DSA",
+            "url": "https://www.youtube.com/watch?v=FB6wSdPjVGw",
+            "video_id": "FB6wSdPjVGw",
+            "topic_association": "Strings (Advanced Algo) / Medium Problems",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Minimum number of bracket reversals to make an expression balanced - DSA Practice | takeUforward",
@@ -18045,7 +18063,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "Web Dev Mastery (Suman Malakar)",
+            "title": "Count and Say Problem | LeetCode 38 | DSA in Java Full Course",
+            "url": "https://www.youtube.com/watch?v=7LzragBjiDU",
+            "video_id": "7LzragBjiDU",
+            "topic_association": "Strings (Advanced Algo) / Medium Problems",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Count and say - DSA Practice | takeUforward",
@@ -18068,7 +18095,16 @@
       "language": "java",
       "resources": {
         "platforms": [],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "ShashCode (Shashwat Tiwari)",
+            "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+            "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+            "video_id": "_Rya-4PiHhU",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       }
     },
     {
@@ -18095,7 +18131,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "ShashCode (Shashwat Tiwari)",
+            "title": "Rabin Karp Algorithm Explained | Rolling Hash | String Matching in Java",
+            "url": "https://www.youtube.com/watch?v=_Rya-4PiHhU",
+            "video_id": "_Rya-4PiHhU",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Rabin Karp Algorithm - DSA Practice | takeUforward",
@@ -18125,7 +18170,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "Web Fusion with Bharadwaj",
+            "title": "28. Z-Algorithm (Java)",
+            "url": "https://www.youtube.com/watch?v=RtaBjJaD6-s",
+            "video_id": "RtaBjJaD6-s",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Z function - DSA Practice | takeUforward",
@@ -18155,7 +18209,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "ShashCode (Shashwat Tiwari)",
+            "title": "KMP Algorithm Explained | Knuth Morris Pratt | Pattern Matching in O(n) | Java Implementation",
+            "url": "https://www.youtube.com/watch?v=xDlueq2XUEY",
+            "video_id": "xDlueq2XUEY",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "KMP Algorithm or LPS array - DSA Practice | takeUforward",
@@ -18185,7 +18248,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "Prepflix",
+            "title": "Shortest Palindrome | KMP Prefix Function Explained in Java | LeetCode 214",
+            "url": "https://www.youtube.com/watch?v=Q4hCB2H7_pA",
+            "video_id": "Q4hCB2H7_pA",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Shortest Palindrome - DSA Practice | takeUforward",
@@ -18215,7 +18287,16 @@
             "last_checked": "2027-01-01"
           }
         ],
-        "videos": []
+        "videos": [
+          {
+            "instructor": "Coding with Tamilarasan",
+            "title": "1392. Longest Happy Prefix | Java | Leetcode | Strings | DSA",
+            "url": "https://www.youtube.com/watch?v=fiC09B8Als4",
+            "video_id": "fiC09B8Als4",
+            "topic_association": "Strings (Advanced Algo) / Advanced Problems (Less asked)",
+            "verification_status": "verified_java_code_in_video"
+          }
+        ]
       },
       "destination_type": "problem_page",
       "destination_title": "Longest happy prefix - DSA Practice | takeUforward",
