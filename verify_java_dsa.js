@@ -74,7 +74,7 @@ async function check(name, fn) {
     const legacyItems = jc.items.filter(x => x.source_type === 'legacy_restored');
     assert.strictEqual(excelItems.length, 106);
     assert.strictEqual(legacyItems.length, 2);
-    assert.strictEqual(jc.items.length, 121);
+    assert.strictEqual(jc.items.length, 127);
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].primary_resource.videoId, 'wn49bJOYAZM');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17132'][0].origin_label, 'Legacy Restored Resource');
     assert.strictEqual(jc.by_dsa_item_id['a2z-17138'][0].primary_resource.videoId, 'TAtrPoaJ7gc');
@@ -321,6 +321,21 @@ async function check(name, fn) {
     assert(container.innerHTML.includes('NO EMBEDDED LECTURE AVAILABLE'));
     await DSA.renderLearningRoom(container, 'a2z-984?lang=java');
     assert(container.innerHTML.includes('Reverse every word in a string (Java)'));
+
+    // Module 18 Tries independent One-Shot segments & verified Java alternatives
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1028'][0].primary_resource.startSeconds, 0);
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1028'][0].primary_resource.endSeconds, 3086);
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1026'][0].primary_resource.startSeconds, 4939);
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1026'][0].primary_resource.endSeconds, 6329);
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1023'][0].primary_resource.startSeconds, 6329);
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1023'][0].primary_resource.endSeconds, 8166);
+    assert(!javaCat.by_dsa_item_id['a2z-1027'].some(e => e.primary_resource && e.primary_resource.videoId === 'm9zawMC6QAI'));
+    assert(javaCat.by_dsa_item_id['a2z-1027'].some(e => e.primary_resource && e.primary_resource.videoId === 'K5pcpkEMCN0'));
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-2390'][0].primary_resource.videoId, 'OHlbAUbY1iU');
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1024'][0].primary_resource.videoId, 'gVk59gUd4DU');
+    assert.strictEqual(javaCat.by_dsa_item_id['a2z-1025'][0].primary_resource.videoId, 'Q8LhG9Pi5KM');
+    await DSA.renderLearningRoom(container, 'a2z-1026?lang=java');
+    assert(container.innerHTML.includes('01:22:19') && container.innerHTML.includes('01:45:29'));
 
     // Module 16 Traversal Techniques GFG multi-link popover
     const m529 = c.items.find(i => i.id === 'a2z-529');

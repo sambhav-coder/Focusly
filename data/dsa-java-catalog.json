@@ -5683,33 +5683,27 @@
       "source_row": 6,
       "excel_module": "MODULE 17 — STEP 17: TRIES [PREFIX TREES & WORD PROBLEMS]",
       "excel_subsection": "17.1 Trie Implementation & Interview Problems",
-      "concept_title": "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+      "concept_title": "Trie Implementation and Operations (Insert & Search in Java)",
       "difficulty": "Medium",
       "mapping_status": "Exact Match",
       "confidence": "High",
-      "mapping_explanation": "Maps to M18 Tries.",
+      "mapping_explanation": "Apna College Trie One-Shot (00:00:00 - 00:51:26) covers Trie intro, Node class, insert(), and search() in Java.",
       "mapped_dsa_ids": [
-        "a2z-1028",
-        "a2z-1027",
-        "a2z-1023",
-        "a2z-1026"
+        "a2z-1028"
       ],
       "mapped_dsa_titles": [
-        "Trie Implementation and Operations",
-        "Trie Implementation and Advanced Operations",
-        "Longest Word with All Prefixes",
-        "Number of distinct substrings in a string"
+        "Trie Implementation and Operations"
       ],
       "primary_resource": {
         "role": "primary",
         "creator": "P5: Apna College (Java)",
-        "title": "Direct Java Video (396K views, 2h 16m): Complete Tries in Java",
+        "title": "Trie Data Structure | Java DSA Course (Trie Node, Insert & Search)",
         "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
         "videoId": "m9zawMC6QAI",
         "playlistId": null,
         "resourceType": "video",
         "startSeconds": 0,
-        "timestampGuide": "",
+        "timestampGuide": "00:00:00 - 00:51:26",
         "hasDirectVideoId": true,
         "verifiedUrl": true,
         "verifiedTitle": "Trie Data Structure | Java DSA Course",
@@ -5717,7 +5711,10 @@
         "isAvailable": true,
         "isSupplementary": false,
         "isDuplicateAcrossRows": false,
-        "mappingStatus": "Verified and mapped"
+        "mappingStatus": "Verified and mapped",
+        "endSeconds": 3086,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 3086
       },
       "backup_resource": {
         "role": "backup",
@@ -6580,6 +6577,258 @@
         "verifiedUrl": true,
         "verifiedTitle": "Strings and StringBuilder in Java",
         "verifiedChannel": "Kunal Kushwaha",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r1",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.2 Problems",
+      "concept_title": "Number of distinct substrings in a string (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Apna College Trie One-Shot segment (01:22:19 - 01:45:29) implements Count Unique Substrings using a Trie in Java.",
+      "mapped_dsa_ids": [
+        "a2z-1026"
+      ],
+      "mapped_dsa_titles": [
+        "Number of distinct substrings in a string"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Apna College",
+        "title": "Trie Data Structure | Java DSA Course (Count Unique Substrings)",
+        "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
+        "videoId": "m9zawMC6QAI",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 4939,
+        "endSeconds": 6329,
+        "verifiedStartSeconds": 4939,
+        "verifiedEndSeconds": 6329,
+        "timestampGuide": "01:22:19 - 01:45:29",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Trie Data Structure | Java DSA Course",
+        "verifiedChannel": "Apna College",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r2",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.2 Problems",
+      "concept_title": "Longest Word with All Prefixes (Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Apna College Trie One-Shot segment (01:45:29 - 02:16:06) implements Longest Word with All Prefixes in Java.",
+      "mapped_dsa_ids": [
+        "a2z-1023"
+      ],
+      "mapped_dsa_titles": [
+        "Longest Word with All Prefixes"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "Apna College",
+        "title": "Trie Data Structure | Java DSA Course (Longest Word with All Prefixes)",
+        "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
+        "videoId": "m9zawMC6QAI",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 6329,
+        "endSeconds": 8166,
+        "verifiedStartSeconds": 6329,
+        "verifiedEndSeconds": 8166,
+        "timestampGuide": "01:45:29 - 02:16:06",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Trie Data Structure | Java DSA Course",
+        "verifiedChannel": "Apna College",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r3",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.1 Theory",
+      "concept_title": "Trie Implementation and Advanced Operations (Implement Trie II in Java)",
+      "difficulty": "Medium",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Full Java implementation of insert, countWordsEqualTo, countWordsStartingWith, and erase (not covered in Apna College One-Shot).",
+      "mapped_dsa_ids": [
+        "a2z-1027"
+      ],
+      "mapped_dsa_titles": [
+        "Trie Implementation and Advanced Operations"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "take U forward",
+        "title": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
+        "url": "https://www.youtube.com/watch?v=K5pcpkEMCN0",
+        "videoId": "K5pcpkEMCN0",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1411,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1411,
+        "timestampGuide": "00:00:00 - 00:23:31",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
+        "verifiedChannel": "take U forward",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r4",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.1 Theory",
+      "concept_title": "Bitwise Operators & Binary Representation Prerequisites (Java)",
+      "difficulty": "Easy",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "General Java 21 bit-manipulation coding lesson covering binary representation, AND/OR/XOR, shifts, and bit checks (not covered in Apna College One-Shot).",
+      "mapped_dsa_ids": [
+        "a2z-2390"
+      ],
+      "mapped_dsa_titles": [
+        "Bit PreRequisites for TRIE Problems"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "EDUCATA",
+        "title": "DSA-382: Binary Representation and Bitwise Operators in Java | Java DSA",
+        "url": "https://www.youtube.com/watch?v=OHlbAUbY1iU",
+        "videoId": "OHlbAUbY1iU",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 941,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 941,
+        "timestampGuide": "00:00:00 - 00:15:41",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "DSA-382: Binary Representation and Bitwise Operators in Java | Java DSA",
+        "verifiedChannel": "EDUCATA",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r5",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.2 Problems",
+      "concept_title": "Maximum XOR of two numbers in an array (Java)",
+      "difficulty": "Hard",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Java Trie + Bit Manipulation implementation for LeetCode 421 (not covered in Apna College One-Shot).",
+      "mapped_dsa_ids": [
+        "a2z-1024"
+      ],
+      "mapped_dsa_titles": [
+        "Maximum XOR of two numbers in an array"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "ShashCode",
+        "title": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
+        "url": "https://www.youtube.com/watch?v=gVk59gUd4DU",
+        "videoId": "gVk59gUd4DU",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1562,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1562,
+        "timestampGuide": "00:00:00 - 00:26:02",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
+        "verifiedChannel": "ShashCode",
+        "isAvailable": true,
+        "isSupplementary": false,
+        "isDuplicateAcrossRows": false,
+        "mappingStatus": "EXACT_MATCH"
+      },
+      "backup_resource": null
+    },
+    {
+      "id": "java-m18-r9",
+      "source_sheet": "Verified Java Audit (Module 18)",
+      "source_row": 0,
+      "source_type": "audit_verified_addition",
+      "excel_module": "MODULE 18 — TRIES",
+      "excel_subsection": "18.2 Problems",
+      "concept_title": "Maximum Xor with an element from an array (Java)",
+      "difficulty": "Hard",
+      "mapping_status": "EXACT_MATCH",
+      "confidence": "High",
+      "mapping_explanation": "Offline queries + bitwise Trie implementation in Java for LeetCode 1707 (not covered in Apna College One-Shot).",
+      "mapped_dsa_ids": [
+        "a2z-1025"
+      ],
+      "mapped_dsa_titles": [
+        "Maximum Xor with an element from an array"
+      ],
+      "primary_resource": {
+        "role": "primary",
+        "creator": "take U forward",
+        "title": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
+        "url": "https://www.youtube.com/watch?v=Q8LhG9Pi5KM",
+        "videoId": "Q8LhG9Pi5KM",
+        "playlistId": null,
+        "resourceType": "video",
+        "startSeconds": 0,
+        "endSeconds": 1454,
+        "verifiedStartSeconds": 0,
+        "verifiedEndSeconds": 1454,
+        "timestampGuide": "00:00:00 - 00:24:14",
+        "hasDirectVideoId": true,
+        "verifiedUrl": true,
+        "verifiedTitle": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
+        "verifiedChannel": "take U forward",
         "isAvailable": true,
         "isSupplementary": false,
         "isDuplicateAcrossRows": false,
@@ -20947,33 +21196,27 @@
         "source_row": 6,
         "excel_module": "MODULE 17 — STEP 17: TRIES [PREFIX TREES & WORD PROBLEMS]",
         "excel_subsection": "17.1 Trie Implementation & Interview Problems",
-        "concept_title": "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+        "concept_title": "Trie Implementation and Operations (Insert & Search in Java)",
         "difficulty": "Medium",
         "mapping_status": "Exact Match",
         "confidence": "High",
-        "mapping_explanation": "Maps to M18 Tries.",
+        "mapping_explanation": "Apna College Trie One-Shot (00:00:00 - 00:51:26) covers Trie intro, Node class, insert(), and search() in Java.",
         "mapped_dsa_ids": [
-          "a2z-1028",
-          "a2z-1027",
-          "a2z-1023",
-          "a2z-1026"
+          "a2z-1028"
         ],
         "mapped_dsa_titles": [
-          "Trie Implementation and Operations",
-          "Trie Implementation and Advanced Operations",
-          "Longest Word with All Prefixes",
-          "Number of distinct substrings in a string"
+          "Trie Implementation and Operations"
         ],
         "primary_resource": {
           "role": "primary",
           "creator": "P5: Apna College (Java)",
-          "title": "Direct Java Video (396K views, 2h 16m): Complete Tries in Java",
+          "title": "Trie Data Structure | Java DSA Course (Trie Node, Insert & Search)",
           "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
           "videoId": "m9zawMC6QAI",
           "playlistId": null,
           "resourceType": "video",
           "startSeconds": 0,
-          "timestampGuide": "",
+          "timestampGuide": "00:00:00 - 00:51:26",
           "hasDirectVideoId": true,
           "verifiedUrl": true,
           "verifiedTitle": "Trie Data Structure | Java DSA Course",
@@ -20981,7 +21224,10 @@
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
+          "mappingStatus": "Verified and mapped",
+          "endSeconds": 3086,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 3086
         },
         "backup_resource": {
           "role": "backup",
@@ -21005,68 +21251,6 @@
       }
     ],
     "a2z-1027": [
-      {
-        "id": "java-m17-r6",
-        "source_sheet": "M17 Tries",
-        "source_row": 6,
-        "excel_module": "MODULE 17 — STEP 17: TRIES [PREFIX TREES & WORD PROBLEMS]",
-        "excel_subsection": "17.1 Trie Implementation & Interview Problems",
-        "concept_title": "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
-        "difficulty": "Medium",
-        "mapping_status": "Exact Match",
-        "confidence": "High",
-        "mapping_explanation": "Maps to M18 Tries.",
-        "mapped_dsa_ids": [
-          "a2z-1028",
-          "a2z-1027",
-          "a2z-1023",
-          "a2z-1026"
-        ],
-        "mapped_dsa_titles": [
-          "Trie Implementation and Operations",
-          "Trie Implementation and Advanced Operations",
-          "Longest Word with All Prefixes",
-          "Number of distinct substrings in a string"
-        ],
-        "primary_resource": {
-          "role": "primary",
-          "creator": "P5: Apna College (Java)",
-          "title": "Direct Java Video (396K views, 2h 16m): Complete Tries in Java",
-          "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
-          "videoId": "m9zawMC6QAI",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "Trie Data Structure | Java DSA Course",
-          "verifiedChannel": "Apna College",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
-        },
-        "backup_resource": {
-          "role": "backup",
-          "creator": "P6",
-          "title": "P6: Tushar Roy Trie (AXjmTQ8LEoI)",
-          "url": "https://www.youtube.com/watch?v=AXjmTQ8LEoI",
-          "videoId": "AXjmTQ8LEoI",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "Trie Data Structure",
-          "verifiedChannel": "Tushar Roy - Coding Made Simple",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
-        }
-      },
       {
         "id": "java-m17-r7",
         "source_sheet": "M17 Tries",
@@ -21122,42 +21306,82 @@
           "isDuplicateAcrossRows": true,
           "mappingStatus": "Verified and mapped"
         }
+      },
+      {
+        "id": "java-m18-r3",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.1 Theory",
+        "concept_title": "Trie Implementation and Advanced Operations (Implement Trie II in Java)",
+        "difficulty": "Medium",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Full Java implementation of insert, countWordsEqualTo, countWordsStartingWith, and erase (not covered in Apna College One-Shot).",
+        "mapped_dsa_ids": [
+          "a2z-1027"
+        ],
+        "mapped_dsa_titles": [
+          "Trie Implementation and Advanced Operations"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "take U forward",
+          "title": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
+          "url": "https://www.youtube.com/watch?v=K5pcpkEMCN0",
+          "videoId": "K5pcpkEMCN0",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1411,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1411,
+          "timestampGuide": "00:00:00 - 00:23:31",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "L2. Implement Trie-2 | INSERT | countWordsEqualTo() | countWordsStartingWith() | C++ | Java",
+          "verifiedChannel": "take U forward",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
       }
     ],
     "a2z-1023": [
       {
-        "id": "java-m17-r6",
-        "source_sheet": "M17 Tries",
-        "source_row": 6,
-        "excel_module": "MODULE 17 — STEP 17: TRIES [PREFIX TREES & WORD PROBLEMS]",
-        "excel_subsection": "17.1 Trie Implementation & Interview Problems",
-        "concept_title": "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+        "id": "java-m18-r2",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.2 Problems",
+        "concept_title": "Longest Word with All Prefixes (Java)",
         "difficulty": "Medium",
-        "mapping_status": "Exact Match",
+        "mapping_status": "EXACT_MATCH",
         "confidence": "High",
-        "mapping_explanation": "Maps to M18 Tries.",
+        "mapping_explanation": "Apna College Trie One-Shot segment (01:45:29 - 02:16:06) implements Longest Word with All Prefixes in Java.",
         "mapped_dsa_ids": [
-          "a2z-1028",
-          "a2z-1027",
-          "a2z-1023",
-          "a2z-1026"
+          "a2z-1023"
         ],
         "mapped_dsa_titles": [
-          "Trie Implementation and Operations",
-          "Trie Implementation and Advanced Operations",
-          "Longest Word with All Prefixes",
-          "Number of distinct substrings in a string"
+          "Longest Word with All Prefixes"
         ],
         "primary_resource": {
           "role": "primary",
-          "creator": "P5: Apna College (Java)",
-          "title": "Direct Java Video (396K views, 2h 16m): Complete Tries in Java",
+          "creator": "Apna College",
+          "title": "Trie Data Structure | Java DSA Course (Longest Word with All Prefixes)",
           "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
           "videoId": "m9zawMC6QAI",
           "playlistId": null,
           "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
+          "startSeconds": 6329,
+          "endSeconds": 8166,
+          "verifiedStartSeconds": 6329,
+          "verifiedEndSeconds": 8166,
+          "timestampGuide": "01:45:29 - 02:16:06",
           "hasDirectVideoId": true,
           "verifiedUrl": true,
           "verifiedTitle": "Trie Data Structure | Java DSA Course",
@@ -21165,63 +21389,43 @@
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
+          "mappingStatus": "EXACT_MATCH"
         },
-        "backup_resource": {
-          "role": "backup",
-          "creator": "P6",
-          "title": "P6: Tushar Roy Trie (AXjmTQ8LEoI)",
-          "url": "https://www.youtube.com/watch?v=AXjmTQ8LEoI",
-          "videoId": "AXjmTQ8LEoI",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "Trie Data Structure",
-          "verifiedChannel": "Tushar Roy - Coding Made Simple",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
-        }
+        "backup_resource": null
       }
     ],
     "a2z-1026": [
       {
-        "id": "java-m17-r6",
-        "source_sheet": "M17 Tries",
-        "source_row": 6,
-        "excel_module": "MODULE 17 — STEP 17: TRIES [PREFIX TREES & WORD PROBLEMS]",
-        "excel_subsection": "17.1 Trie Implementation & Interview Problems",
-        "concept_title": "Complete Trie Data Structure (Insert, Search, Word Break, StartsWith, Unique Substrings)",
+        "id": "java-m18-r1",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.2 Problems",
+        "concept_title": "Number of distinct substrings in a string (Java)",
         "difficulty": "Medium",
-        "mapping_status": "Exact Match",
+        "mapping_status": "EXACT_MATCH",
         "confidence": "High",
-        "mapping_explanation": "Maps to M18 Tries.",
+        "mapping_explanation": "Apna College Trie One-Shot segment (01:22:19 - 01:45:29) implements Count Unique Substrings using a Trie in Java.",
         "mapped_dsa_ids": [
-          "a2z-1028",
-          "a2z-1027",
-          "a2z-1023",
           "a2z-1026"
         ],
         "mapped_dsa_titles": [
-          "Trie Implementation and Operations",
-          "Trie Implementation and Advanced Operations",
-          "Longest Word with All Prefixes",
           "Number of distinct substrings in a string"
         ],
         "primary_resource": {
           "role": "primary",
-          "creator": "P5: Apna College (Java)",
-          "title": "Direct Java Video (396K views, 2h 16m): Complete Tries in Java",
+          "creator": "Apna College",
+          "title": "Trie Data Structure | Java DSA Course (Count Unique Substrings)",
           "url": "https://www.youtube.com/watch?v=m9zawMC6QAI",
           "videoId": "m9zawMC6QAI",
           "playlistId": null,
           "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
+          "startSeconds": 4939,
+          "endSeconds": 6329,
+          "verifiedStartSeconds": 4939,
+          "verifiedEndSeconds": 6329,
+          "timestampGuide": "01:22:19 - 01:45:29",
           "hasDirectVideoId": true,
           "verifiedUrl": true,
           "verifiedTitle": "Trie Data Structure | Java DSA Course",
@@ -21229,27 +21433,9 @@
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
+          "mappingStatus": "EXACT_MATCH"
         },
-        "backup_resource": {
-          "role": "backup",
-          "creator": "P6",
-          "title": "P6: Tushar Roy Trie (AXjmTQ8LEoI)",
-          "url": "https://www.youtube.com/watch?v=AXjmTQ8LEoI",
-          "videoId": "AXjmTQ8LEoI",
-          "playlistId": null,
-          "resourceType": "video",
-          "startSeconds": 0,
-          "timestampGuide": "",
-          "hasDirectVideoId": true,
-          "verifiedUrl": true,
-          "verifiedTitle": "Trie Data Structure",
-          "verifiedChannel": "Tushar Roy - Coding Made Simple",
-          "isAvailable": true,
-          "isSupplementary": false,
-          "isDuplicateAcrossRows": false,
-          "mappingStatus": "Verified and mapped"
-        }
+        "backup_resource": null
       }
     ],
     "a2z-979": [
@@ -21880,6 +22066,138 @@
           "verifiedUrl": true,
           "verifiedTitle": "Strings and StringBuilder in Java",
           "verifiedChannel": "Kunal Kushwaha",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-2390": [
+      {
+        "id": "java-m18-r4",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.1 Theory",
+        "concept_title": "Bitwise Operators & Binary Representation Prerequisites (Java)",
+        "difficulty": "Easy",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "General Java 21 bit-manipulation coding lesson covering binary representation, AND/OR/XOR, shifts, and bit checks (not covered in Apna College One-Shot).",
+        "mapped_dsa_ids": [
+          "a2z-2390"
+        ],
+        "mapped_dsa_titles": [
+          "Bit PreRequisites for TRIE Problems"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "EDUCATA",
+          "title": "DSA-382: Binary Representation and Bitwise Operators in Java | Java DSA",
+          "url": "https://www.youtube.com/watch?v=OHlbAUbY1iU",
+          "videoId": "OHlbAUbY1iU",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 941,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 941,
+          "timestampGuide": "00:00:00 - 00:15:41",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "DSA-382: Binary Representation and Bitwise Operators in Java | Java DSA",
+          "verifiedChannel": "EDUCATA",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-1024": [
+      {
+        "id": "java-m18-r5",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.2 Problems",
+        "concept_title": "Maximum XOR of two numbers in an array (Java)",
+        "difficulty": "Hard",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Java Trie + Bit Manipulation implementation for LeetCode 421 (not covered in Apna College One-Shot).",
+        "mapped_dsa_ids": [
+          "a2z-1024"
+        ],
+        "mapped_dsa_titles": [
+          "Maximum XOR of two numbers in an array"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "ShashCode",
+          "title": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
+          "url": "https://www.youtube.com/watch?v=gVk59gUd4DU",
+          "videoId": "gVk59gUd4DU",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1562,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1562,
+          "timestampGuide": "00:00:00 - 00:26:02",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "Maximum XOR of Two Numbers in an Array | Trie + Bit Manipulation | Java",
+          "verifiedChannel": "ShashCode",
+          "isAvailable": true,
+          "isSupplementary": false,
+          "isDuplicateAcrossRows": false,
+          "mappingStatus": "EXACT_MATCH"
+        },
+        "backup_resource": null
+      }
+    ],
+    "a2z-1025": [
+      {
+        "id": "java-m18-r9",
+        "source_sheet": "Verified Java Audit (Module 18)",
+        "source_row": 0,
+        "source_type": "audit_verified_addition",
+        "excel_module": "MODULE 18 — TRIES",
+        "excel_subsection": "18.2 Problems",
+        "concept_title": "Maximum Xor with an element from an array (Java)",
+        "difficulty": "Hard",
+        "mapping_status": "EXACT_MATCH",
+        "confidence": "High",
+        "mapping_explanation": "Offline queries + bitwise Trie implementation in Java for LeetCode 1707 (not covered in Apna College One-Shot).",
+        "mapped_dsa_ids": [
+          "a2z-1025"
+        ],
+        "mapped_dsa_titles": [
+          "Maximum Xor with an element from an array"
+        ],
+        "primary_resource": {
+          "role": "primary",
+          "creator": "take U forward",
+          "title": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
+          "url": "https://www.youtube.com/watch?v=Q8LhG9Pi5KM",
+          "videoId": "Q8LhG9Pi5KM",
+          "playlistId": null,
+          "resourceType": "video",
+          "startSeconds": 0,
+          "endSeconds": 1454,
+          "verifiedStartSeconds": 0,
+          "verifiedEndSeconds": 1454,
+          "timestampGuide": "00:00:00 - 00:24:14",
+          "hasDirectVideoId": true,
+          "verifiedUrl": true,
+          "verifiedTitle": "L7. Maximum XOR With an Element From Array | Queries | C++ | Java",
+          "verifiedChannel": "take U forward",
           "isAvailable": true,
           "isSupplementary": false,
           "isDuplicateAcrossRows": false,
