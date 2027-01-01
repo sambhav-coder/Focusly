@@ -277,7 +277,15 @@
           name: cloudProfile.name || (fallbackMeta && fallbackMeta.fullName) || email.split('@')[0],
           email: cloudProfile.email,
           goals: Array.isArray(cloudProfile.goals) && cloudProfile.goals.length ? cloudProfile.goals : ['dsa'],
-          photoDataUrl: '',
+          photoDataUrl: cloudProfile.avatarUrl || cloudProfile.photoDataUrl || '',
+          avatarUrl: cloudProfile.avatarUrl || cloudProfile.photoDataUrl || '',
+          avatarPath: cloudProfile.avatarPath || '',
+          bio: cloudProfile.bio || '',
+          publicSlug: cloudProfile.publicSlug || '',
+          isPublic: Boolean(cloudProfile.isPublic),
+          showAvatarPublic: cloudProfile.showAvatarPublic !== false,
+          showCoursesPublic: cloudProfile.showCoursesPublic !== false,
+          showBadgesPublic: cloudProfile.showBadgesPublic !== false,
           createdAt: cloudProfile.createdAt || authUser.created_at || new Date().toISOString()
         };
         if (cloudProfile.progress) s0.progress = { ...s0.progress, ...cloudProfile.progress };
@@ -441,12 +449,27 @@
           '<div class="reg__head">' +
           '<span class="eyebrow">CONFIRM YOUR EMAIL</span>' +
           '<h2 class="reg__title">Check your inbox</h2>' +
-          '<p class="muted">Your Focusly account for <strong>' + esc(email) + '</strong> was created. Please confirm your email address, then log in with your password.</p>' +
+          '<p class="muted">Your Focusly account for <strong>' + esc(email) + '</strong> was created. Open the confirmation link in your email, then log in.</p>' +
           '</div>' +
           '<div class="reg__foot">' +
+          '<button type="button" class="btn btn--ghost" id="su-resend">Resend Confirmation</button>' +
           '<button type="button" class="btn btn--primary" data-go-login>Go to Login →</button>' +
-          '</div>';
+          '</div>' +
+          '<p class="reg__error" id="su-resend-msg" role="status"></p>';
         q('[data-go-login]', box).addEventListener('click', () => showLogin());
+        q('#su-resend', box).addEventListener('click', async () => {
+          const btn = q('#su-resend', box);
+          const msgEl = q('#su-resend-msg', box);
+          btn.disabled = true;
+          btn.textContent = 'Sending…';
+          const r2 = await window.FocuslyCloud.resendConfirmation(email);
+          btn.disabled = false;
+          btn.textContent = 'Resend Confirmation';
+          if (msgEl) {
+            msgEl.style.color = r2.ok ? '#86EFAC' : '';
+            msgEl.textContent = r2.ok ? ('Confirmation email resent to ' + email + '.') : (r2.reason || 'Could not resend.');
+          }
+        });
         return;
       }
 
@@ -475,17 +498,34 @@
       '</div>' +
       '<div class="reg__foot">' +
       '<button type="button" class="btn btn--ghost" data-back>Back</button>' +
+      '<button type="button" class="btn btn--ghost" id="li-resend" hidden>Resend Confirmation</button>' +
       '<button type="button" class="btn btn--primary" data-submit>Log In →</button>' +
       '</div>' +
       '<p class="reg__error" role="alert"></p>';
 
     const err = q('.reg__error', box);
+    const resendBtn = q('#li-resend', box);
     q('[data-back]', box).addEventListener('click', () => showWelcomeAuth());
     q('#li-forgot', box).addEventListener('click', () => showForgotPassword());
+
+    if (resendBtn) {
+      resendBtn.addEventListener('click', async () => {
+        const email = ($('li-email', box).value || '').trim();
+        resendBtn.disabled = true;
+        resendBtn.textContent = 'Sending…';
+        const r2 = await window.FocuslyCloud.resendConfirmation(email);
+        resendBtn.disabled = false;
+        resendBtn.textContent = 'Resend Confirmation';
+        err.style.color = r2.ok ? '#86EFAC' : '';
+        err.textContent = r2.ok ? ('Confirmation email sent to ' + email + '. Check your inbox.') : (r2.reason || 'Could not resend confirmation.');
+      });
+    }
 
     const submitBtn = q('[data-submit]', box);
     submitBtn.addEventListener('click', async () => {
       err.textContent = '';
+      err.style.color = '';
+      if (resendBtn) resendBtn.hidden = true;
       const email = ($('li-email', box).value || '').trim();
       const password = $('li-password', box).value || '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -506,7 +546,10 @@
       submitBtn.textContent = 'Log In →';
 
       if (!res.ok) {
-        err.textContent = res.reason || 'Invalid email or password.';
+        err.textContent = res.reason || 'Incorrect email or password.';
+        if (res.code === 'email_not_confirmed' && resendBtn) {
+          resendBtn.hidden = false;
+        }
         return;
       }
       await completeAuthSession(res.session);
@@ -961,7 +1004,12 @@
       return;
     }
     const rawHash = window.location.hash || '';
-    const isRecoveryUrl = initialPath === '/reset-password' || /type=recovery/i.test(rawHash) || /error_description=/i.test(rawHash);
+    const hashParams = new URLSearchParams(rawHash.replace(/^#/, ''));
+    const queryParams = new URLSearchParams(window.location.search || '');
+    const authType = hashParams.get('type') || queryParams.get('type') || '';
+    const urlErrorDesc = hashParams.get('error_description') || queryParams.get('error_description') || '';
+    const isRecoveryUrl = initialPath === '/reset-password' || authType === 'recovery';
+    const isConfirmCallback = (initialPath === '/login' && Boolean(urlErrorDesc)) || authType === 'signup' || authType === 'email';
 
     if (window.FocuslyCloud && window.FocuslyCloud.onAuthStateChange) {
       window.FocuslyCloud.onAuthStateChange((event) => {
@@ -975,7 +1023,7 @@
       ? window.FocuslyCloud.getSession().catch(() => null)
       : Promise.resolve(null);
 
-    await playIntro(isRecoveryUrl ? 1200 : 5000);
+    await playIntro((isRecoveryUrl || isConfirmCallback) ? 1200 : 5000);
 
     if (isRecoveryUrl) {
       await showResetPassword(true);
@@ -984,10 +1032,22 @@
 
     const session = await sessionPromise;
     if (session && session.user) {
+      if (isConfirmCallback) {
+        FV_toast('Email confirmed! Welcome to Focusly.', 'ok');
+      }
       await completeAuthSession(session);
       if (initialPath === '/profile' || initialPath.indexOf('/dsa') === 0 || initialPath.indexOf('/flutter') === 0) {
         goPath(initialPath, true);
       }
+      return;
+    }
+
+    if (isConfirmCallback && urlErrorDesc) {
+      showLogin(true);
+      const errEl = q('.reg__error');
+      const resendBtn = $('li-resend');
+      if (errEl) errEl.textContent = 'Confirmation link expired or invalid: ' + urlErrorDesc + '. Enter your email and click Resend Confirmation.';
+      if (resendBtn) resendBtn.hidden = false;
       return;
     }
 

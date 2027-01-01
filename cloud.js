@@ -41,6 +41,25 @@
     return session || null;
   };
 
+  const PROD_ORIGIN = 'https://focusly.tech';
+  const resendCooldowns = {};
+
+  function getAuthRedirectUrl(path) {
+    const cleanPath = String(path || '/login');
+    if (typeof window !== 'undefined' && window.location) {
+      const host = window.location.hostname || '';
+      if (host === 'localhost' || host === '127.0.0.1') {
+        return window.location.origin + cleanPath;
+      }
+      if (window.location.protocol === 'https:' && window.location.origin) {
+        return window.location.origin + cleanPath;
+      }
+    }
+    return PROD_ORIGIN + cleanPath;
+  }
+
+  Cloud.getAuthRedirectUrl = getAuthRedirectUrl;
+
   Cloud.signUp = async function ({ fullName, email, password, goals }) {
     await Cloud.ready;
     if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
@@ -54,7 +73,7 @@
       password: String(password || ''),
       options: {
         data: { full_name: cleanName, goals: cleanGoals },
-        emailRedirectTo: window.location.origin + '/login'
+        emailRedirectTo: getAuthRedirectUrl('/login')
       }
     });
 
@@ -90,9 +109,62 @@
     });
 
     if (error) {
-      return { ok: false, reason: error.message || 'Invalid login credentials.' };
+      const msg = String(error.message || '');
+      const errCode = String(error.code || '');
+      if (errCode === 'email_not_confirmed' || /email\s*not\s*confirmed/i.test(msg)) {
+        return {
+          ok: false,
+          code: 'email_not_confirmed',
+          reason: 'Your email address is not confirmed yet. Check your inbox or click Resend Confirmation below.'
+        };
+      }
+      if (errCode === 'invalid_credentials' || /invalid\s*login\s*credentials/i.test(msg)) {
+        return {
+          ok: false,
+          code: 'invalid_credentials',
+          reason: 'Incorrect email or password. Please check your credentials and try again.'
+        };
+      }
+      if (/rate\s*limit|too\s*many/i.test(msg)) {
+        return { ok: false, code: 'rate_limited', reason: 'Too many login attempts. Please wait a minute and try again.' };
+      }
+      if (/network|fetch|timeout/i.test(msg)) {
+        return { ok: false, code: 'network_error', reason: 'Network error contacting authentication server. Please try again.' };
+      }
+      return { ok: false, code: 'auth_error', reason: msg || 'Could not sign in.' };
     }
     return { ok: true, session: data && data.session };
+  };
+
+  Cloud.resendConfirmation = async function (email) {
+    await Cloud.ready;
+    if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      return { ok: false, reason: 'Please enter a valid email address first.' };
+    }
+    const now = Date.now();
+    const last = resendCooldowns[cleanEmail] || 0;
+    const waitSec = Math.ceil((60000 - (now - last)) / 1000);
+    if (waitSec > 0) {
+      return { ok: false, reason: 'Please wait ' + waitSec + 's before requesting another confirmation email.' };
+    }
+
+    const { error } = await client.auth.resend({
+      type: 'signup',
+      email: cleanEmail,
+      options: { emailRedirectTo: getAuthRedirectUrl('/login') }
+    });
+
+    if (error) {
+      const msg = String(error.message || '');
+      if (/rate\s*limit|too\s*many/i.test(msg)) {
+        return { ok: false, reason: 'Too many confirmation requests. Please wait a minute and try again.' };
+      }
+      return { ok: false, reason: msg || 'Could not resend confirmation email.' };
+    }
+    resendCooldowns[cleanEmail] = now;
+    return { ok: true };
   };
 
   Cloud.signOut = async function () {
@@ -106,7 +178,7 @@
     await Cloud.ready;
     if (!client) return { ok: false, reason: configError || 'supabase-not-configured' };
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const redirectTo = window.location.origin + '/reset-password';
+    const redirectTo = getAuthRedirectUrl('/reset-password');
     const { error } = await client.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
     if (error) {
       const msg = String(error.message || '');
